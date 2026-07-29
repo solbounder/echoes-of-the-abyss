@@ -1,0 +1,81 @@
+{
+  "SchemaVersion": 1,
+  "Repository": "https://github.com/RogueCollab/RogueEssence.git",
+  "BaselineCommit": "4961b2271bb0cace74f40f6a85e799e8e4848ace",
+  "ExpectedHead": "0fdeb1dc312d206bc3562cf8688c664abd37fb93",
+  "ExpectedTree": "d86f8529e46bf151b371438fd6e5193c7f33b4f2",
+  "CommitterName": "solbounder",
+  "CommitterEmail": "305808360+solbounder@users.noreply.github.com",
+  "Patches": [
+    {
+      "File": "0001-fix-make-main-save-handoff-crash-safe.patch",
+      "Commit": "3a65f99f265e17b81c1ea55dc59ae33fbfdcd447",
+      "SHA256": "05A136AD286DB79D4CF3FFF9590D029D8C41D7D028534BD65DB525EF117AC809"
+    },
+    {
+      "File": "0002-feat-add-optional-storage-capacity-limits.patch",
+      "Commit": "0f27e2fd13d06ab454028a9ebd232dcb0fd4ef45",
+      "SHA256": "7FA1D3AB61BEFAB288B5568B9110C95BBA3199F2AADDA650606443173E8D0A1E"
+    },
+    {
+      "File": "0003-feat-allow-confirmed-Quest-new-game.patch",
+      "Commit": "8757c8b577ef716deef7504889133995d98d87b7",
+      "SHA256": "A5DFCC3A142A168178DAFA6E0733D89F5743484B2E92C6620314F0AB82F19052"
+    },
+    {
+      "File": "0004-feat-improve-ground-editor-tile-authoring.patch",
+      "Commit": "5630d2ca491deed1ce4828d564fc1ddab61694c1",
+      "SHA256": "A6CE2F8D948943EFBB3F97CA049630240045B87716B49E4A7E9F3BB1067C8B9E"
+    },
+    {
+      "File": "0005-feat-expose-EOTA-runtime-contract.patch",
+      "Commit": "fb9503846be7f468439042d322e439e0722ea055",
+      "SHA256": "AB2D322406E3ABED8964D523E20B17A069B458447EB9532ED1E9EC736F76A12D"
+    },
+    {
+      "File": "0006-feat-add-shoulder-multi-select-shortcuts.patch",
+      "Commit": "a1a95e0e448feb373dcee5b4140327fe9c8de63e",
+      "SHA256": "8400A5CFABFF768901C9954CF4DB4B32EEBEFEC49662C8628758ECDF945EFEB3"
+    },
+    {
+      "File": "0007-fix-bound-fanfare-audio-volumes.patch",
+      "Commit": "8c874aa1b0407e9d05f4787403e778c47762e528",
+      "SHA256": "C480A0B772B8D3B9A51BF350759B257FABBEDA3D24FB34C5CE95C94EA5935814"
+    },
+    {
+      "File": "0008-feat-improve-assembly-management-and-ground-leaders.patch",
+      "Commit": "422ea2d5f73da40d100d8141aafe80711e7ae7d4",
+      "SHA256": "A84BFFDD32939E458A4D5410DF4E058AAFE3F5721254EFC4DE6681070D1041B6"
+    },
+    {
+      "File": "0009-feat-add-optional-widescreen-sidebar.patch",
+      "Commit": "eb7079a0a7b66e84c0c28c1cf72a760564e7a817",
+      "SHA256": "9E4AAD58CEF3FBA9D4FC38CC635BEA24F98ECBF9B635F4EA7E0B45622468EA34"
+    },
+    {
+      "File": "0010-feat-require-EOTA-sidebar-runtime-contract.patch",
+      "Commit": "c2035bec7cb9a69796588d17daa45ba072e9b3da",
+      "SHA256": "97BB9EC775DA43AABFCB86800A318BDB329383B5A78FABC6F5C1513AB1B09747"
+    },
+    {
+      "File": "0011-fix-polish-sidebar-placement-and-options-flow.patch",
+      "Commit": "2fe7b5b23f34e3f735047ec64f34bb03f59a5144",
+      "SHA256": "DCD7DDC1693DC307C257408675AA2FC4B063CA9387521991ED961C29BE300010"
+    },
+    {
+      "File": "0012-feat-support-EOTA-special-skill-runtime-contracts.patch",
+      "Commit": "98ade2173e9a91fa53a74577975911f3ffc8809b",
+      "SHA256": "0F59CC25A7DC7298DC0353A918839B0A26E61ABB01478233411C61819D23FC33"
+    },
+    {
+      "File": "0013-feat-add-Xatu-gacha-presentation-capability.patch",
+      "Commit": "cf65b37136640f9aaa62c029d2c43a778c94eb89",
+      "SHA256": "174E801865B690285B62DEB7A2395F8DDB97C158DF09A9E7839EB1BE69A9D970"
+    },
+    {
+      "File": "0014-fix-harden-Xatu-gacha-presentation.patch",
+      "Commit": "0fdeb1dc312d206bc3562cf8688c664abd37fb93",
+      "SHA256": "EE6C97E103FC702C413C86B1144BFB969AA54B98BA145B10B92AA4B7CF733E9A"
+    }
+  ]
+}

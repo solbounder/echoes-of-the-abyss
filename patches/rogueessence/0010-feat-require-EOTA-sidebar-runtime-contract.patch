@@ -1,0 +1,25 @@
+From c2035bec7cb9a69796588d17daa45ba072e9b3da Mon Sep 17 00:00:00 2001
+From: solbounder <305808360+solbounder@users.noreply.github.com>
+Date: Wed, 22 Jul 2026 08:01:00 +0000
+Subject: [PATCH 10/10] feat: require EOTA sidebar runtime contract
+
+---
+ RogueEssence/Lua/ScriptGame.cs | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/RogueEssence/Lua/ScriptGame.cs b/RogueEssence/Lua/ScriptGame.cs
+index c994b9f5..e37494ce 100644
+--- a/RogueEssence/Lua/ScriptGame.cs
++++ b/RogueEssence/Lua/ScriptGame.cs
+@@ -42,7 +42,7 @@ namespace RogueEssence.Script
+         /// <returns>The EOTA runtime contract version.</returns>
+         public int GetEotaRuntimeContract()
+         {
+-            return 1;
++            return 2;
+         }
+ 
+         /// <summary>
+-- 
+2.51.1.windows.1
+

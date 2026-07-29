@@ -1,0 +1,114 @@
+{
+    "Version":  "0.8.12.0",
+    "Object":  {
+                   "$type":  "System.Collections.Generic.Dictionary`2[[System.String, System.Private.CoreLib],[RogueEssence.Data.EntrySummary, RogueEssence]], System.Private.CoreLib",
+                   "seed_empowerment":  {
+                                            "$type":  "RogueEssence.Data.ItemEntrySummary, RogueEssence",
+                                            "Icon":  4,
+                                            "UsageType":  4,
+                                            "States":  [
+                                                           {
+                                                               "assembly":  "PMDC, Version=0.8.12.0, Culture=neutral, PublicKeyToken=null",
+                                                               "type":  "PMDC.Dungeon.EdibleState"
+                                                           },
+                                                           {
+                                                               "assembly":  "PMDC, Version=0.8.12.0, Culture=neutral, PublicKeyToken=null",
+                                                               "type":  "PMDC.Dungeon.SeedState"
+                                                           }
+                                                       ],
+                                            "MaxStack":  0,
+                                            "CannotDrop":  false,
+                                            "BagEffect":  false,
+                                            "Name":  {
+                                                         "DefaultText":  "Empowerment Seed",
+                                                         "LocalTexts":  {
+                                                                            "de":  "Erkenntnissamen"
+                                                                        }
+                                                     },
+                                            "Released":  true,
+                                            "Comment":  "EOTA: DX-style Awakening seed; never sold in shops.",
+                                            "SortOrder":  7
+                                        },
+                   "gummi_rainbow":  {
+                                         "$type":  "RogueEssence.Data.ItemEntrySummary, RogueEssence",
+                                         "Icon":  6,
+                                         "UsageType":  4,
+                                         "States":  [
+                                                        {
+                                                            "assembly":  "PMDC, Version=0.8.12.0, Culture=neutral, PublicKeyToken=null",
+                                                            "type":  "PMDC.Dungeon.EdibleState"
+                                                        },
+                                                        {
+                                                            "assembly":  "PMDC, Version=0.8.12.0, Culture=neutral, PublicKeyToken=null",
+                                                            "type":  "PMDC.Dungeon.GummiState"
+                                                        }
+                                                    ],
+                                         "MaxStack":  0,
+                                         "CannotDrop":  false,
+                                         "BagEffect":  false,
+                                         "Name":  {
+                                                      "DefaultText":  "Rainbow Gummi",
+                                                      "LocalTexts":  {
+                                                                         "de":  "Regenbogengummi"
+                                                                     }
+                                                  },
+                                         "Released":  true,
+                                         "Comment":  "EOTA: DX-style Special Skill Gummi; never sold in regular shops.",
+                                         "SortOrder":  8
+                                     },
+                   "gummi_dx":  {
+                                    "$type":  "RogueEssence.Data.ItemEntrySummary, RogueEssence",
+                                    "Icon":  6,
+                                    "UsageType":  4,
+                                    "States":  [
+                                                   {
+                                                       "assembly":  "PMDC, Version=0.8.12.0, Culture=neutral, PublicKeyToken=null",
+                                                       "type":  "PMDC.Dungeon.EdibleState"
+                                                   },
+                                                   {
+                                                       "assembly":  "PMDC, Version=0.8.12.0, Culture=neutral, PublicKeyToken=null",
+                                                       "type":  "PMDC.Dungeon.GummiState"
+                                                   }
+                                               ],
+                                    "MaxStack":  0,
+                                    "CannotDrop":  false,
+                                    "BagEffect":  false,
+                                    "Name":  {
+                                                 "DefaultText":  "DX Gummi",
+                                                 "LocalTexts":  {
+                                                                    "de":  "DX-Gummi"
+                                                                }
+                                             },
+                                    "Released":  true,
+                                    "Comment":  "EOTA: DX-style Special Skill Gummi; never sold in regular shops.",
+                                    "SortOrder":  9
+                                },
+                   "food_tiny_apple":  {
+                                           "$type":  "RogueEssence.Data.ItemEntrySummary, RogueEssence",
+                                           "Icon":  2,
+                                           "UsageType":  4,
+                                           "States":  [
+                                                          {
+                                                              "assembly":  "PMDC, Version=0.8.12.0, Culture=neutral, PublicKeyToken=null",
+                                                              "type":  "PMDC.Dungeon.EdibleState"
+                                                          },
+                                                          {
+                                                              "assembly":  "PMDC, Version=0.8.12.0, Culture=neutral, PublicKeyToken=null",
+                                                              "type":  "PMDC.Dungeon.FoodState"
+                                                          }
+                                                      ],
+                                           "MaxStack":  0,
+                                           "CannotDrop":  false,
+                                           "BagEffect":  false,
+                                           "Name":  {
+                                                        "DefaultText":  "Tiny Apple",
+                                                        "LocalTexts":  {
+                                                                           "de":  "Kleiner Apfel"
+                                                                       }
+                                                    },
+                                           "Released":  true,
+                                           "Comment":  "EOTA: Food Finder reward; never sold in regular shops.",
+                                           "SortOrder":  10
+                                       }
+               }
+}

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <data name="SettingsTitle" xml:space="preserve"><value>Widescreen Sidebar</value></data>
+  <data name="Display" xml:space="preserve"><value>Display</value></data>
+  <data name="Position" xml:space="preserve"><value>Position</value></data>
+  <data name="WindowFormat" xml:space="preserve"><value>Window format</value></data>
+  <data name="Off" xml:space="preserve"><value>Off</value></data>
+  <data name="Move" xml:space="preserve"><value>Move</value></data>
+  <data name="Duplicate" xml:space="preserve"><value>Duplicate</value></data>
+  <data name="Left" xml:space="preserve"><value>Left</value></data>
+  <data name="Right" xml:space="preserve"><value>Right</value></data>
+  <data name="Split" xml:space="preserve"><value>Center split</value></data>
+  <data name="SplitFallback" xml:space="preserve"><value>Center split (falls back here)</value></data>
+  <data name="Classic" xml:space="preserve"><value>4:3</value></data>
+  <data name="Wide" xml:space="preserve"><value>Wide</value></data>
+  <data name="Paused" xml:space="preserve"><value>Sidebar hidden during cutscene</value></data>
+  <data name="Location" xml:space="preserve"><value>Location</value></data>
+  <data name="UnknownLocation" xml:space="preserve"><value>Unknown location</value></data>
+  <data name="Floor" xml:space="preserve"><value>Floor {0}</value></data>
+  <data name="GroundArea" xml:space="preserve"><value>Ground area</value></data>
+</root>

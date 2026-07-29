@@ -1,0 +1,130 @@
+{
+    "Version":  "0.8.12.0",
+    "Object":  {
+                   "$type":  "System.Collections.Generic.Dictionary`2[[System.String, System.Private.CoreLib],[RogueEssence.Data.EntrySummary, RogueEssence]], System.Private.CoreLib",
+                   "eota_mission_stairs_go_up":  {
+                                                     "Name":  {
+                                                                  "DefaultText":  "Stairs",
+                                                                  "LocalTexts":  {
+                                                                                     "fr":  "Escaliers",
+                                                                                     "de":  "Treppe",
+                                                                                     "es":  "Escaleras",
+                                                                                     "it":  "Scale",
+                                                                                     "ko":  "계단",
+                                                                                     "zh-hans":  "楼梯"
+                                                                                 }
+                                                              },
+                                                     "Released":  true,
+                                                     "Comment":  "Up",
+                                                     "SortOrder":  0
+                                                 },
+                   "eota_mission_stairs_go_down":  {
+                                                       "Name":  {
+                                                                    "DefaultText":  "Stairs",
+                                                                    "LocalTexts":  {
+                                                                                       "fr":  "Escaliers",
+                                                                                       "de":  "Treppe",
+                                                                                       "es":  "Escaleras",
+                                                                                       "it":  "Scale",
+                                                                                       "ko":  "계단",
+                                                                                       "zh-hans":  "楼梯"
+                                                                                   }
+                                                                },
+                                                       "Released":  true,
+                                                       "Comment":  "Down",
+                                                       "SortOrder":  0
+                                                   },
+                   "eota_mission_stairs_secret_up":  {
+                                                         "Name":  {
+                                                                      "DefaultText":  "Secret Stairs",
+                                                                      "LocalTexts":  {
+                                                                                         "fr":  "Escaliers Secrets",
+                                                                                         "de":  "Geheime Treppe",
+                                                                                         "es":  "Escaleras Secretas",
+                                                                                         "it":  "Scale segrete",
+                                                                                         "ko":  "비밀의 계단",
+                                                                                         "zh-hans":  "秘密楼梯"
+                                                                                     }
+                                                                  },
+                                                         "Released":  true,
+                                                         "Comment":  "Up",
+                                                         "SortOrder":  0
+                                                     },
+                   "eota_mission_stairs_secret_down":  {
+                                                           "Name":  {
+                                                                        "DefaultText":  "Secret Stairs",
+                                                                        "LocalTexts":  {
+                                                                                           "fr":  "Escaliers Secrets",
+                                                                                           "de":  "Geheime Treppe",
+                                                                                           "es":  "Escaleras Secretas",
+                                                                                           "it":  "Scale segrete",
+                                                                                           "ko":  "비밀의 계단",
+                                                                                           "zh-hans":  "秘密楼梯"
+                                                                                       }
+                                                                    },
+                                                           "Released":  true,
+                                                           "Comment":  "Down",
+                                                           "SortOrder":  0
+                                                       },
+                   "eota_mission_stairs_exit_up":  {
+                                                       "Name":  {
+                                                                    "DefaultText":  "Exit Stairs",
+                                                                    "LocalTexts":  {
+                                                                                       "fr":  "Escaliers de sortie",
+                                                                                       "de":  "Ausgangstreppe",
+                                                                                       "it":  "Scale di uscita",
+                                                                                       "zh-hans":  "出口楼梯"
+                                                                                   }
+                                                                },
+                                                       "Released":  true,
+                                                       "Comment":  "Up",
+                                                       "SortOrder":  0
+                                                   },
+                   "eota_mission_stairs_exit_down":  {
+                                                         "Name":  {
+                                                                      "DefaultText":  "Exit Stairs",
+                                                                      "LocalTexts":  {
+                                                                                         "fr":  "Escaliers de sortie",
+                                                                                         "de":  "Ausgangstreppe",
+                                                                                         "it":  "Scale di uscita",
+                                                                                         "zh-hans":  "出口楼梯"
+                                                                                     }
+                                                                  },
+                                                         "Released":  true,
+                                                         "Comment":  "Down",
+                                                         "SortOrder":  0
+                                                     },
+                   "eota_mission_stairs_back_up":  {
+                                                       "Name":  {
+                                                                    "DefaultText":  "Stairs",
+                                                                    "LocalTexts":  {
+                                                                                       "fr":  "Escaliers",
+                                                                                       "de":  "Treppe",
+                                                                                       "es":  "Escaleras",
+                                                                                       "it":  "Scale",
+                                                                                       "ko":  "계단",
+                                                                                       "zh-hans":  "楼梯"
+                                                                                   }
+                                                                },
+                                                       "Released":  true,
+                                                       "Comment":  "Back Up",
+                                                       "SortOrder":  0
+                                                   },
+                   "eota_mission_stairs_back_down":  {
+                                                         "Name":  {
+                                                                      "DefaultText":  "Stairs",
+                                                                      "LocalTexts":  {
+                                                                                         "fr":  "Escaliers",
+                                                                                         "de":  "Treppe",
+                                                                                         "es":  "Escaleras",
+                                                                                         "it":  "Scale",
+                                                                                         "ko":  "계단",
+                                                                                         "zh-hans":  "楼梯"
+                                                                                     }
+                                                                  },
+                                                         "Released":  true,
+                                                         "Comment":  "Back Down",
+                                                         "SortOrder":  0
+                                                     }
+               }
+}

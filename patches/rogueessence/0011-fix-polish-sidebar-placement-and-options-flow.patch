@@ -1,0 +1,229 @@
+From c0588fb4ab234eddf70760b50b9a04462fbae017 Mon Sep 17 00:00:00 2001
+From: solbounder <305808360+solbounder@users.noreply.github.com>
+Date: Wed, 22 Jul 2026 13:10:36 +0200
+Subject: [PATCH] fix: polish sidebar placement and options flow
+
+---
+ RogueEssence/Menu/Settings/OptionsMenu.cs     |  1 +
+ .../Menu/Settings/SettingsTitleMenu.cs        | 34 -----------
+ .../Menu/Settings/SidebarSettingsMenu.cs      | 43 ++++++++++++++
+ RogueEssence/Sidebar/SidebarManager.cs        | 56 ++++++++++++-------
+ 4 files changed, 81 insertions(+), 53 deletions(-)
+ create mode 100644 RogueEssence/Menu/Settings/SidebarSettingsMenu.cs
+
+diff --git a/RogueEssence/Menu/Settings/OptionsMenu.cs b/RogueEssence/Menu/Settings/OptionsMenu.cs
+index 0294976..1b2d83a 100644
+--- a/RogueEssence/Menu/Settings/OptionsMenu.cs
++++ b/RogueEssence/Menu/Settings/OptionsMenu.cs
+@@ -12,6 +12,7 @@ namespace RogueEssence.Menu
+             Label = label;
+             List<MenuTextChoice> choices = new List<MenuTextChoice>();
+             choices.Add(new MenuTextChoice(Text.FormatKey("MENU_SETTINGS_TITLE"), () => { MenuManager.Instance.AddMenu(new SettingsTitleMenu(), false); }));
++            choices.Add(new MenuTextChoice(SidebarStrings.Get("SettingsTitle"), () => { MenuManager.Instance.AddMenu(new SidebarSettingsMenu(), false); }));
+             choices.Add(new MenuTextChoice(Text.FormatKey("MENU_KEYBOARD_TITLE"), () => { MenuManager.Instance.AddMenu(new KeyControlsMenu(), false); }));
+             choices.Add(new MenuTextChoice(Text.FormatKey("MENU_GAMEPAD_TITLE"), () => { MenuManager.Instance.AddMenu(new GamepadControlsMenu(), false); }));
+ 
+diff --git a/RogueEssence/Menu/Settings/SettingsTitleMenu.cs b/RogueEssence/Menu/Settings/SettingsTitleMenu.cs
+index 9306fa7..4c98f62 100644
+--- a/RogueEssence/Menu/Settings/SettingsTitleMenu.cs
++++ b/RogueEssence/Menu/Settings/SettingsTitleMenu.cs
+@@ -82,7 +82,6 @@ namespace RogueEssence.Menu
+         {
+             Label = label;
+             SetupDefaultSettingsPage();
+-            SetupSidebarSettingsPage();
+ 
+             Bounds = new Rect(new Loc(16, 16), new Loc(240, VERT_SPACE + GraphicsManager.MenuBG.TileHeight * 2));
+ 
+@@ -100,39 +99,6 @@ namespace RogueEssence.Menu
+ 
+         private bool changeLanguage = false;
+ 
+-        private void SetupSidebarSettingsPage()
+-        {
+-            SettingsPage sidebar = AddPage("widescreen_sidebar", SidebarStrings.Get("SettingsTitle"));
+-            sidebar.AddSetting(SidebarStrings.Get("Display"), new List<string>
+-            {
+-                SidebarStrings.Get("Off"), SidebarStrings.Get("Move"), SidebarStrings.Get("Duplicate")
+-            }, (int)SidebarManager.Settings.Mode,
+-                setting => SidebarManager.Settings.Mode = (SidebarMode)setting.CurrentChoice,
+-                setting => SidebarManager.Settings.Mode = (SidebarMode)setting.CurrentChoice);
+-
+-            SidebarLayout layout = SidebarManager.GetLayout(false);
+-            string splitChoice = layout.UsedSplitFallback ? SidebarStrings.Get("SplitFallback") : SidebarStrings.Get("Split");
+-            sidebar.AddSetting(SidebarStrings.Get("Position"), new List<string>
+-            {
+-                SidebarStrings.Get("Left"), SidebarStrings.Get("Right"), splitChoice
+-            }, (int)SidebarManager.Settings.Position,
+-                setting => SidebarManager.Settings.Position = (SidebarPosition)setting.CurrentChoice,
+-                setting => SidebarManager.Settings.Position = (SidebarPosition)setting.CurrentChoice);
+-
+-            sidebar.AddSetting(SidebarStrings.Get("WindowFormat"), new List<string>
+-            {
+-                SidebarStrings.Get("Classic"), SidebarStrings.Get("Wide")
+-            }, (int)SidebarManager.Settings.WindowFormat,
+-                setting => SidebarManager.Settings.WindowFormat = (SidebarWindowFormat)setting.CurrentChoice,
+-                setting => SidebarManager.Settings.WindowFormat = (SidebarWindowFormat)setting.CurrentChoice);
+-
+-            sidebar.GlobalSaveAction = () =>
+-            {
+-                SidebarManager.SaveSettings();
+-                SidebarManager.ApplyWindowSettings();
+-            };
+-        }
+-
+         private void SetupDefaultSettingsPage()
+         {
+             SettingsPage origin = AddPage(originId, Text.FormatKey("MENU_SETTINGS_TITLE"));
+diff --git a/RogueEssence/Menu/Settings/SidebarSettingsMenu.cs b/RogueEssence/Menu/Settings/SidebarSettingsMenu.cs
+new file mode 100644
+index 0000000..61847fc
+--- /dev/null
++++ b/RogueEssence/Menu/Settings/SidebarSettingsMenu.cs
+@@ -0,0 +1,43 @@
++using System.Collections.Generic;
++using RogueElements;
++
++namespace RogueEssence.Menu
++{
++    public class SidebarSettingsMenu : BaseSettingsMenu
++    {
++        public SidebarSettingsMenu() : this(MenuLabel.SETTINGS_MENU) { }
++
++        public SidebarSettingsMenu(string label)
++        {
++            Label = label;
++
++            MenuSetting[] choices = new MenuSetting[]
++            {
++                new MenuSetting(SidebarStrings.Get("Display"), 104, 132, new List<string>
++                {
++                    SidebarStrings.Get("Off"), SidebarStrings.Get("Move"), SidebarStrings.Get("Duplicate")
++                }, (int)SidebarManager.Settings.Mode, ConfirmSettings),
++                new MenuSetting(SidebarStrings.Get("Position"), 104, 132, new List<string>
++                {
++                    SidebarStrings.Get("Left"), SidebarStrings.Get("Right"), SidebarStrings.Get("Split")
++                }, (int)SidebarManager.Settings.Position, ConfirmSettings),
++                new MenuSetting(SidebarStrings.Get("WindowFormat"), 104, 132, new List<string>
++                {
++                    SidebarStrings.Get("Classic"), SidebarStrings.Get("Wide")
++                }, (int)SidebarManager.Settings.WindowFormat, ConfirmSettings)
++            };
++
++            Initialize(new Loc(16, 16), 288, SidebarStrings.Get("SettingsTitle"), choices);
++        }
++
++        private void ConfirmSettings()
++        {
++            SidebarManager.Settings.Mode = (SidebarMode)TotalChoices[0].CurrentChoice;
++            SidebarManager.Settings.Position = (SidebarPosition)TotalChoices[1].CurrentChoice;
++            SidebarManager.Settings.WindowFormat = (SidebarWindowFormat)TotalChoices[2].CurrentChoice;
++            SaveCurrentChoices();
++            SidebarManager.SaveSettings();
++            SidebarManager.ApplyWindowSettings();
++        }
++    }
++}
+diff --git a/RogueEssence/Sidebar/SidebarManager.cs b/RogueEssence/Sidebar/SidebarManager.cs
+index de6dcda..0fd87f7 100644
+--- a/RogueEssence/Sidebar/SidebarManager.cs
++++ b/RogueEssence/Sidebar/SidebarManager.cs
+@@ -131,6 +131,34 @@ namespace RogueEssence
+         public SidebarWindowFormat WindowFormat { get; set; } = SidebarWindowFormat.Wide;
+     }
+ 
++    internal readonly struct SidebarRegionPlan
++    {
++        public readonly int TeamStart;
++        public readonly int TeamEnd;
++        public readonly bool DrawObjective;
++        public readonly bool DrawMap;
++
++        private SidebarRegionPlan(int teamStart, int teamEnd, bool drawObjective, bool drawMap)
++        {
++            TeamStart = teamStart;
++            TeamEnd = teamEnd;
++            DrawObjective = drawObjective;
++            DrawMap = drawMap;
++        }
++
++        internal static SidebarRegionPlan Calculate(SidebarPosition position, bool leftSide, int teamCount)
++        {
++            int count = Math.Min(4, Math.Max(0, teamCount));
++            if (position != SidebarPosition.Split)
++                return new SidebarRegionPlan(0, count, true, true);
++
++            int middle = Math.Min(2, count);
++            return leftSide
++                ? new SidebarRegionPlan(0, middle, false, true)
++                : new SidebarRegionPlan(middle, count, true, false);
++        }
++    }
++
+     public sealed class SidebarObjective
+     {
+         public string Heading { get; }
+@@ -338,9 +366,9 @@ namespace RogueEssence
+             Rectangle left = ToLogical(layout.Left, zoom);
+             Rectangle right = ToLogical(layout.Right, zoom);
+             if (!left.IsEmpty)
+-                DrawSidebarRegion(spriteBatch, left, layout.EffectivePosition == SidebarPosition.Split, true, alpha, muted);
++                DrawSidebarRegion(spriteBatch, left, layout.EffectivePosition, true, alpha, muted);
+             if (!right.IsEmpty)
+-                DrawSidebarRegion(spriteBatch, right, true, false, alpha, muted);
++                DrawSidebarRegion(spriteBatch, right, layout.EffectivePosition, false, alpha, muted);
+ 
+             spriteBatch.End();
+         }
+@@ -354,10 +382,9 @@ namespace RogueEssence
+         }
+ 
+         private static void DrawSidebarRegion(SpriteBatch spriteBatch, Rectangle bounds,
+-            bool split, bool leftSide, float alpha, bool muted)
++            SidebarPosition position, bool leftSide, float alpha, bool muted)
+         {
+             GraphicsManager.Pixel.Draw(spriteBatch, bounds, null, new Color(18, 31, 28) * alpha);
+-            DrawPanel(spriteBatch, bounds, alpha);
+ 
+             if (muted)
+             {
+@@ -367,16 +394,10 @@ namespace RogueEssence
+ 
+             ExplorerTeam team = GetActiveTeam();
+             int count = team == null ? 0 : Math.Min(team.Players.Count, ExplorerTeam.MAX_TEAM_SLOTS);
+-            int start = 0;
+-            int end = count;
+-            if (split)
+-            {
+-                start = leftSide ? 0 : Math.Min(2, count);
+-                end = leftSide ? Math.Min(2, count) : count;
+-            }
++            SidebarRegionPlan plan = SidebarRegionPlan.Calculate(position, leftSide, count);
+ 
+             int y = bounds.Top + 4;
+-            for (int ii = start; ii < end; ii++)
++            for (int ii = plan.TeamStart; ii < plan.TeamEnd; ii++)
+             {
+                 DrawTeamCard(spriteBatch, new Rectangle(bounds.Left + 3, y,
+                     Math.Max(1, bounds.Width - 6), 40), team.Players[ii], ii, team.LeaderIndex == ii, alpha);
+@@ -385,13 +406,10 @@ namespace RogueEssence
+ 
+             Rectangle remainder = new Rectangle(bounds.Left + 3, y + 2,
+                 Math.Max(1, bounds.Width - 6), Math.Max(0, bounds.Bottom - y - 5));
+-            if (split)
+-            {
+-                if (leftSide)
+-                    DrawMap(spriteBatch, remainder, alpha);
+-                else
+-                    DrawObjective(spriteBatch, remainder, alpha);
+-            }
++            if (!plan.DrawObjective)
++                DrawMap(spriteBatch, remainder, alpha);
++            else if (!plan.DrawMap)
++                DrawObjective(spriteBatch, remainder, alpha);
+             else
+             {
+                 int objectiveHeight = Math.Min(46, Math.Max(30, remainder.Height / 3));
+-- 
+2.51.1.windows.1
+

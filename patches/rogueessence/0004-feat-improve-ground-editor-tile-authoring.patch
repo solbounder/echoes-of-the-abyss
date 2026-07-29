@@ -1,0 +1,383 @@
+From 5630d2ca491deed1ce4828d564fc1ddab61694c1 Mon Sep 17 00:00:00 2001
+From: solbounder <305808360+solbounder@users.noreply.github.com>
+Date: Thu, 16 Jul 2026 15:04:20 +0200
+Subject: [PATCH 4/5] feat: improve ground editor tile authoring
+
+---
+ .../Converters/TileSizedConverter.cs          |  4 +-
+ .../Converters/TileToThicknessConverter.cs    |  7 +-
+ .../Converters/TilesetScaledSizeConverter.cs  | 22 ++++++
+ .../RogueEssence/Tiles/TileBrowser.axaml      | 78 +++++++++++++------
+ .../RogueEssence/Tiles/TileBrowser.axaml.cs   |  3 +-
+ .../Tiles/TileBrowserViewModel.cs             |  7 ++
+ RogueEssence.Editor.Avalonia/EditModes.cs     |  2 +
+ .../GroundEditForm/GroundEditViewModel.cs     | 12 ++-
+ .../GroundTabTexturesViewModel.cs             | 65 ++++++++++++++++
+ .../GroundEditForm/GroundTabTextures.axaml    |  8 +-
+ 10 files changed, 176 insertions(+), 32 deletions(-)
+ create mode 100644 RogueEssence.Editor.Avalonia/Converters/TilesetScaledSizeConverter.cs
+
+diff --git a/RogueEssence.Editor.Avalonia/Converters/TileSizedConverter.cs b/RogueEssence.Editor.Avalonia/Converters/TileSizedConverter.cs
+index d201a68e..1c68f5ae 100644
+--- a/RogueEssence.Editor.Avalonia/Converters/TileSizedConverter.cs
++++ b/RogueEssence.Editor.Avalonia/Converters/TileSizedConverter.cs
+@@ -15,11 +15,11 @@ namespace RogueEssence.Dev.Converters
+     {
+         public object Convert(IList<object> values, Type targetType, object parameter, CultureInfo culture)
+         {
+-            if (values[0] is Loc tileXY && values[1] is int tileSize)
++            if (values[0] is Loc tileXY && values[1] is int tileSize && values[2] is int zoomPercent)
+             {
+                 bool useY = Boolean.Parse((string)parameter);
+                 int diff = useY ? tileXY.Y : tileXY.X;
+-                return diff * tileSize;
++                return diff * tileSize * zoomPercent / 100.0;
+             }
+             return 0;
+         }
+diff --git a/RogueEssence.Editor.Avalonia/Converters/TileToThicknessConverter.cs b/RogueEssence.Editor.Avalonia/Converters/TileToThicknessConverter.cs
+index bbe563fe..b138d828 100644
+--- a/RogueEssence.Editor.Avalonia/Converters/TileToThicknessConverter.cs
++++ b/RogueEssence.Editor.Avalonia/Converters/TileToThicknessConverter.cs
+@@ -14,8 +14,11 @@ namespace RogueEssence.Dev.Converters
+     {
+         public object Convert(IList<object> values, Type targetType, object parameter, CultureInfo culture)
+         {
+-            if (values[0] is TileFrame tileFrame && values[1] is int tileSize)
+-                return new Thickness(tileFrame.TexLoc.X * tileSize, tileFrame.TexLoc.Y * tileSize, 0, 0);
++            if (values[0] is TileFrame tileFrame && values[1] is int tileSize && values[2] is int zoomPercent)
++            {
++                double scaledTileSize = tileSize * zoomPercent / 100.0;
++                return new Thickness(tileFrame.TexLoc.X * scaledTileSize, tileFrame.TexLoc.Y * scaledTileSize, 0, 0);
++            }
+             return new Thickness();
+         }
+     }
+diff --git a/RogueEssence.Editor.Avalonia/Converters/TilesetScaledSizeConverter.cs b/RogueEssence.Editor.Avalonia/Converters/TilesetScaledSizeConverter.cs
+new file mode 100644
+index 00000000..02bee391
+--- /dev/null
++++ b/RogueEssence.Editor.Avalonia/Converters/TilesetScaledSizeConverter.cs
+@@ -0,0 +1,22 @@
++using System;
++using System.Collections.Generic;
++using System.Globalization;
++using Avalonia.Data.Converters;
++
++namespace RogueEssence.Dev.Converters
++{
++    public class TilesetScaledSizeConverter : IMultiValueConverter
++    {
++        public object Convert(IList<object> values, Type targetType, object parameter, CultureInfo culture)
++        {
++            if (values[0] is string tileset && !String.IsNullOrEmpty(tileset) && values[1] is int zoomPercent)
++            {
++                var bitmap = DevDataManager.GetTileset(tileset);
++                bool useHeight = Boolean.Parse((string)parameter);
++                int size = useHeight ? bitmap.PixelSize.Height : bitmap.PixelSize.Width;
++                return size * zoomPercent / 100.0;
++            }
++            return 0.0;
++        }
++    }
++}
+diff --git a/RogueEssence.Editor.Avalonia/DataEditor/Editors/RogueEssence/Tiles/TileBrowser.axaml b/RogueEssence.Editor.Avalonia/DataEditor/Editors/RogueEssence/Tiles/TileBrowser.axaml
+index d4a018ef..c605c1a8 100644
+--- a/RogueEssence.Editor.Avalonia/DataEditor/Editors/RogueEssence/Tiles/TileBrowser.axaml
++++ b/RogueEssence.Editor.Avalonia/DataEditor/Editors/RogueEssence/Tiles/TileBrowser.axaml
+@@ -18,6 +18,7 @@
+     <converters:TilesetConverter x:Key="TilesetConverter"/>
+     <converters:FrameConverter x:Key="FrameConverter"/>
+     <converters:MultiSelectConverter x:Key="MultiSelectConverter"/>
++    <converters:TilesetScaledSizeConverter x:Key="TilesetScaledSizeConverter"/>
+   </UserControl.Resources>
+   <Grid>
+     <Grid.RowDefinitions>
+@@ -67,31 +68,58 @@
+         <Button Command="{Binding btnDeleteFrame_Click}" Margin="4,2" Grid.Row="3" Grid.Column="1">Delete</Button>
+       </Grid>
+     </Grid>
+-    <ScrollViewer HorizontalScrollBarVisibility="Visible" VerticalScrollBarVisibility="Visible" Grid.Row="0" Grid.Column="0" Grid.RowSpan="3">
+-      <Grid>
+-        <Image Source="{Binding CurrentTileset, Converter={StaticResource TilesetConverter}}" PointerPressed="picTileset_Click" VerticalAlignment="Top" HorizontalAlignment="Left" Margin="0"/>
+-        <Border VerticalAlignment="Top" HorizontalAlignment="Left" IsVisible="{Binding BorderPresent}" BorderThickness="1" BorderBrush="Red">
+-          <Border.Margin>
+-            <MultiBinding Converter="{StaticResource TileToThicknessConverter}">
+-              <Binding Path="SelectedTile"/>
+-              <Binding Path="TileSize"/>
+-            </MultiBinding>
+-          </Border.Margin>
+-          <Border.Width>
+-            <MultiBinding Converter="{StaticResource TileSizedConverter}" ConverterParameter="false">
+-              <Binding Path="MultiSelect"/>
+-              <Binding Path="TileSize"/>
+-            </MultiBinding>
+-          </Border.Width>
+-          <Border.Height>
+-            <MultiBinding Converter="{StaticResource TileSizedConverter}" ConverterParameter="true">
+-              <Binding Path="MultiSelect"/>
+-              <Binding Path="TileSize"/>
+-            </MultiBinding>
+-          </Border.Height>
+-        </Border>
+-      </Grid>
+-    </ScrollViewer>
++    <Grid Grid.Row="0" Grid.Column="0" Grid.RowSpan="3">
++      <Grid.RowDefinitions>
++        <RowDefinition Height="Auto"/>
++        <RowDefinition/>
++      </Grid.RowDefinitions>
++      <StackPanel Orientation="Horizontal" Margin="4,2">
++        <TextBlock VerticalAlignment="Center">Zoom:</TextBlock>
++        <NumericUpDown Value="{Binding ZoomPercent}" Minimum="50" Maximum="800" Increment="25" Width="82" Margin="6,0"/>
++        <TextBlock VerticalAlignment="Center">%  Left: tile · Right: second corner</TextBlock>
++      </StackPanel>
++      <ScrollViewer HorizontalScrollBarVisibility="Visible" VerticalScrollBarVisibility="Visible" Grid.Row="1">
++        <Grid>
++          <Image Source="{Binding CurrentTileset, Converter={StaticResource TilesetConverter}}" PointerPressed="picTileset_Click" VerticalAlignment="Top" HorizontalAlignment="Left" Stretch="Fill" Margin="0">
++            <Image.Width>
++              <MultiBinding Converter="{StaticResource TilesetScaledSizeConverter}" ConverterParameter="false">
++                <Binding Path="CurrentTileset"/>
++                <Binding Path="ZoomPercent"/>
++              </MultiBinding>
++            </Image.Width>
++            <Image.Height>
++              <MultiBinding Converter="{StaticResource TilesetScaledSizeConverter}" ConverterParameter="true">
++                <Binding Path="CurrentTileset"/>
++                <Binding Path="ZoomPercent"/>
++              </MultiBinding>
++            </Image.Height>
++          </Image>
++          <Border VerticalAlignment="Top" HorizontalAlignment="Left" IsVisible="{Binding BorderPresent}" BorderThickness="2" BorderBrush="Red">
++            <Border.Margin>
++              <MultiBinding Converter="{StaticResource TileToThicknessConverter}">
++                <Binding Path="SelectedTile"/>
++                <Binding Path="TileSize"/>
++                <Binding Path="ZoomPercent"/>
++              </MultiBinding>
++            </Border.Margin>
++            <Border.Width>
++              <MultiBinding Converter="{StaticResource TileSizedConverter}" ConverterParameter="false">
++                <Binding Path="MultiSelect"/>
++                <Binding Path="TileSize"/>
++                <Binding Path="ZoomPercent"/>
++              </MultiBinding>
++            </Border.Width>
++            <Border.Height>
++              <MultiBinding Converter="{StaticResource TileSizedConverter}" ConverterParameter="true">
++                <Binding Path="MultiSelect"/>
++                <Binding Path="TileSize"/>
++                <Binding Path="ZoomPercent"/>
++              </MultiBinding>
++            </Border.Height>
++          </Border>
++        </Grid>
++      </ScrollViewer>
++    </Grid>
+     <views:SearchListBox DataContext="{Binding Tilesets}" Margin="4" Grid.Row="1" Grid.Column="1">
+       <views:SearchListBox.ContextMenu>
+         <ContextMenu>
+diff --git a/RogueEssence.Editor.Avalonia/DataEditor/Editors/RogueEssence/Tiles/TileBrowser.axaml.cs b/RogueEssence.Editor.Avalonia/DataEditor/Editors/RogueEssence/Tiles/TileBrowser.axaml.cs
+index ed85fc0e..af5bbc65 100644
+--- a/RogueEssence.Editor.Avalonia/DataEditor/Editors/RogueEssence/Tiles/TileBrowser.axaml.cs
++++ b/RogueEssence.Editor.Avalonia/DataEditor/Editors/RogueEssence/Tiles/TileBrowser.axaml.cs
+@@ -27,7 +27,8 @@ namespace RogueEssence.Dev.Views
+             PointerPoint pt = e.GetCurrentPoint((IVisual)sender);
+             TileBrowserViewModel vm = (TileBrowserViewModel)DataContext;
+             
+-            Loc clickedLoc = new Loc((int)pt.Position.X / vm.TileSize, (int)pt.Position.Y / vm.TileSize);
++            double scaledTileSize = vm.TileSize * vm.ZoomPercent / 100.0;
++            Loc clickedLoc = new Loc((int)(pt.Position.X / scaledTileSize), (int)(pt.Position.Y / scaledTileSize));
+             vm.SelectTile(clickedLoc, pt.Properties.IsRightButtonPressed, (e.KeyModifiers & KeyModifiers.Shift) != KeyModifiers.None);
+         }
+     }
+diff --git a/RogueEssence.Editor.Avalonia/DataEditor/Editors/RogueEssence/Tiles/TileBrowserViewModel.cs b/RogueEssence.Editor.Avalonia/DataEditor/Editors/RogueEssence/Tiles/TileBrowserViewModel.cs
+index 5c75a887..cc325870 100644
+--- a/RogueEssence.Editor.Avalonia/DataEditor/Editors/RogueEssence/Tiles/TileBrowserViewModel.cs
++++ b/RogueEssence.Editor.Avalonia/DataEditor/Editors/RogueEssence/Tiles/TileBrowserViewModel.cs
+@@ -201,6 +201,13 @@ namespace RogueEssence.Dev.ViewModels
+             }
+         }
+ 
++        private int zoomPercent = 200;
++        public int ZoomPercent
++        {
++            get => zoomPercent;
++            set => this.RaiseAndSetIfChanged(ref zoomPercent, Math.Max(50, Math.Min(800, value)));
++        }
++
+         public bool CanMultiSelect;
+ 
+ 
+diff --git a/RogueEssence.Editor.Avalonia/EditModes.cs b/RogueEssence.Editor.Avalonia/EditModes.cs
+index bced029f..66e399fa 100644
+--- a/RogueEssence.Editor.Avalonia/EditModes.cs
++++ b/RogueEssence.Editor.Avalonia/EditModes.cs
+@@ -10,6 +10,8 @@ namespace RogueEssence.Dev
+         Rectangle = 1,
+         Fill = 2,
+         Eyedrop = 3,
++        Copy = 4,
++        Paste = 5,
+     }
+ 
+     public enum EntEditMode
+diff --git a/RogueEssence.Editor.Avalonia/ViewModels/GroundEditForm/GroundEditViewModel.cs b/RogueEssence.Editor.Avalonia/ViewModels/GroundEditForm/GroundEditViewModel.cs
+index cd6d5b42..4235228b 100644
+--- a/RogueEssence.Editor.Avalonia/ViewModels/GroundEditForm/GroundEditViewModel.cs
++++ b/RogueEssence.Editor.Avalonia/ViewModels/GroundEditForm/GroundEditViewModel.cs
+@@ -556,7 +556,7 @@ namespace RogueEssence.Dev.ViewModels
+         {
+             lock (GameBase.lockObj)
+             {
+-                if (input.BaseKeyDown(Microsoft.Xna.Framework.Input.Keys.LeftControl))
++                if (input.BaseKeyDown(Microsoft.Xna.Framework.Input.Keys.LeftControl) || input.BaseKeyDown(Microsoft.Xna.Framework.Input.Keys.RightControl))
+                 {
+                     if (input.BaseKeyPressed(Microsoft.Xna.Framework.Input.Keys.Z) && input.BaseKeyDown(Microsoft.Xna.Framework.Input.Keys.LeftShift))
+                     {
+@@ -568,6 +568,16 @@ namespace RogueEssence.Dev.ViewModels
+                         mnuUndo_Click();
+                         return;
+                     }
++                    else if (selectedTabIndex == 0 && input.BaseKeyPressed(Microsoft.Xna.Framework.Input.Keys.C))
++                    {
++                        Textures.BeginCopy();
++                        return;
++                    }
++                    else if (selectedTabIndex == 0 && input.BaseKeyPressed(Microsoft.Xna.Framework.Input.Keys.V))
++                    {
++                        Textures.BeginPaste();
++                        return;
++                    }
+                 }
+                 switch (selectedTabIndex)
+                 {
+diff --git a/RogueEssence.Editor.Avalonia/ViewModels/GroundEditForm/GroundTabTexturesViewModel.cs b/RogueEssence.Editor.Avalonia/ViewModels/GroundEditForm/GroundTabTexturesViewModel.cs
+index 9e5605d0..4f730a51 100644
+--- a/RogueEssence.Editor.Avalonia/ViewModels/GroundEditForm/GroundTabTexturesViewModel.cs
++++ b/RogueEssence.Editor.Avalonia/ViewModels/GroundEditForm/GroundTabTexturesViewModel.cs
+@@ -1,6 +1,7 @@
+ ﻿using RogueElements;
+ using RogueEssence.Content;
+ using RogueEssence.Dungeon;
++using ReactiveUI;
+ using System;
+ using System.Collections.Generic;
+ 
+@@ -16,6 +17,8 @@ namespace RogueEssence.Dev.ViewModels
+             AutotileBrowser = new AutotileBrowserViewModel();
+         }
+ 
++        private AutoTile[][] copiedRegion;
++
+         private TileEditMode texMode;
+         public TileEditMode TexMode
+         {
+@@ -110,7 +113,69 @@ namespace RogueEssence.Dev.ViewModels
+                             eyedropTile(tileCoords);
+                     }
+                     break;
++                case TileEditMode.Copy:
++                    {
++                        CanvasStroke<AutoTile>.ProcessCanvasInput(input, tileCoords, inWindow,
++                            () => new RectStroke<AutoTile>(tileCoords, new AutoTile()),
++                            () => null,
++                            copyRegion, ref GroundEditScene.Instance.AutoTileInProgress);
++                    }
++                    break;
++                case TileEditMode.Paste:
++                    {
++                        CanvasStroke<AutoTile>.ProcessCanvasInput(input, tileCoords, inWindow,
++                            () => copiedRegion == null ? null : new ClusterStroke<AutoTile>(tileCoords, copiedRegion),
++                            () => null,
++                            paintStroke, ref GroundEditScene.Instance.AutoTileInProgress);
++                    }
++                    break;
++            }
++        }
++
++        public bool HasCopiedRegion => copiedRegion != null;
++
++        public string CopiedRegionLabel
++        {
++            get
++            {
++                if (copiedRegion == null)
++                    return "Ctrl+C: drag a region on the map · Ctrl+V: paste it";
++                return String.Format("Copied {0} x {1} tiles from the active texture layer", copiedRegion.Length, copiedRegion[0].Length);
++            }
++        }
++
++        public void BeginCopy()
++        {
++            GroundEditScene.Instance.AutoTileInProgress = null;
++            TexMode = TileEditMode.Copy;
++        }
++
++        public void BeginPaste()
++        {
++            if (copiedRegion == null)
++                return;
++            GroundEditScene.Instance.AutoTileInProgress = null;
++            TexMode = TileEditMode.Paste;
++        }
++
++        private void copyRegion(CanvasStroke<AutoTile> stroke)
++        {
++            Rect mapBounds = new Rect(0, 0, ZoneManager.Instance.CurrentGround.Width, ZoneManager.Instance.CurrentGround.Height);
++            Rect selected = Rect.Intersect(stroke.CoveredRect, mapBounds);
++            if (selected.Size.X <= 0 || selected.Size.Y <= 0)
++                return;
++
++            copiedRegion = new AutoTile[selected.Size.X][];
++            for (int xx = 0; xx < selected.Size.X; xx++)
++            {
++                copiedRegion[xx] = new AutoTile[selected.Size.Y];
++                for (int yy = 0; yy < selected.Size.Y; yy++)
++                    copiedRegion[xx][yy] = ZoneManager.Instance.CurrentGround.Layers[Layers.ChosenLayer].Tiles[selected.X + xx][selected.Y + yy].Copy();
+             }
++
++            this.RaisePropertyChanged(nameof(HasCopiedRegion));
++            this.RaisePropertyChanged(nameof(CopiedRegionLabel));
++            TexMode = TileEditMode.Paste;
+         }
+ 
+ 
+diff --git a/RogueEssence.Editor.Avalonia/Views/GroundEditForm/GroundTabTextures.axaml b/RogueEssence.Editor.Avalonia/Views/GroundEditForm/GroundTabTextures.axaml
+index 624a6723..cc280213 100644
+--- a/RogueEssence.Editor.Avalonia/Views/GroundEditForm/GroundTabTextures.axaml
++++ b/RogueEssence.Editor.Avalonia/Views/GroundEditForm/GroundTabTextures.axaml
+@@ -16,7 +16,7 @@
+   </UserControl.Resources>
+   <Grid Margin="4" >
+     <Grid.RowDefinitions>
+-      <RowDefinition Height="38"/>
++      <RowDefinition Height="58"/>
+       <RowDefinition/>
+     </Grid.RowDefinitions>
+     <Grid.ColumnDefinitions>
+@@ -28,18 +28,24 @@
+       <Grid.RowDefinitions>
+         <RowDefinition Height="16"/>
+         <RowDefinition Height="26"/>
++        <RowDefinition Height="16"/>
+       </Grid.RowDefinitions>
+       <Grid.ColumnDefinitions>
+         <ColumnDefinition/>
+         <ColumnDefinition/>
+         <ColumnDefinition/>
+         <ColumnDefinition/>
++        <ColumnDefinition/>
++        <ColumnDefinition/>
+       </Grid.ColumnDefinitions>
+       <TextBlock Margin="4,2" VerticalAlignment="Bottom" Grid.Row="0" Grid.Column="0">Mode</TextBlock>
+       <RadioButton IsChecked="{Binding Path=TexMode, Converter={StaticResource ComparisonConverter}, ConverterParameter={x:Static local:TileEditMode.Draw}}" VerticalAlignment="Top" Margin="2" Grid.Row="1" Grid.Column="0">Draw</RadioButton>
+       <RadioButton IsChecked="{Binding Path=TexMode, Converter={StaticResource ComparisonConverter}, ConverterParameter={x:Static local:TileEditMode.Rectangle}}" VerticalAlignment="Top" Margin="2" Grid.Row="1" Grid.Column="1">Rectangle</RadioButton>
+       <RadioButton IsChecked="{Binding Path=TexMode, Converter={StaticResource ComparisonConverter}, ConverterParameter={x:Static local:TileEditMode.Fill}}" VerticalAlignment="Top" Margin="2" Grid.Row="1" Grid.Column="2">Fill</RadioButton>
+       <RadioButton IsChecked="{Binding Path=TexMode, Converter={StaticResource ComparisonConverter}, ConverterParameter={x:Static local:TileEditMode.Eyedrop}}" VerticalAlignment="Top" Margin="2" Grid.Row="1" Grid.Column="3">Eyedrop</RadioButton>
++      <RadioButton IsChecked="{Binding Path=TexMode, Converter={StaticResource ComparisonConverter}, ConverterParameter={x:Static local:TileEditMode.Copy}}" VerticalAlignment="Top" Margin="2" Grid.Row="1" Grid.Column="4">Copy region</RadioButton>
++      <RadioButton IsChecked="{Binding Path=TexMode, Converter={StaticResource ComparisonConverter}, ConverterParameter={x:Static local:TileEditMode.Paste}}" IsEnabled="{Binding HasCopiedRegion}" VerticalAlignment="Top" Margin="2" Grid.Row="1" Grid.Column="5">Paste region</RadioButton>
++      <TextBlock Text="{Binding CopiedRegionLabel}" Margin="4,0" Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="6"/>
+     </Grid>
+     <TabControl TabStripPlacement="Top" SelectedIndex="{Binding TabIndex}" Margin="4" Grid.Row="1" Grid.Column="1">
+       <TabItem Header="Tiles" >

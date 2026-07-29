@@ -1,0 +1,10 @@
+.gitattributes text eol=lf
+patches/rogueessence/*.patch text eol=lf whitespace=-blank-at-eol
+patches/rogueessence/series.json text eol=lf
+licenses/nuget-url-only/* text eol=lf
+
+# New-CampaignZones.ps1 emits byte-deterministic LF output. Keep the
+# canonical generated campaign files identical on autocrlf Windows clones.
+quest/Echoes_of_the_Abyss/Data/Zone/index.idx text eol=lf
+quest/Echoes_of_the_Abyss/Data/Zone/eota_*.json text eol=lf
+quest/Echoes_of_the_Abyss/Data/Script/echoes_of_the_abyss/zone/*/init.lua text eol=lf

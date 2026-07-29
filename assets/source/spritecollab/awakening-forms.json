@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "repository": "https://github.com/PMDCollab/SpriteCollab.git",
+  "commit": "466f853e154ce5e68423794eaef5957541795c08",
+  "license": "CC BY-NC 4.0",
+  "licensePath": "license_history/LICENSE.CC_BY-NC_4.md",
+  "pmdoRawAssetCommit": "03c80dad937911572f8fb19903771a47956fc696",
+  "indexSha256": "5362DB3442EDD14EC585F51B58471CE418C778C2CFF573CED1F73E342BC92C0D",
+  "forms": [
+    {"dex":"0208","species":"steelix","form":1,"normal":true,"shiny":true,"outputSha256":"581DADA75C0085D87C0CB89653507A15EE1085069A857824C2A2AEEDF250AC72"},
+    {"dex":"0248","species":"tyranitar","form":1,"normal":true,"shiny":false,"outputSha256":"CFA49B207D4524F49CFA83CF347E922BD9A71109B9C2F6606836446567F52B9C"},
+    {"dex":"0308","species":"medicham","form":1,"normal":true,"shiny":false,"outputSha256":"E27B3C6C23E957185CA00FD9C82E280B105AB0C708C0A076DFE20594D3C42B19"},
+    {"dex":"0310","species":"manectric","form":1,"normal":true,"shiny":true,"outputSha256":"C3A6040314ECDAE2E3F914198E9AD8DABD1EE364FC576715D2D3EC7B7D939269"},
+    {"dex":"0334","species":"altaria","form":1,"normal":true,"shiny":true,"outputSha256":"DB2262AC0BFCF3855BEB5A5E5ECC517D62E58727BD4167D5187AF6ED5BAB1B27"}
+  ]
+}

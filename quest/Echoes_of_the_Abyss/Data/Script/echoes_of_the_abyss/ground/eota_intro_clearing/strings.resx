@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="Intro_S0_A_001" xml:space="preserve"><value>Deep beneath the mist lies a place almost everyone has forgotten.</value></data>
+  <data name="Intro_S0_A_002" xml:space="preserve"><value>Paths, houses, and voices wait there. Very quiet. But not gone.</value></data>
+  <data name="Intro_S0_A_003" xml:space="preserve"><value>Sometimes a memory bubbles to the surface like air through water.</value></data>
+  <data name="Intro_S0_A_004" xml:space="preserve"><value>Today, something else came up.</value></data>
+  <data name="Intro_S0_A_005" xml:space="preserve"><value>A new Pokémon. Alone in a meadow.</value></data>
+  <data name="Intro_S0_B_001" xml:space="preserve"><value>Hey! Hello? Please wake up!</value></data>
+  <data name="Intro_S0_B_002" xml:space="preserve"><value>Oh! You are breathing. Phew. I was expecting a very bad morning.</value></data>
+  <data name="Intro_S0_B_003" xml:space="preserve"><value>Can you stand? Slowly. The ground is not going anywhere.</value></data>
+  <data name="Intro_S0_B_Question" xml:space="preserve"><value>How do you respond?</value></data>
+  <data name="Intro_S0_B_Answer_1" xml:space="preserve"><value>Where am I?</value></data>
+  <data name="Intro_S0_B_Answer_2" xml:space="preserve"><value>Who are you?</value></data>
+  <data name="Intro_S0_B_Answer_3" xml:space="preserve"><value>Stay silent</value></data>
+  <data name="Intro_S0_B_Reply_1" xml:space="preserve"><value>In a clearing behind Echohaven. Do not worry, I know the way back.</value></data>
+  <data name="Intro_S0_B_Reply_2" xml:space="preserve"><value>I am Celebi. I live in Echohaven, and I do not normally find Pokémon lying in the grass.</value></data>
+  <data name="Intro_S0_B_Reply_3" xml:space="preserve"><value>Okay. We can be quiet together. I can do that too. For about three seconds.</value></data>
+  <data name="Intro_S0_B_004" xml:space="preserve"><value>You do not need to explain anything yet. First, let us get you somewhere safe.</value></data>
+  <data name="Intro_S0_B_005" xml:space="preserve"><value>Echohaven has water, food, and Chatot. Chatot has a form for absolutely everything.</value></data>
+  <data name="Intro_S0_B_006" xml:space="preserve"><value>Come on! I will show you the way. If your legs wobble, we will just walk slowly.</value></data>
+</root>

@@ -1,0 +1,1034 @@
+From eb7079a0a7b66e84c0c28c1cf72a760564e7a817 Mon Sep 17 00:00:00 2001
+From: solbounder <305808360+solbounder@users.noreply.github.com>
+Date: Wed, 22 Jul 2026 08:00:00 +0000
+Subject: [PATCH 09/10] feat: add optional widescreen sidebar
+
+---
+ RogueEssence/Content/GraphicsManager.cs       |   6 +-
+ RogueEssence/Dungeon/DungeonScene.cs          | 186 +++++-
+ RogueEssence/GameBase.cs                      |  16 +-
+ RogueEssence/Lua/LuaEngine.cs                 |   2 +
+ RogueEssence/Lua/ScriptGame.cs                |  17 +
+ .../Menu/Settings/SettingsTitleMenu.cs        |  35 +
+ RogueEssence/Scene/GameManager.cs             |   2 +
+ RogueEssence/Sidebar/SidebarManager.cs        | 625 ++++++++++++++++++
+ 8 files changed, 882 insertions(+), 7 deletions(-)
+ create mode 100644 RogueEssence/Sidebar/SidebarManager.cs
+
+diff --git a/RogueEssence/Content/GraphicsManager.cs b/RogueEssence/Content/GraphicsManager.cs
+index 1d5fbc58..8aadc4b3 100644
+--- a/RogueEssence/Content/GraphicsManager.cs
++++ b/RogueEssence/Content/GraphicsManager.cs
+@@ -213,7 +213,7 @@ namespace RogueEssence.Content
+             {
+                 graphics.IsFullScreen = false;
+                 windowZoom = mode;
+-                graphics.PreferredBackBufferWidth = WindowWidth;
++                graphics.PreferredBackBufferWidth = SidebarManager.GetPreferredLogicalWidth() * windowZoom;
+                 graphics.PreferredBackBufferHeight = WindowHeight;
+             }
+ 
+@@ -229,8 +229,8 @@ namespace RogueEssence.Content
+         /// <returns></returns>
+         public static Loc GetGameScreenOffset()
+         {
+-            return new Loc((GraphicsDevice.PresentationParameters.BackBufferWidth - WindowWidth) / 2,
+-                (GraphicsDevice.PresentationParameters.BackBufferHeight - WindowHeight) / 2);
++            SidebarLayout layout = SidebarManager.GetLayout();
++            return new Loc(layout.Game.X, layout.Game.Y);
+         }
+ 
+         /// <summary>
+diff --git a/RogueEssence/Dungeon/DungeonScene.cs b/RogueEssence/Dungeon/DungeonScene.cs
+index 65608c9e..b817bf40 100644
+--- a/RogueEssence/Dungeon/DungeonScene.cs
++++ b/RogueEssence/Dungeon/DungeonScene.cs
+@@ -1092,7 +1092,7 @@ namespace RogueEssence.Dungeon
+                     DrawGame(spriteBatch);
+ 
+                 //draw minimap
+-                if ((ShowMap != MinimapState.None) && !Turn && CurrentPreviewMove == -1 && !ShowActions && !DataManager.Instance.Save.CutsceneMode && !ZoneManager.Instance.CurrentMap.HideMinimap && MenuManager.Instance.MenuCount == 0)
++                if ((ShowMap != MinimapState.None) && !Turn && CurrentPreviewMove == -1 && !ShowActions && !DataManager.Instance.Save.CutsceneMode && !ZoneManager.Instance.CurrentMap.HideMinimap && MenuManager.Instance.MenuCount == 0 && !(SidebarManager.MoveOriginalHud && ShowMap == MinimapState.Clear))
+                 {
+                     spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend, SamplerState.PointClamp, null, null, null, Matrix.CreateScale(new Vector3(matrixScale, matrixScale, 1)));
+ 
+@@ -1290,7 +1290,7 @@ namespace RogueEssence.Dungeon
+ 
+ 
+             //HP bars
+-            if (!Turn && CurrentPreviewMove == -1 && !DataManager.Instance.Save.CutsceneMode)
++            if (!Turn && CurrentPreviewMove == -1 && !DataManager.Instance.Save.CutsceneMode && !SidebarManager.MoveOriginalHud)
+             {
+                 if (ActiveTeam.Players.Count > 1)
+                 {
+@@ -1346,6 +1346,188 @@ namespace RogueEssence.Dungeon
+             spriteBatch.End();
+         }
+ 
++        /// <summary>
++        /// Draws the clear/detail minimap in a bounded sidebar rectangle.  It
++        /// deliberately shares the discovery, sight, trap and actor rules of
++        /// the original minimap and remains visible while a regular menu is up.
++        /// </summary>
++        public void DrawSidebarMinimap(SpriteBatch spriteBatch, Rectangle bounds, float alpha)
++        {
++            if (ZoneManager.Instance.CurrentMap == null || ShowMap == MinimapState.None ||
++                Turn || CurrentPreviewMove != -1 || ShowActions ||
++                DataManager.Instance.Save.CutsceneMode || ZoneManager.Instance.CurrentMap.HideMinimap)
++                return;
++
++            TileSheet mapSheet = GraphicsManager.MapSheet;
++            int maxWidth = Math.Max(1, bounds.Width / mapSheet.TileWidth);
++            int maxHeight = Math.Max(1, bounds.Height / mapSheet.TileHeight);
++            float mapVis = ShowMap == MinimapState.Clear ?
++                0.01f * DiagManager.Instance.CurSettings.Minimap : 1f;
++            mapVis *= alpha;
++            Vector2 mapStart = new Vector2(bounds.X, bounds.Y);
++
++            TerrainData.Mobility mobility = TerrainData.Mobility.Passable;
++            if (ShowMap == MinimapState.Detail)
++                mobility |= TerrainData.Mobility.Water | TerrainData.Mobility.Lava | TerrainData.Mobility.Abyss;
++
++            Loc centerLoc = FocusedCharacter == null ? new Loc() : FocusedCharacter.CharLoc;
++            Loc startLoc = new Loc(
++                Math.Max(0, Math.Min(centerLoc.X - maxWidth / 2, ZoneManager.Instance.CurrentMap.Width - maxWidth)),
++                Math.Max(0, Math.Min(centerLoc.Y - maxHeight / 2, ZoneManager.Instance.CurrentMap.Height - maxHeight)));
++            bool seeTrap = CanSeeTraps();
++
++            for (int ii = startLoc.X; ii < ZoneManager.Instance.CurrentMap.Width && ii - startLoc.X < maxWidth; ii++)
++            {
++                for (int jj = startLoc.Y; jj < ZoneManager.Instance.CurrentMap.Height && jj - startLoc.Y < maxHeight; jj++)
++                {
++                    Map.DiscoveryState discovery = ZoneManager.Instance.CurrentMap.DiscoveryArray[ii][jj];
++                    if (SeeAll)
++                        discovery = Map.DiscoveryState.Traversed;
++                    if (discovery == Map.DiscoveryState.None)
++                        continue;
++
++                    Vector2 destVector = mapStart + (new Vector2(ii, jj) - startLoc.ToVector2()) *
++                        new Vector2(mapSheet.TileWidth, mapSheet.TileHeight);
++                    Tile tile = ZoneManager.Instance.CurrentMap.Tiles[ii][jj];
++                    TerrainData terrain = (TerrainData)tile.Data.GetData();
++                    if (ShowMap == MinimapState.Detail && terrain.MinimapColor != Color.White &&
++                        terrain.MinimapColor != Color.Transparent)
++                    {
++                        GraphicsManager.Pixel.Draw(spriteBatch, destVector, null,
++                            terrain.MinimapColor * alpha, new Vector2(mapSheet.TileWidth, mapSheet.TileHeight));
++                    }
++
++                    if (!ZoneManager.Instance.CurrentMap.TileBlocked(new Loc(ii, jj), mobility))
++                    {
++                        int settingsIdx = ShowMap == MinimapState.Detail ? 0 :
++                            (int)DiagManager.Instance.CurSettings.MinimapColor;
++                        Color blockColor = discovery == Map.DiscoveryState.Traversed ?
++                            Settings.MinimapColors[settingsIdx].explored :
++                            Settings.MinimapColors[settingsIdx].unexplored;
++                        if (ZoneManager.Instance.CurrentMap.TerrainBlocked(new Loc(ii, jj - 1), mobility))
++                            mapSheet.DrawTile(spriteBatch, destVector, 0, 0, blockColor * mapVis);
++                        if (ZoneManager.Instance.CurrentMap.TerrainBlocked(new Loc(ii, jj + 1), mobility))
++                            mapSheet.DrawTile(spriteBatch, destVector, 0, 1, blockColor * mapVis);
++                        if (ZoneManager.Instance.CurrentMap.TerrainBlocked(new Loc(ii - 1, jj), mobility))
++                            mapSheet.DrawTile(spriteBatch, destVector, 1, 0, blockColor * mapVis);
++                        if (ZoneManager.Instance.CurrentMap.TerrainBlocked(new Loc(ii + 1, jj), mobility))
++                            mapSheet.DrawTile(spriteBatch, destVector, 1, 1, blockColor * mapVis);
++                    }
++
++                    if (discovery == Map.DiscoveryState.Traversed && !String.IsNullOrEmpty(tile.Effect.ID) &&
++                        (tile.Effect.Exposed || SeeAll))
++                    {
++                        TileData entry = tile.Effect.Revealed || seeTrap ?
++                            DataManager.Instance.GetTile(tile.Effect.ID) :
++                            DataManager.Instance.GetTile(DataManager.Instance.DefaultTile);
++                        mapSheet.DrawTile(spriteBatch, destVector, entry.MinimapIcon.X,
++                            entry.MinimapIcon.Y, entry.MinimapColor * mapVis);
++                    }
++                }
++            }
++
++            foreach (MapItem item in ZoneManager.Instance.CurrentMap.Items)
++            {
++                bool seeItem = SeeAll;
++                if (!seeItem)
++                {
++                    TerrainData terrain = (TerrainData)ZoneManager.Instance.CurrentMap.Tiles[item.TileLoc.X][item.TileLoc.Y].Data.GetData();
++                    if (terrain.ItemDraw != TerrainData.TileItemDraw.Hide)
++                    {
++                        seeItem = ZoneManager.Instance.CurrentMap.DiscoveryArray[item.TileLoc.X][item.TileLoc.Y] == Map.DiscoveryState.Traversed;
++                        if (!seeItem)
++                        {
++                            foreach (Character member in ActiveTeam.Players)
++                            {
++                                if (member.SeeItems) { seeItem = true; break; }
++                            }
++                        }
++                    }
++                    else
++                    {
++                        foreach (Character member in ActiveTeam.Players)
++                        {
++                            if (member.SeeWallItems && (member.SeeItems ||
++                                member.CanSeeLoc(item.TileLoc, Map.SightRange.Clear)))
++                            {
++                                seeItem = true;
++                                break;
++                            }
++                        }
++                    }
++                }
++                if (seeItem)
++                    DrawSidebarMapMarker(spriteBatch, mapSheet, mapStart, startLoc,
++                        maxWidth, maxHeight, item.TileLoc, Color.Cyan * mapVis, false);
++            }
++
++            foreach (Team team in ZoneManager.Instance.CurrentMap.MapTeams)
++            {
++                foreach (Character character in team.EnumerateChars())
++                {
++                    if (character.Dead)
++                        continue;
++                    bool seen = SeeAll;
++                    foreach (Character player in ActiveTeam.Players)
++                    {
++                        if (!player.Dead && player.CanSeeCharacter(character)) { seen = true; break; }
++                    }
++                    if (seen)
++                    {
++                        SkinData skinData = DataManager.Instance.GetSkin(character.Appearance.Skin);
++                        DrawSidebarMapMarker(spriteBatch, mapSheet, mapStart, startLoc,
++                            maxWidth, maxHeight, character.CharLoc, skinData.MinimapColor * mapVis, false);
++                    }
++                }
++            }
++
++            foreach (Team team in ZoneManager.Instance.CurrentMap.AllyTeams)
++            {
++                foreach (Character character in team.EnumerateChars())
++                {
++                    if (character.Dead)
++                        continue;
++                    bool seen = SeeAll;
++                    foreach (Character player in ActiveTeam.Players)
++                    {
++                        if (!player.Dead && player.CanSeeCharacter(character)) { seen = true; break; }
++                    }
++                    if (seen)
++                        DrawSidebarMapMarker(spriteBatch, mapSheet, mapStart, startLoc,
++                            maxWidth, maxHeight, character.CharLoc, new Color(0, 231, 0) * mapVis, false);
++                }
++            }
++
++            foreach (Character player in ActiveTeam.Guests)
++            {
++                if (!player.Dead)
++                    DrawSidebarMapMarker(spriteBatch, mapSheet, mapStart, startLoc,
++                        maxWidth, maxHeight, player.CharLoc, Color.Orange * mapVis, false);
++            }
++            foreach (Character player in ActiveTeam.Players)
++            {
++                if (player.Dead)
++                    continue;
++                bool blink = player == ActiveTeam.Leader &&
++                    GraphicsManager.TotalFrameTick / (ulong)FrameTick.FrameToTick(10) % 2 != 0;
++                DrawSidebarMapMarker(spriteBatch, mapSheet, mapStart, startLoc,
++                    maxWidth, maxHeight, player.CharLoc,
++                    (player == ActiveTeam.Leader ? Color.White : Color.Yellow) * mapVis, blink);
++            }
++        }
++
++        private static void DrawSidebarMapMarker(SpriteBatch spriteBatch, TileSheet mapSheet,
++            Vector2 mapStart, Loc startLoc, int maxWidth, int maxHeight, Loc location,
++            Color color, bool alternate)
++        {
++            int x = location.X - startLoc.X;
++            int y = location.Y - startLoc.Y;
++            if (x < 0 || y < 0 || x >= maxWidth || y >= maxHeight)
++                return;
++            mapSheet.DrawTile(spriteBatch, mapStart + new Vector2(x * mapSheet.TileWidth,
++                y * mapSheet.TileHeight), 3, alternate ? 1 : 0, color);
++        }
++
+ 
+         protected override void PostDraw(SpriteBatch spriteBatch)
+         {
+diff --git a/RogueEssence/GameBase.cs b/RogueEssence/GameBase.cs
+index 030b3953..32dac109 100644
+--- a/RogueEssence/GameBase.cs
++++ b/RogueEssence/GameBase.cs
+@@ -210,7 +210,17 @@ namespace RogueEssence
+                                     input.ReadDevInput(Keyboard.GetState(), Mouse.GetState(), !DiagManager.Instance.DevEditor.AteKeyboard, !DiagManager.Instance.DevEditor.AteMouse);
+                             }
+                             else //set this frame's input
+-                                input = new FrameInput(GamePad.GetState(PlayerIndex.One), Keyboard.GetState(), Mouse.GetState(), !DiagManager.Instance.DevEditor.AteKeyboard, !DiagManager.Instance.DevEditor.AteMouse, IsActive, GraphicsManager.GetGameScreenOffset());
++                            {
++                                MouseState mouse = Mouse.GetState();
++                                Loc screenOffset = GraphicsManager.GetGameScreenOffset();
++                                bool mouseInGame = mouse.X >= screenOffset.X && mouse.Y >= screenOffset.Y &&
++                                    mouse.X < screenOffset.X + GraphicsManager.WindowWidth &&
++                                    mouse.Y < screenOffset.Y + GraphicsManager.WindowHeight;
++                                input = new FrameInput(GamePad.GetState(PlayerIndex.One), Keyboard.GetState(), mouse,
++                                    !DiagManager.Instance.DevEditor.AteKeyboard,
++                                    !DiagManager.Instance.DevEditor.AteMouse && mouseInGame,
++                                    IsActive, screenOffset);
++                            }
+                             
+                             if (DiagManager.Instance.ActiveDebugReplay == null)
+                                 DiagManager.Instance.LogInput(input);
+@@ -249,7 +259,9 @@ namespace RogueEssence
+             if (CurrentPhase == LoadPhase.Content || CurrentPhase == LoadPhase.Error)
+             {
+                 float scale = GraphicsManager.WindowZoom;
+-                Matrix matrix = Matrix.CreateScale(new Vector3(scale, scale, 1));
++                Loc screenOffset = GraphicsManager.GetGameScreenOffset();
++                Matrix matrix = Matrix.CreateScale(new Vector3(scale, scale, 1)) *
++                    Matrix.CreateTranslation(screenOffset.X, screenOffset.Y, 0);
+                 spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend, SamplerState.PointClamp, null, null, null, matrix);
+ 
+                 //draw the splash screen
+diff --git a/RogueEssence/Lua/LuaEngine.cs b/RogueEssence/Lua/LuaEngine.cs
+index 2cfb7a74..8bf482d7 100644
+--- a/RogueEssence/Lua/LuaEngine.cs
++++ b/RogueEssence/Lua/LuaEngine.cs
+@@ -459,6 +459,7 @@ namespace RogueEssence.Script
+         /// </summary>
+         public void Reset()
+         {
++            SidebarManager.ClearObjective();
+             if (LuaState != null)
+             {
+                 try
+@@ -1914,6 +1915,7 @@ namespace RogueEssence.Script
+         /// </summary>
+         public void OnDataUnload()
+         {
++            SidebarManager.ClearObjective();
+             m_scrsvc.Publish(EServiceEvents.Deinit.ToString());
+         }
+ 
+diff --git a/RogueEssence/Lua/ScriptGame.cs b/RogueEssence/Lua/ScriptGame.cs
+index c9bcee02..c994b9f5 100644
+--- a/RogueEssence/Lua/ScriptGame.cs
++++ b/RogueEssence/Lua/ScriptGame.cs
+@@ -12,6 +12,23 @@ namespace RogueEssence.Script
+ {
+     class ScriptGame : ILuaEngineComponent
+     {
++        /// <summary>
++        /// Replaces the generic location text in the optional widescreen sidebar.
++        /// The value is runtime-only and is never serialized into a save.
++        /// </summary>
++        public void SetSidebarObjective(string heading, string primary, string secondary)
++        {
++            SidebarManager.SetObjective(heading, primary, secondary);
++        }
++
++        /// <summary>
++        /// Clears the quest-provided objective and restores generic location text.
++        /// </summary>
++        public void ClearSidebarObjective()
++        {
++            SidebarManager.ClearObjective();
++        }
++
+         /// <summary>
+         /// The game's random object.  Is not recorded in replays.
+         /// </summary>
+diff --git a/RogueEssence/Menu/Settings/SettingsTitleMenu.cs b/RogueEssence/Menu/Settings/SettingsTitleMenu.cs
+index 8acdc07c..9306fa71 100644
+--- a/RogueEssence/Menu/Settings/SettingsTitleMenu.cs
++++ b/RogueEssence/Menu/Settings/SettingsTitleMenu.cs
+@@ -82,6 +82,7 @@ namespace RogueEssence.Menu
+         {
+             Label = label;
+             SetupDefaultSettingsPage();
++            SetupSidebarSettingsPage();
+ 
+             Bounds = new Rect(new Loc(16, 16), new Loc(240, VERT_SPACE + GraphicsManager.MenuBG.TileHeight * 2));
+ 
+@@ -98,6 +99,40 @@ namespace RogueEssence.Menu
+         }
+ 
+         private bool changeLanguage = false;
++
++        private void SetupSidebarSettingsPage()
++        {
++            SettingsPage sidebar = AddPage("widescreen_sidebar", SidebarStrings.Get("SettingsTitle"));
++            sidebar.AddSetting(SidebarStrings.Get("Display"), new List<string>
++            {
++                SidebarStrings.Get("Off"), SidebarStrings.Get("Move"), SidebarStrings.Get("Duplicate")
++            }, (int)SidebarManager.Settings.Mode,
++                setting => SidebarManager.Settings.Mode = (SidebarMode)setting.CurrentChoice,
++                setting => SidebarManager.Settings.Mode = (SidebarMode)setting.CurrentChoice);
++
++            SidebarLayout layout = SidebarManager.GetLayout(false);
++            string splitChoice = layout.UsedSplitFallback ? SidebarStrings.Get("SplitFallback") : SidebarStrings.Get("Split");
++            sidebar.AddSetting(SidebarStrings.Get("Position"), new List<string>
++            {
++                SidebarStrings.Get("Left"), SidebarStrings.Get("Right"), splitChoice
++            }, (int)SidebarManager.Settings.Position,
++                setting => SidebarManager.Settings.Position = (SidebarPosition)setting.CurrentChoice,
++                setting => SidebarManager.Settings.Position = (SidebarPosition)setting.CurrentChoice);
++
++            sidebar.AddSetting(SidebarStrings.Get("WindowFormat"), new List<string>
++            {
++                SidebarStrings.Get("Classic"), SidebarStrings.Get("Wide")
++            }, (int)SidebarManager.Settings.WindowFormat,
++                setting => SidebarManager.Settings.WindowFormat = (SidebarWindowFormat)setting.CurrentChoice,
++                setting => SidebarManager.Settings.WindowFormat = (SidebarWindowFormat)setting.CurrentChoice);
++
++            sidebar.GlobalSaveAction = () =>
++            {
++                SidebarManager.SaveSettings();
++                SidebarManager.ApplyWindowSettings();
++            };
++        }
++
+         private void SetupDefaultSettingsPage()
+         {
+             SettingsPage origin = AddPage(originId, Text.FormatKey("MENU_SETTINGS_TITLE"));
+diff --git a/RogueEssence/Scene/GameManager.cs b/RogueEssence/Scene/GameManager.cs
+index e3dbc080..82952e53 100644
+--- a/RogueEssence/Scene/GameManager.cs
++++ b/RogueEssence/Scene/GameManager.cs
+@@ -1394,6 +1394,8 @@ namespace RogueEssence
+ 
+             spriteBatch.End();
+ 
++            SidebarManager.Draw(spriteBatch);
++
+         }
+ 
+         private void DrawDebug(SpriteBatch spriteBatch, double updateTime)
+diff --git a/RogueEssence/Sidebar/SidebarManager.cs b/RogueEssence/Sidebar/SidebarManager.cs
+new file mode 100644
+index 00000000..de6dcda3
+--- /dev/null
++++ b/RogueEssence/Sidebar/SidebarManager.cs
+@@ -0,0 +1,625 @@
++using System;
++using System.Collections.Generic;
++using System.IO;
++using System.Xml;
++using Microsoft.Xna.Framework;
++using Microsoft.Xna.Framework.Graphics;
++using RogueElements;
++using RogueEssence.Content;
++using RogueEssence.Data;
++using RogueEssence.Dungeon;
++using RogueEssence.Ground;
++
++namespace RogueEssence
++{
++    public enum SidebarMode
++    {
++        Off,
++        Move,
++        Duplicate
++    }
++
++    public enum SidebarPosition
++    {
++        Left,
++        Right,
++        Split
++    }
++
++    public enum SidebarWindowFormat
++    {
++        Classic,
++        Wide
++    }
++
++    public readonly struct SidebarRegion
++    {
++        public readonly int X;
++        public readonly int Y;
++        public readonly int Width;
++        public readonly int Height;
++
++        public SidebarRegion(int x, int y, int width, int height)
++        {
++            X = x;
++            Y = y;
++            Width = Math.Max(0, width);
++            Height = Math.Max(0, height);
++        }
++
++        public bool IsEmpty => Width == 0 || Height == 0;
++        public Rectangle ToRectangle() => new Rectangle(X, Y, Width, Height);
++    }
++
++    /// <summary>
++    /// Pure layout result.  All values are physical back-buffer pixels so it can
++    /// be tested without starting FNA or loading game content.
++    /// </summary>
++    public readonly struct SidebarLayout
++    {
++        public const int MinimumCombinedLogicalWidth = 80;
++        public const int MinimumSplitLogicalWidth = 96;
++
++        public readonly SidebarRegion Game;
++        public readonly SidebarRegion Left;
++        public readonly SidebarRegion Right;
++        public readonly SidebarPosition EffectivePosition;
++        public readonly bool IsUsable;
++        public readonly bool UsedSplitFallback;
++
++        private SidebarLayout(SidebarRegion game, SidebarRegion left, SidebarRegion right,
++            SidebarPosition effectivePosition, bool isUsable, bool usedSplitFallback)
++        {
++            Game = game;
++            Left = left;
++            Right = right;
++            EffectivePosition = effectivePosition;
++            IsUsable = isUsable;
++            UsedSplitFallback = usedSplitFallback;
++        }
++
++        public static SidebarLayout Calculate(int backBufferWidth, int backBufferHeight,
++            int gameWidth, int gameHeight, int zoom, SidebarMode mode, SidebarPosition position)
++        {
++            zoom = Math.Max(1, zoom);
++            int vertical = Math.Max(0, (backBufferHeight - gameHeight) / 2);
++            int slack = Math.Max(0, backBufferWidth - gameWidth);
++            int centered = Math.Max(0, slack / 2);
++            SidebarRegion centeredGame = new SidebarRegion(centered, vertical, gameWidth, gameHeight);
++
++            if (mode == SidebarMode.Off || slack / zoom < MinimumCombinedLogicalWidth)
++                return new SidebarLayout(centeredGame, default, default, position, false, false);
++
++            if (position == SidebarPosition.Split)
++            {
++                int leftWidth = slack / 2;
++                int rightWidth = slack - leftWidth;
++                if (leftWidth / zoom >= MinimumSplitLogicalWidth && rightWidth / zoom >= MinimumSplitLogicalWidth)
++                {
++                    return new SidebarLayout(
++                        new SidebarRegion(leftWidth, vertical, gameWidth, gameHeight),
++                        new SidebarRegion(0, vertical, leftWidth, gameHeight),
++                        new SidebarRegion(leftWidth + gameWidth, vertical, rightWidth, gameHeight),
++                        SidebarPosition.Split, true, false);
++                }
++
++                return new SidebarLayout(
++                    new SidebarRegion(slack, vertical, gameWidth, gameHeight),
++                    new SidebarRegion(0, vertical, slack, gameHeight), default,
++                    SidebarPosition.Left, true, true);
++            }
++
++            if (position == SidebarPosition.Left)
++            {
++                return new SidebarLayout(
++                    new SidebarRegion(slack, vertical, gameWidth, gameHeight),
++                    new SidebarRegion(0, vertical, slack, gameHeight), default,
++                    SidebarPosition.Left, true, false);
++            }
++
++            return new SidebarLayout(
++                new SidebarRegion(0, vertical, gameWidth, gameHeight), default,
++                new SidebarRegion(gameWidth, vertical, slack, gameHeight),
++                SidebarPosition.Right, true, false);
++        }
++    }
++
++    public sealed class SidebarSettings
++    {
++        public SidebarMode Mode { get; set; } = SidebarMode.Move;
++        public SidebarPosition Position { get; set; } = SidebarPosition.Left;
++        public SidebarWindowFormat WindowFormat { get; set; } = SidebarWindowFormat.Wide;
++    }
++
++    public sealed class SidebarObjective
++    {
++        public string Heading { get; }
++        public string Primary { get; }
++        public string Secondary { get; }
++
++        public SidebarObjective(string heading, string primary, string secondary)
++        {
++            Heading = heading ?? "";
++            Primary = primary ?? "";
++            Secondary = secondary ?? "";
++        }
++    }
++
++    /// <summary>
++    /// Owns the optional widescreen UI.  The regular GameScreen remains the
++    /// original 4:3 render target; this class only uses otherwise black space.
++    /// </summary>
++    public static class SidebarManager
++    {
++        public const string ConfigFileName = "WidescreenSidebar.xml";
++        public const int WideLogicalWidth = 427;
++        public const int SplitLogicalWidth = 512;
++
++        private static readonly object configLock = new object();
++        private static SidebarSettings settings;
++        private static SidebarObjective objective;
++
++        public static SidebarSettings Settings
++        {
++            get
++            {
++                lock (configLock)
++                {
++                    if (settings == null)
++                        settings = LoadSettings();
++                    return settings;
++                }
++            }
++        }
++
++        public static SidebarObjective Objective => objective;
++
++        public static int GetPreferredLogicalWidth()
++        {
++            if (Settings.WindowFormat == SidebarWindowFormat.Classic)
++                return GraphicsManager.ScreenWidth;
++            if (Settings.Position == SidebarPosition.Split)
++                return Math.Max(GraphicsManager.ScreenWidth, SplitLogicalWidth);
++            return Math.Max(GraphicsManager.ScreenWidth, WideLogicalWidth);
++        }
++
++        public static void SaveSettings()
++        {
++            string path = Path.Combine(DiagManager.CONFIG_PATH, ConfigFileName);
++            try
++            {
++                Directory.CreateDirectory(DiagManager.CONFIG_PATH);
++                XmlDocument document = new XmlDocument();
++                XmlElement root = document.CreateElement("WidescreenSidebar");
++                root.SetAttribute("schema", "1");
++                document.AppendChild(root);
++                Append(document, root, "Mode", Settings.Mode.ToString());
++                Append(document, root, "Position", Settings.Position.ToString());
++                Append(document, root, "WindowFormat", Settings.WindowFormat.ToString());
++                string tempPath = path + ".tmp";
++                document.Save(tempPath);
++                if (File.Exists(path))
++                    File.Replace(tempPath, path, null);
++                else
++                    File.Move(tempPath, path);
++            }
++            catch (Exception ex)
++            {
++                LogConfigError(ex);
++            }
++        }
++
++        private static SidebarSettings LoadSettings()
++        {
++            string path = Path.Combine(DiagManager.CONFIG_PATH, ConfigFileName);
++            if (!File.Exists(path))
++                return new SidebarSettings();
++
++            try
++            {
++                XmlDocument document = LoadXml(path);
++                XmlNode root = document.SelectSingleNode("/WidescreenSidebar");
++                if (root == null || root.Attributes?["schema"]?.Value != "1")
++                    throw new InvalidDataException("Unsupported widescreen sidebar configuration schema.");
++
++                return new SidebarSettings
++                {
++                    Mode = ParseEnum<SidebarMode>(root, "Mode"),
++                    Position = ParseEnum<SidebarPosition>(root, "Position"),
++                    WindowFormat = ParseEnum<SidebarWindowFormat>(root, "WindowFormat")
++                };
++            }
++            catch (Exception ex)
++            {
++                LogConfigError(ex);
++                return new SidebarSettings
++                {
++                    Mode = SidebarMode.Off,
++                    Position = SidebarPosition.Left,
++                    WindowFormat = SidebarWindowFormat.Classic
++                };
++            }
++        }
++
++        private static T ParseEnum<T>(XmlNode root, string name) where T : struct
++        {
++            string value = root.SelectSingleNode(name)?.InnerText;
++            if (!Enum.TryParse(value, false, out T parsed) || !Enum.IsDefined(typeof(T), parsed))
++                throw new InvalidDataException("Invalid widescreen sidebar setting: " + name);
++            return parsed;
++        }
++
++        private static void Append(XmlDocument document, XmlNode parent, string name, string value)
++        {
++            XmlElement element = document.CreateElement(name);
++            element.InnerText = value;
++            parent.AppendChild(element);
++        }
++
++        internal static XmlDocument LoadXml(string path)
++        {
++            XmlReaderSettings readerSettings = new XmlReaderSettings
++            {
++                DtdProcessing = DtdProcessing.Prohibit,
++                XmlResolver = null
++            };
++            XmlDocument document = new XmlDocument { XmlResolver = null };
++            using (XmlReader reader = XmlReader.Create(path, readerSettings))
++                document.Load(reader);
++            return document;
++        }
++
++        private static void LogConfigError(Exception ex)
++        {
++            if (DiagManager.Instance != null)
++                DiagManager.Instance.LogError(ex, false);
++        }
++
++        public static void ApplyWindowSettings()
++        {
++            if (GraphicsManager.GraphicsDevice != null)
++                GraphicsManager.SetWindowMode(DiagManager.Instance.CurSettings.Window);
++        }
++
++        public static void SetObjective(string heading, string primary, string secondary)
++        {
++            objective = new SidebarObjective(Limit(heading), Limit(primary), Limit(secondary));
++        }
++
++        private static string Limit(string value)
++        {
++            value = value ?? "";
++            return value.Length <= 256 ? value : value.Substring(0, 256);
++        }
++
++        public static void ClearObjective()
++        {
++            objective = null;
++        }
++
++        public static bool IsGameplayScene()
++        {
++            if (GameManager.Instance == null)
++                return false;
++            return GameManager.Instance.CurrentScene == GroundScene.Instance ||
++                GameManager.Instance.CurrentScene == DungeonScene.Instance;
++        }
++
++        public static SidebarLayout GetLayout(bool requireGameplay = true)
++        {
++            if (GraphicsManager.GraphicsDevice == null)
++                return SidebarLayout.Calculate(0, 0, 0, 0, 1, SidebarMode.Off, Settings.Position);
++
++            PresentationParameters present = GraphicsManager.GraphicsDevice.PresentationParameters;
++            SidebarMode mode = (!requireGameplay || IsGameplayScene()) ? Settings.Mode : SidebarMode.Off;
++            return SidebarLayout.Calculate(present.BackBufferWidth, present.BackBufferHeight,
++                GraphicsManager.WindowWidth, GraphicsManager.WindowHeight,
++                GraphicsManager.WindowZoom, mode, Settings.Position);
++        }
++
++        public static bool MoveOriginalHud => GetLayout().IsUsable && Settings.Mode == SidebarMode.Move;
++
++        public static void Draw(SpriteBatch spriteBatch)
++        {
++            SidebarLayout layout = GetLayout();
++            if (!layout.IsUsable)
++                return;
++
++            int zoom = Math.Max(1, GraphicsManager.WindowZoom);
++            Matrix matrix = Matrix.CreateScale(new Vector3(zoom, zoom, 1));
++            spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend,
++                SamplerState.PointClamp, null, null, null, matrix);
++
++            bool muted = DataManager.Instance == null || DataManager.Instance.Save == null ||
++                DataManager.Instance.Loading != DataManager.LoadMode.None ||
++                DataManager.Instance.Save.CutsceneMode;
++            float alpha = muted ? 0.35f : 1f;
++
++            Rectangle left = ToLogical(layout.Left, zoom);
++            Rectangle right = ToLogical(layout.Right, zoom);
++            if (!left.IsEmpty)
++                DrawSidebarRegion(spriteBatch, left, layout.EffectivePosition == SidebarPosition.Split, true, alpha, muted);
++            if (!right.IsEmpty)
++                DrawSidebarRegion(spriteBatch, right, true, false, alpha, muted);
++
++            spriteBatch.End();
++        }
++
++        private static Rectangle ToLogical(SidebarRegion region, int zoom)
++        {
++            if (region.IsEmpty)
++                return Rectangle.Empty;
++            return new Rectangle(region.X / zoom, region.Y / zoom,
++                region.Width / zoom, region.Height / zoom);
++        }
++
++        private static void DrawSidebarRegion(SpriteBatch spriteBatch, Rectangle bounds,
++            bool split, bool leftSide, float alpha, bool muted)
++        {
++            GraphicsManager.Pixel.Draw(spriteBatch, bounds, null, new Color(18, 31, 28) * alpha);
++            DrawPanel(spriteBatch, bounds, alpha);
++
++            if (muted)
++            {
++                DrawCentered(spriteBatch, bounds, SidebarStrings.Get("Paused"), Color.White * alpha);
++                return;
++            }
++
++            ExplorerTeam team = GetActiveTeam();
++            int count = team == null ? 0 : Math.Min(team.Players.Count, ExplorerTeam.MAX_TEAM_SLOTS);
++            int start = 0;
++            int end = count;
++            if (split)
++            {
++                start = leftSide ? 0 : Math.Min(2, count);
++                end = leftSide ? Math.Min(2, count) : count;
++            }
++
++            int y = bounds.Top + 4;
++            for (int ii = start; ii < end; ii++)
++            {
++                DrawTeamCard(spriteBatch, new Rectangle(bounds.Left + 3, y,
++                    Math.Max(1, bounds.Width - 6), 40), team.Players[ii], ii, team.LeaderIndex == ii, alpha);
++                y += 40;
++            }
++
++            Rectangle remainder = new Rectangle(bounds.Left + 3, y + 2,
++                Math.Max(1, bounds.Width - 6), Math.Max(0, bounds.Bottom - y - 5));
++            if (split)
++            {
++                if (leftSide)
++                    DrawMap(spriteBatch, remainder, alpha);
++                else
++                    DrawObjective(spriteBatch, remainder, alpha);
++            }
++            else
++            {
++                int objectiveHeight = Math.Min(46, Math.Max(30, remainder.Height / 3));
++                Rectangle objectiveBounds = new Rectangle(remainder.X, remainder.Y,
++                    remainder.Width, Math.Min(remainder.Height, objectiveHeight));
++                DrawObjective(spriteBatch, objectiveBounds, alpha);
++                Rectangle mapBounds = new Rectangle(remainder.X, objectiveBounds.Bottom + 2,
++                    remainder.Width, Math.Max(0, remainder.Bottom - objectiveBounds.Bottom - 2));
++                DrawMap(spriteBatch, mapBounds, alpha);
++            }
++        }
++
++        private static ExplorerTeam GetActiveTeam()
++        {
++            if (DataManager.Instance?.Save == null)
++                return null;
++            if (GameManager.Instance.CurrentScene == DungeonScene.Instance && ZoneManager.Instance.CurrentMap != null)
++                return ZoneManager.Instance.CurrentMap.ActiveTeam;
++            return DataManager.Instance.Save.ActiveTeam;
++        }
++
++        private static void DrawTeamCard(SpriteBatch spriteBatch, Rectangle bounds,
++            Character character, int slot, bool leader, float alpha)
++        {
++            GraphicsManager.Pixel.Draw(spriteBatch, bounds, null, new Color(7, 12, 12, 190) * alpha);
++            PortraitSheet portrait = GraphicsManager.GetPortrait(character.Appearance.ToCharID());
++            portrait.DrawPortrait(spriteBatch, new Vector2(bounds.X, bounds.Y), new EmoteStyle(0));
++
++            int textX = bounds.X + GraphicsManager.PortraitSize + 2;
++            int maxTextWidth = Math.Max(8, bounds.Right - textX - 2);
++            string name = Truncate(character.Name, maxTextWidth);
++            Color textColor = character.Dead ? Color.Gray : Color.White;
++            GraphicsManager.TextFont.DrawText(spriteBatch, textX, bounds.Y + 2, name,
++                null, DirV.Up, DirH.Left, textColor * alpha);
++            if (leader)
++                GraphicsManager.SysFont.DrawText(spriteBatch, bounds.Right - 2, bounds.Y + 2,
++                    "L", null, DirV.Up, DirH.Right, new Color(0, 156, 255) * alpha);
++
++            int barX = textX;
++            int barY = bounds.Y + 17;
++            int barWidth = Math.Max(8, bounds.Right - barX - 2);
++            int maxHp = Math.Max(1, character.MaxHP);
++            int hp = Math.Max(0, character.HP);
++            Color hpColor = new Color(88, 248, 88);
++            if (character.Dead)
++                hpColor = Color.Gray;
++            else if (hp * 4 <= maxHp)
++                hpColor = new Color(248, 128, 88);
++            else if (hp * 2 <= maxHp)
++                hpColor = new Color(248, 232, 88);
++            GraphicsManager.Pixel.Draw(spriteBatch, new Rectangle(barX, barY, barWidth, 7), null, Color.Black * alpha);
++            int fill = Math.Min(barWidth - 2, (int)Math.Ceiling((barWidth - 2) * (double)hp / maxHp));
++            GraphicsManager.Pixel.Draw(spriteBatch, new Rectangle(barX + 1, barY + 1, Math.Max(0, fill), 5), null, hpColor * alpha);
++            GraphicsManager.SysFont.DrawText(spriteBatch, bounds.Right - 2, bounds.Bottom - 2,
++                hp + "/" + maxHp, null, DirV.Down, DirH.Right, textColor * alpha);
++        }
++
++        private static void DrawObjective(SpriteBatch spriteBatch, Rectangle bounds, float alpha)
++        {
++            if (bounds.Height < 12)
++                return;
++            DrawPanel(spriteBatch, bounds, alpha);
++            SidebarObjective shown = objective ?? GetLocationObjective();
++            int x = bounds.Left + 5;
++            int width = Math.Max(8, bounds.Width - 10);
++            GraphicsManager.SysFont.DrawText(spriteBatch, x, bounds.Top + 4,
++                Truncate(shown.Heading, width), null, DirV.Up, DirH.Left, Menu.MenuBase.TextTan * alpha);
++            if (bounds.Height >= 25)
++                GraphicsManager.TextFont.DrawText(spriteBatch, x, bounds.Top + 15,
++                    Truncate(shown.Primary, width), null, DirV.Up, DirH.Left, Color.White * alpha);
++            if (bounds.Height >= 37)
++                GraphicsManager.SysFont.DrawText(spriteBatch, x, bounds.Top + 27,
++                    Truncate(shown.Secondary, width), null, DirV.Up, DirH.Left, Color.LightGray * alpha);
++        }
++
++        private static SidebarObjective GetLocationObjective()
++        {
++            string zone = SidebarStrings.Get("UnknownLocation");
++            string detail = "";
++            try
++            {
++                if (!String.IsNullOrEmpty(ZoneManager.Instance.CurrentZoneID))
++                    zone = DataManager.Instance.GetZone(ZoneManager.Instance.CurrentZoneID).Name.ToLocal();
++                if (GameManager.Instance.CurrentScene == DungeonScene.Instance)
++                    detail = String.Format(SidebarStrings.Get("Floor"), ZoneManager.Instance.CurrentMapID.ID + 1);
++                else if (GameManager.Instance.CurrentScene == GroundScene.Instance)
++                    detail = SidebarStrings.Get("GroundArea");
++            }
++            catch (Exception)
++            {
++                // Location text is optional; the sidebar must never take down gameplay.
++            }
++            return new SidebarObjective(SidebarStrings.Get("Location"), zone, detail);
++        }
++
++        private static void DrawMap(SpriteBatch spriteBatch, Rectangle bounds, float alpha)
++        {
++            if (bounds.Height < 12 || GameManager.Instance.CurrentScene != DungeonScene.Instance ||
++                DungeonScene.Instance.ShowMap == DungeonScene.MinimapState.None)
++                return;
++            DrawPanel(spriteBatch, bounds, alpha);
++            Rectangle inner = new Rectangle(bounds.X + 4, bounds.Y + 4,
++                Math.Max(0, bounds.Width - 8), Math.Max(0, bounds.Height - 8));
++            DungeonScene.Instance.DrawSidebarMinimap(spriteBatch, inner, alpha);
++        }
++
++        private static void DrawPanel(SpriteBatch spriteBatch, Rectangle bounds, float alpha)
++        {
++            if (bounds.Width <= 0 || bounds.Height <= 0)
++                return;
++            TileSheet back = GraphicsManager.MenuBG;
++            TileSheet border = GraphicsManager.MenuBorder;
++            DrawNineSlice(spriteBatch, back, bounds, 0, Menu.MenuBase.Transparent ? 3 : 0, Color.White * alpha);
++            DrawNineSlice(spriteBatch, border, bounds, 3 * Menu.MenuBase.BorderStyle,
++                3 * Menu.MenuBase.BorderFlash, Color.White * alpha);
++        }
++
++        private static void DrawNineSlice(SpriteBatch spriteBatch, TileSheet sheet, Rectangle bounds,
++            int addX, int addY, Color color)
++        {
++            int w = Math.Min(sheet.TileWidth, bounds.Width / 2);
++            int h = Math.Min(sheet.TileHeight, bounds.Height / 2);
++            if (w <= 0 || h <= 0)
++                return;
++            sheet.DrawTile(spriteBatch, new Rectangle(bounds.X, bounds.Y, w, h), addX, addY, color);
++            sheet.DrawTile(spriteBatch, new Rectangle(bounds.Right - w, bounds.Y, w, h), addX + 2, addY, color);
++            sheet.DrawTile(spriteBatch, new Rectangle(bounds.X, bounds.Bottom - h, w, h), addX, addY + 2, color);
++            sheet.DrawTile(spriteBatch, new Rectangle(bounds.Right - w, bounds.Bottom - h, w, h), addX + 2, addY + 2, color);
++            sheet.DrawTile(spriteBatch, new Rectangle(bounds.X + w, bounds.Y, Math.Max(0, bounds.Width - 2 * w), h), addX + 1, addY, color);
++            sheet.DrawTile(spriteBatch, new Rectangle(bounds.X + w, bounds.Bottom - h, Math.Max(0, bounds.Width - 2 * w), h), addX + 1, addY + 2, color);
++            sheet.DrawTile(spriteBatch, new Rectangle(bounds.X, bounds.Y + h, w, Math.Max(0, bounds.Height - 2 * h)), addX, addY + 1, color);
++            sheet.DrawTile(spriteBatch, new Rectangle(bounds.Right - w, bounds.Y + h, w, Math.Max(0, bounds.Height - 2 * h)), addX + 2, addY + 1, color);
++            sheet.DrawTile(spriteBatch, new Rectangle(bounds.X + w, bounds.Y + h,
++                Math.Max(0, bounds.Width - 2 * w), Math.Max(0, bounds.Height - 2 * h)), addX + 1, addY + 1, color);
++        }
++
++        private static void DrawCentered(SpriteBatch spriteBatch, Rectangle bounds, string text, Color color)
++        {
++            GraphicsManager.TextFont.DrawText(spriteBatch, bounds.Center.X, bounds.Center.Y,
++                Truncate(text, Math.Max(8, bounds.Width - 8)), null, DirV.None, DirH.None, color);
++        }
++
++        private static string Truncate(string text, int width)
++        {
++            text = text ?? "";
++            if (GraphicsManager.TextFont.SubstringWidth(text) <= width)
++                return text;
++            const string ellipsis = "...";
++            while (text.Length > 0 && GraphicsManager.TextFont.SubstringWidth(text + ellipsis) > width)
++                text = text.Substring(0, text.Length - 1);
++            return text + ellipsis;
++        }
++    }
++
++    public static class SidebarStrings
++    {
++        private static bool loadedEnglish;
++        private static bool loadedGerman;
++        private static readonly Dictionary<string, string> english = new Dictionary<string, string>
++        {
++            { "SettingsTitle", "Widescreen Sidebar" },
++            { "Display", "Display" },
++            { "Position", "Position" },
++            { "WindowFormat", "Window format" },
++            { "Off", "Off" }, { "Move", "Move" }, { "Duplicate", "Duplicate" },
++            { "Left", "Left" }, { "Right", "Right" },
++            { "Split", "Center split" }, { "SplitFallback", "Center split (falls back here)" },
++            { "Classic", "4:3" }, { "Wide", "Wide" },
++            { "Paused", "Sidebar hidden during cutscene" },
++            { "Location", "Location" }, { "UnknownLocation", "Unknown location" },
++            { "Floor", "Floor {0}" }, { "GroundArea", "Ground area" }
++        };
++
++        private static readonly Dictionary<string, string> german = new Dictionary<string, string>
++        {
++            { "SettingsTitle", "Widescreen-Seitenleiste" },
++            { "Display", "Anzeige" },
++            { "Position", "Position" },
++            { "WindowFormat", "Fensterformat" },
++            { "Off", "Aus" }, { "Move", "Verschieben" }, { "Duplicate", "Duplizieren" },
++            { "Left", "Links" }, { "Right", "Rechts" },
++            { "Split", "Zentriert geteilt" }, { "SplitFallback", "Zentriert (hier nicht breit genug)" },
++            { "Classic", "4:3" }, { "Wide", "Breit" },
++            { "Paused", "Seitenleiste in Zwischensequenz verborgen" },
++            { "Location", "Ort" }, { "UnknownLocation", "Unbekannter Ort" },
++            { "Floor", "Ebene {0}" }, { "GroundArea", "Gebiet" }
++        };
++
++        public static string Get(string key)
++        {
++            bool isGerman = DiagManager.Instance?.CurSettings?.Language?.StartsWith("de",
++                StringComparison.OrdinalIgnoreCase) == true;
++            Dictionary<string, string> selected = isGerman ? german : english;
++            LoadOwnedResources(selected, isGerman);
++            if (selected.TryGetValue(key, out string value))
++                return value;
++            return english.TryGetValue(key, out value) ? value : key;
++        }
++
++        private static void LoadOwnedResources(Dictionary<string, string> target, bool germanLanguage)
++        {
++            if (germanLanguage ? loadedGerman : loadedEnglish)
++                return;
++            if (germanLanguage)
++                loadedGerman = true;
++            else
++                loadedEnglish = true;
++
++            string file = germanLanguage ? "sidebar.de.resx" : "sidebar.resx";
++            string path = Path.Combine(PathMod.APP_PATH, "Sidebar", "Strings", file);
++            if (!File.Exists(path))
++                return;
++            try
++            {
++                XmlDocument document = SidebarManager.LoadXml(path);
++                foreach (XmlNode data in document.SelectNodes("/root/data"))
++                {
++                    string name = data.Attributes?["name"]?.Value;
++                    string value = data.SelectSingleNode("value")?.InnerText;
++                    if (!String.IsNullOrEmpty(name) && value != null)
++                        target[name] = value;
++                }
++            }
++            catch (Exception ex)
++            {
++                if (DiagManager.Instance != null)
++                    DiagManager.Instance.LogError(ex, false);
++            }
++        }
++    }
++}
+-- 
+2.51.1.windows.1
+

@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="Abyss_Menu_Title" xml:space="preserve"><value>Choose a descent</value></data>
+  <data name="Speaker_Xatu" xml:space="preserve"><value>Xatu</value></data>
+  <data name="Speaker_Timburr" xml:space="preserve"><value>Timburr</value></data>
+  <data name="Speaker_Dusknoir" xml:space="preserve"><value>Dusknoir</value></data>
+  <data name="Speaker_Duskull" xml:space="preserve"><value>Duskull</value></data>
+  <data name="Speaker_Bidoof" xml:space="preserve"><value>Bidoof</value></data>
+  <data name="Speaker_Noctowl" xml:space="preserve"><value>Noctowl</value></data>
+  <data name="Speaker_Combee" xml:space="preserve"><value>Combee</value></data>
+  <data name="Abyss_List_Entry" xml:space="preserve"><value>{0}{1}{2}</value></data>
+  <data name="Abyss_Challenge_Tag" xml:space="preserve"><value> [Trial]</value></data>
+  <data name="Abyss_Completed_Tag" xml:space="preserve"><value> [Cleared]</value></data>
+  <data name="Abyss_Type_Main" xml:space="preserve"><value>Main route</value></data>
+  <data name="Abyss_Type_Secret" xml:space="preserve"><value>Secret route</value></data>
+  <data name="Abyss_Status_Open" xml:space="preserve"><value>Open</value></data>
+  <data name="Abyss_Status_Complete" xml:space="preserve"><value>Cleared</value></data>
+  <data name="Abyss_Summary_Meta" xml:space="preserve"><value>{0} · Depth {3} · Lv. {1} · {2}</value></data>
+  <data name="Abyss_Lore_Depth_1" xml:space="preserve"><value>Fresh roots cling to the rim, where the Abyss first touches the living forest.</value></data>
+  <data name="Abyss_Lore_Depth_2" xml:space="preserve"><value>Broken ridges and cliffs carved by wind form the first true descent.</value></data>
+  <data name="Abyss_Lore_Depth_3" xml:space="preserve"><value>Ore veins carry the pulse of distant storms through the stone.</value></data>
+  <data name="Abyss_Lore_Depth_4" xml:space="preserve"><value>Mist, snow and old shadows hide paths that refuse to stay still.</value></data>
+  <data name="Abyss_Lore_Depth_5" xml:space="preserve"><value>The fracture zone tests seasoned teams with hostile terrain and ambushes.</value></data>
+  <data name="Abyss_Lore_Depth_6" xml:space="preserve"><value>Ancient ruins remember skies and gardens that no longer exist.</value></data>
+  <data name="Abyss_Lore_Depth_7" xml:space="preserve"><value>At the bottom, heat and draconic echoes guard the Abyss's oldest secret.</value></data>
+  <data name="Abyss_Boss_Unknown" xml:space="preserve"><value>Boss: unknown. Reach the guardian once to record it.</value></data>
+  <data name="Abyss_Boss_Known" xml:space="preserve"><value>Known boss: {0}</value></data>
+  <data name="Abyss_Active_Missions" xml:space="preserve"><value>Active rescue jobs: {0}</value></data>
+  <data name="Abyss_Controls" xml:space="preserve"><value>Confirm: descend · Cancel: return · Hold X: map</value></data>
+  <data name="Abyss_Page_Hint" xml:space="preserve"><value>Y: info page {0}/{1} · Hold X: map</value></data>
+  <data name="Abyss_Confirm" xml:space="preserve"><value>Descend to {0}?\nRecommended level: {1}\nActive members: {2}\nRecovery capacity: {3}\n\n{4}</value></data>
+  <data name="Abyss_Recovery_Unlimited" xml:space="preserve"><value>Unlimited</value></data>
+  <data name="Abyss_Rule_None" xml:space="preserve"><value>No entry restrictions.</value></data>
+  <data name="Abyss_Rule_Level" xml:space="preserve"><value>Level is temporarily capped at {0}.</value></data>
+  <data name="Abyss_Rule_Skills" xml:space="preserve"><value>Moves are temporarily adjusted to that level.</value></data>
+  <data name="Abyss_Rule_Solo" xml:space="preserve"><value>Only the leader may enter.</value></data>
+  <data name="Abyss_Rule_Team" xml:space="preserve"><value>At most {0} Pokémon may enter.</value></data>
+  <data name="Abyss_Rule_Money" xml:space="preserve"><value>Carried money is deposited before entry.</value></data>
+  <data name="Abyss_Rule_No_Items" xml:space="preserve"><value>No brought items.</value></data>
+  <data name="Abyss_Rule_No_Items_Treasure" xml:space="preserve"><value>No brought regular items; treasure items are exempt.</value></data>
+  <data name="Abyss_Rule_Items" xml:space="preserve"><value>At most {0} brought items.</value></data>
+  <data name="Abyss_Rule_Items_Treasure" xml:space="preserve"><value>At most {0} regular items; treasure items are exempt.</value></data>
+</root>

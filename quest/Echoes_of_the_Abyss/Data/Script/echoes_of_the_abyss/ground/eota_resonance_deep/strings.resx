@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="Ritual_Reveal_New" xml:space="preserve"><value>{0} steps out of the light. {1} resonance, and this voice is answering for the very first time.</value></data>
+  <data name="Ritual_Reveal_Echo" xml:space="preserve"><value>{0} answers again. The same voice, already among you. The resonance returns {2} Poké.</value></data>
+  <data name="Ritual_Tier_common" xml:space="preserve"><value>Common</value></data>
+  <data name="Ritual_Tier_uncommon" xml:space="preserve"><value>Uncommon</value></data>
+  <data name="Ritual_Tier_rare" xml:space="preserve"><value>Rare</value></data>
+  <data name="Ritual_Tier_epic" xml:space="preserve"><value>Epic</value></data>
+  <data name="Ritual_Tier_mythic" xml:space="preserve"><value>Mythic</value></data>
+  <data name="Ritual_Batch_Summary_Title" xml:space="preserve"><value>The chamber falls quiet. Five echoes answered:</value></data>
+  <data name="Ritual_Batch_Summary_Entry" xml:space="preserve"><value>{0} · {1} · {2}</value></data>
+  <data name="Ritual_Batch_Summary_Total" xml:space="preserve"><value>Refunded: {0} Poké</value></data>
+  <data name="Ritual_Batch_Summary_Confirm" xml:space="preserve"><value>Leave the chamber</value></data>
+</root>
