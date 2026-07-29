@@ -1,0 +1,26 @@
+{
+  "format": 1,
+  "licenses": [
+    {
+      "idVersion": "Avalonia.Angle.Windows.Natives/2.1.0.2020091801",
+      "licenseUrl": "",
+      "pinnedSource": "https://raw.githubusercontent.com/AvaloniaUI/angle/1c89805903c1482166356d3b950d474973180e61/LICENSE",
+      "file": "Avalonia.Angle.Windows.Natives-2.1.0.2020091801-LICENSE",
+      "sha256": "BF4DA21BD20BCFB5B60B7ECC67FA864A79BE049E21D6178076887F178DD6C71A"
+    },
+    {
+      "idVersion": "JetBrains.Annotations/10.3.0",
+      "licenseUrl": "https://raw.githubusercontent.com/JetBrains/ExternalAnnotations/master/LICENSE.md",
+      "pinnedSource": "https://raw.githubusercontent.com/JetBrains/ExternalAnnotations/dece70763da490ece7f67e71908e4451bdf43f26/LICENSE.md",
+      "file": "JetBrains.Annotations-10.3.0-LICENSE.md",
+      "sha256": "2942DD916582F142026C22B222E060D5E6FB7BE9163AA662A97E8655E0E10A9C"
+    },
+    {
+      "idVersion": "JsonDiffPatch.Net/2.3.0",
+      "licenseUrl": "https://raw.githubusercontent.com/wbish/jsondiffpatch.net/master/LICENSE",
+      "pinnedSource": "https://raw.githubusercontent.com/wbish/jsondiffpatch.net/9ecc72c9a45c520582bc7f25073d6b496e5ddf55/LICENSE",
+      "file": "JsonDiffPatch.Net-2.3.0-LICENSE",
+      "sha256": "95502CDBB2E8B28A4DA33BEDEA1ED70BFB8689CF00B5A9042870809DBFBC7404"
+    }
+  ]
+}

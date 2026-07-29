@@ -1,0 +1,140 @@
+From 3c9d7bc57783554422257c65266b74573b3b6e9a Mon Sep 17 00:00:00 2001
+From: solbounder <305808360+solbounder@users.noreply.github.com>
+Date: Fri, 24 Jul 2026 20:00:00 +0200
+Subject: [PATCH] feat: support EOTA special skill runtime contracts
+
+---
+ RogueEssence/Dungeon/DSceneAction.cs          | 24 +++++++++++++++
+ .../GameEffects/EotaSpecialSkillState.cs      | 30 +++++++++++++++++++
+ RogueEssence/Lua/LuaEngine.cs                 | 10 +++++++
+ RogueEssence/Lua/ScriptGame.cs                |  2 +-
+ 4 files changed, 65 insertions(+), 1 deletion(-)
+ create mode 100644 RogueEssence/Dungeon/GameEffects/EotaSpecialSkillState.cs
+
+diff --git a/RogueEssence/Dungeon/DSceneAction.cs b/RogueEssence/Dungeon/DSceneAction.cs
+index 8c11d44aefd7536d88a14d4ba886057df1d82353..e95ec4108fa2fbae4af25fad713cdbacb6b0038f 100644
+--- a/RogueEssence/Dungeon/DSceneAction.cs
++++ b/RogueEssence/Dungeon/DSceneAction.cs
+@@ -377,12 +377,22 @@ namespace RogueEssence.Dungeon
+             };
+             foreach (EventQueueElement<BattleEvent> effect in IterateEvents<BattleEvent>(function))
+             {
++                if (HasEotaSteamroll(context.Data) &&
++                    effect.Owner.GetEventCause() == GameEventPriority.EventCause.Intrinsic &&
++                    effect.Event.GetType().FullName == "PMDC.Dungeon.AbsorbElementEvent")
++                    continue;
+                 yield return CoroutineManager.Instance.StartCoroutine(effect.Event.Apply(effect.Owner, effect.OwnerChar, context));
+                 if (context.CancelState.Cancel) yield break;
+             }
+ 
+         }
+ 
++        private static bool HasEotaSteamroll(BattleData action)
++        {
++            return action != null &&
++                action.SkillStates.GetWithDefault<EotaSteamrollState>() != null;
++        }
++
+         public IEnumerator<YieldInstruction> HitTarget(BattleContext context, Character target)
+         {
+             yield return CoroutineManager.Instance.StartCoroutine(BeforeHit(context));
+@@ -416,8 +426,22 @@ namespace RogueEssence.Dungeon
+ 
+                 action.AddEventsToQueue<ElementEffectEvent>(queue, maxPriority, ref nextPriority, action.ElementEffects, null);
+             };
++            bool steamroll = HasEotaSteamroll(action);
+             foreach (EventQueueElement<ElementEffectEvent> effect in IterateEvents<ElementEffectEvent>(function))
++            {
++                if (steamroll &&
++                    effect.Owner.GetEventCause() == GameEventPriority.EventCause.Intrinsic &&
++                    effect.Event.GetType().FullName == "PMDC.Dungeon.TypeImmuneEvent")
++                    continue;
+                 effect.Event.Apply(effect.Owner, effect.OwnerChar, action.Element, element, ref effectiveness);
++                // PMDC PreTypeEvent values are N_E=0, NVE=3 and NRM=4.
++                // Normalize the raw type-table result before later passive
++                // events, while preserving super-effective matchups.
++                if (steamroll &&
++                    effect.Event.GetType().FullName == "PMDC.Dungeon.PreTypeEvent" &&
++                    (effectiveness == 0 || effectiveness == 3))
++                    effectiveness = 4;
++            }
+ 
+             return effectiveness;
+         }
+diff --git a/RogueEssence/Dungeon/GameEffects/EotaSpecialSkillState.cs b/RogueEssence/Dungeon/GameEffects/EotaSpecialSkillState.cs
+new file mode 100644
+index 0000000000000000000000000000000000000000..293b871d405dea8332251e1f08e712a36e89facd
+--- /dev/null
++++ b/RogueEssence/Dungeon/GameEffects/EotaSpecialSkillState.cs
+@@ -0,0 +1,30 @@
++using System;
++
++namespace RogueEssence.Dungeon
++{
++    /// <summary>
++    /// Persistent per-tile room identity used by EOTA's Brawl Special Skill.
++    /// Hallway and blocked tiles intentionally do not receive this state.
++    /// </summary>
++    [Serializable]
++    public class EotaRoomIndexState : TileState
++    {
++        public int Room;
++
++        public EotaRoomIndexState() { }
++        public EotaRoomIndexState(int room) { Room = room; }
++        protected EotaRoomIndexState(EotaRoomIndexState other) { Room = other.Room; }
++
++        public override GameplayState Clone() { return new EotaRoomIndexState(this); }
++    }
++
++    /// <summary>
++    /// Marks a damaging action whose normal type resistance and intrinsic
++    /// elemental immunity/absorption may be bypassed by EOTA's Steamroll.
++    /// </summary>
++    [Serializable]
++    public class EotaSteamrollState : SkillState
++    {
++        public override GameplayState Clone() { return new EotaSteamrollState(); }
++    }
++}
+diff --git a/RogueEssence/Lua/LuaEngine.cs b/RogueEssence/Lua/LuaEngine.cs
+index 8bf482d74602957fc06b6f7a6eb4aad7670675aa..f9e486ea3e1ecc77fb27ecd8f35c0dff307157f2 100644
+--- a/RogueEssence/Lua/LuaEngine.cs
++++ b/RogueEssence/Lua/LuaEngine.cs
+@@ -981,6 +981,11 @@ namespace RogueEssence.Script
+             if (loaded != null)
+             {
+                 loaded.ActiveTeam.LoadLua();
++                if (loaded is MainProgress loadedMain)
++                {
++                    foreach (CharData character in loadedMain.CharsToStore)
++                        character.LoadLua();
++                }
+                 //Tell the script we've just resumed a save!
+                 m_scrsvc.Publish(EServiceEvents.LoadSavedData.ToString());
+             }
+@@ -999,6 +1004,11 @@ namespace RogueEssence.Script
+             LuaTable tbl = LuaState.GetTable(SCRIPT_VARS_NAME);
+             save.ScriptVars = SaveLuaTable(tbl);
+             save.ActiveTeam.SaveLua();
++            if (save is MainProgress mainSave)
++            {
++                foreach (CharData character in mainSave.CharsToStore)
++                    character.SaveLua();
++            }
+         }
+ 
+ 
+diff --git a/RogueEssence/Lua/ScriptGame.cs b/RogueEssence/Lua/ScriptGame.cs
+index e37494ce95f8479b762f429fe8b220a6e9a79ca3..30bb4f7da70513f2284ced344468c4f4d56d8965 100644
+--- a/RogueEssence/Lua/ScriptGame.cs
++++ b/RogueEssence/Lua/ScriptGame.cs
+@@ -42,7 +42,7 @@ namespace RogueEssence.Script
+         /// <returns>The EOTA runtime contract version.</returns>
+         public int GetEotaRuntimeContract()
+         {
+-            return 2;
++            return 3;
+         }
+ 
+         /// <summary>

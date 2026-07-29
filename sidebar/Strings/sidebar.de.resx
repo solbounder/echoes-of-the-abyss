@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <data name="SettingsTitle" xml:space="preserve"><value>Widescreen-Seitenleiste</value></data>
+  <data name="Display" xml:space="preserve"><value>Anzeige</value></data>
+  <data name="Position" xml:space="preserve"><value>Position</value></data>
+  <data name="WindowFormat" xml:space="preserve"><value>Fensterformat</value></data>
+  <data name="Off" xml:space="preserve"><value>Aus</value></data>
+  <data name="Move" xml:space="preserve"><value>Verschieben</value></data>
+  <data name="Duplicate" xml:space="preserve"><value>Duplizieren</value></data>
+  <data name="Left" xml:space="preserve"><value>Links</value></data>
+  <data name="Right" xml:space="preserve"><value>Rechts</value></data>
+  <data name="Split" xml:space="preserve"><value>Zentriert geteilt</value></data>
+  <data name="SplitFallback" xml:space="preserve"><value>Zentriert (hier nicht breit genug)</value></data>
+  <data name="Classic" xml:space="preserve"><value>4:3</value></data>
+  <data name="Wide" xml:space="preserve"><value>Breit</value></data>
+  <data name="Paused" xml:space="preserve"><value>Seitenleiste in Zwischensequenz verborgen</value></data>
+  <data name="Location" xml:space="preserve"><value>Ort</value></data>
+  <data name="UnknownLocation" xml:space="preserve"><value>Unbekannter Ort</value></data>
+  <data name="Floor" xml:space="preserve"><value>Ebene {0}</value></data>
+  <data name="GroundArea" xml:space="preserve"><value>Gebiet</value></data>
+</root>

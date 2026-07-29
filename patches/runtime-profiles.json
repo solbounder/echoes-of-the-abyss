@@ -1,0 +1,10 @@
+{
+  "SchemaVersion": 1,
+  "Profiles": {
+    "Eota": {
+      "PatchRoot": "patches/rogueessence",
+      "ProductExecutable": "PMDO-EOTA.exe",
+      "Attestation": "EOTA-runtime-attestation.json"
+    }
+  }
+}

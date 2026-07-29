@@ -1,0 +1,43 @@
+# Changelog
+
+## 0.8.6 - DX playtest and Android contract update
+
+- Added DX/Rainbow Gummis and one equipable Special Skill per Pokemon.
+- Completed the Dungeon/Cafe flow and clarified Noctowl mission settings,
+  outcomes, thank-you dialogue, and reward presentation.
+- Incorporated relevant playtest fixes for combat, IQ, evolution, EXP, and
+  mission guards.
+- Ships with the audited Android Player 0.1.11 / versionCode 12 contract-3
+  update; install it over the existing app without uninstalling.
+
+## 0.8.2 - Approved Abyss artwork integration
+
+- Integrated the accepted vertical Abyss concept as the actual engine-native
+  GroundMap tileset instead of merely recording its source hash.
+- Realigned dungeon targets and the scripted descent with the visible route.
+- Added regression checks that require all 3,024 base tiles to reference the
+  approved `EOTA_Abyss_Concept` sheet.
+
+## 0.8.1 - Abyss map load hotfix
+
+- Fixed the Abyss selection map immediately fading to black because its
+  generated `ActiveChar` value could not be deserialized by RogueEssence.
+- Added a real-engine regression probe that enters the 42x72 map and verifies
+  both required entry markers after deserialization.
+
+## 0.8.0 - Abyss campaign update
+
+- Vertical, one-sided Abyss dungeon-selection map with camera-guided selection.
+- Thirteen main dungeons plus six unlockable secret dungeons and challenge rules.
+- Friend Area map flow, recruitment progression, and expanded campaign balancing.
+- Secret-room generation and escape handling hardened against inaccessible layouts.
+- Shoulder-button marking and select-all support for controller and Android play.
+- Eight-patch attested runtime plus deterministic Windows, Quest-source, and Android update packages.
+
+## 0.7.0 - Public playtest
+
+- Persistent thirteen-dungeon campaign and Echohaven hub.
+- Quest-native progression, recruitment, facilities, storage, and save migration.
+- Directed story scenes and localized English/German dialogue.
+- Attested Windows x64 sidecar runtime for PMDO 0.8.12.
+- Deterministic player and quest-source packages with per-file verification.

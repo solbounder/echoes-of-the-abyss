@@ -1,0 +1,304 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="EOTA_SIDEBAR_HEADING" xml:space="preserve"><value>Objective</value></data>
+  <data name="EOTA_SIDEBAR_PROLOGUE" xml:space="preserve"><value>Complete the prologue</value></data>
+  <data name="EOTA_SIDEBAR_PROLOGUE_DETAIL" xml:space="preserve"><value>Find your way to Echohaven.</value></data>
+  <data name="EOTA_SIDEBAR_EXPEDITION" xml:space="preserve"><value>Recommended Lv. {0}, {1}/13 cleared</value></data>
+  <data name="EOTA_SIDEBAR_COMPLETION" xml:space="preserve"><value>{0}/13 cleared</value></data>
+  <data name="EOTA_SIDEBAR_CAMPAIGN_COMPLETE" xml:space="preserve"><value>The Abyss is at peace</value></data>
+  <data name="EOTA_SIDEBAR_FLOOR" xml:space="preserve"><value>Floor {0}</value></data>
+  <data name="EOTA_SIDEBAR_BOSS" xml:space="preserve"><value>Boss: {0}</value></data>
+  <data name="EOTA_STORY_WATCH_PROMPT" xml:space="preserve"><value>Would you like to watch this chapter? Choosing “No” marks it as seen, and you can revisit it later with Xatu.</value></data>
+  <data name="EOTA_STORY_MEMORY_OPTION" xml:space="preserve"><value>View memories</value></data>
+  <data name="EOTA_STORY_MEMORY_TITLE" xml:space="preserve"><value>Xatu's Memories</value></data>
+  <data name="EOTA_STORY_MEMORY_INTRO" xml:space="preserve"><value>Arrival in Echohaven</value></data>
+  <data name="EOTA_STORY_MEMORY_S1" xml:space="preserve"><value>S1b The First Entry</value></data>
+  <data name="EOTA_STORY_REVIEW_TITLE" xml:space="preserve"><value>View All Scenes</value></data>
+  <data name="EOTA_STORY_MEMORY_O4" xml:space="preserve"><value>O4 The Copper Job</value></data>
+  <data name="EOTA_STORY_MEMORY_O5" xml:space="preserve"><value>O5 The Veiled Path</value></data>
+  <data name="EOTA_STORY_MEMORY_O6" xml:space="preserve"><value>O6 Xatu's Warning</value></data>
+  <data name="EOTA_STORY_MEMORY_O8" xml:space="preserve"><value>O8 Road of Champions</value></data>
+  <data name="EOTA_STORY_MEMORY_O9" xml:space="preserve"><value>O9 Echohaven Grows</value></data>
+  <data name="EOTA_STORY_MEMORY_O10" xml:space="preserve"><value>O10 The Missing Names</value></data>
+  <data name="EOTA_STORY_MEMORY_O11" xml:space="preserve"><value>O11 Festival in the Moonlit Court</value></data>
+  <data name="EOTA_STORY_MEMORY_O12" xml:space="preserve"><value>O12 A New Family</value></data>
+  <data name="EOTA_STORY_SPEAKER_CELEBI" xml:space="preserve"><value>Celebi</value></data>
+  <data name="EOTA_STORY_SPEAKER_GUILDMASTER" xml:space="preserve"><value>Guildmaster</value></data>
+  <data name="EOTA_STORY_S1B_001" xml:space="preserve"><value>Bramble Woods cleared. Eight floors, one Vespiquen, and everyone came back. Good.</value></data>
+  <data name="EOTA_STORY_S1B_002" xml:space="preserve"><value>Your first victory is now in the threshold book. Twelve empty pages remain.</value></data>
+  <data name="EOTA_STORY_S1B_003" xml:space="preserve"><value>The expansion token is yours. Timburr can use it to build new services for Echohaven.</value></data>
+  <data name="EOTA_STORY_S1B_004" xml:space="preserve"><value>Vespiquen even hummed after you left. Among guardians, that is practically a cheer.</value></data>
+  <data name="EOTA_STORY_S1B_005" xml:space="preserve"><value>Did you hear that? Dusknoir praised you! I am marking this day on the calendar.</value></data>
+  <data name="EOTA_DUSKNOIR_AMBIENT_0_1" xml:space="preserve"><value>The book is ready. Now it only needs your first victory.</value></data>
+  <data name="EOTA_DUSKNOIR_AMBIENT_0_2" xml:space="preserve"><value>Bramble Woods has eight floors. Do not lose all your Berries on floor two.</value></data>
+  <data name="EOTA_DUSKNOIR_AMBIENT_0_3" xml:space="preserve"><value>Vespiquen is strict. Show her that you protect one another.</value></data>
+  <data name="EOTA_DUSKNOIR_AMBIENT_0_4" xml:space="preserve"><value>Turning back is allowed. Failing to return is not.</value></data>
+  <data name="EOTA_DUSKNOIR_AMBIENT_1_1" xml:space="preserve"><value>Three seals. For beginners, you are surprisingly difficult to get rid of.</value></data>
+  <data name="EOTA_DUSKNOIR_AMBIENT_1_2" xml:space="preserve"><value>Copper Quarry has plenty of shine. Take only what the path gives you.</value></data>
+  <data name="EOTA_DUSKNOIR_AMBIENT_1_3" xml:space="preserve"><value>Check supplies, exits, and team. In that order. Then check again.</value></data>
+  <data name="EOTA_DUSKNOIR_AMBIENT_1_4" xml:space="preserve"><value>The old guild measured record times. I prefer a complete return report.</value></data>
+  <data name="EOTA_DUSKNOIR_AMBIENT_2_1" xml:space="preserve"><value>Seven seals. You cleared the snowy path. That was no small achievement.</value></data>
+  <data name="EOTA_DUSKNOIR_AMBIENT_2_2" xml:space="preserve"><value>The guardians grow tougher from here. Your excuses should do the same.</value></data>
+  <data name="EOTA_DUSKNOIR_AMBIENT_2_3" xml:space="preserve"><value>Champions Road tests responsibility, not showing off.</value></data>
+  <data name="EOTA_DUSKNOIR_AMBIENT_2_4" xml:space="preserve"><value>You go deeper. I keep the road home open. Everyone has a post.</value></data>
+  <data name="EOTA_DUSKNOIR_AMBIENT_3_1" xml:space="preserve"><value>Ten seals. The book is getting crowded. That is a good problem.</value></data>
+  <data name="EOTA_DUSKNOIR_AMBIENT_3_2" xml:space="preserve"><value>The Moonlit Courtyard holds an endless festival. Do not forget the mission while dancing.</value></data>
+  <data name="EOTA_DUSKNOIR_AMBIENT_3_3" xml:space="preserve"><value>Every flower in the Secret Garden stands for a name. Watch your steps.</value></data>
+  <data name="EOTA_DUSKNOIR_AMBIENT_3_4" xml:space="preserve"><value>The pen is ready for the final seal. Now all of you need to be ready.</value></data>
+  <data name="EOTA_DUSKNOIR_AMBIENT_4_1" xml:space="preserve"><value>Another adventure? Good. Even guildmasters need someone to check their reports.</value></data>
+  <data name="EOTA_DUSKNOIR_AMBIENT_4_2" xml:space="preserve"><value>Thirteen seals. Not one name was crossed out. We will keep it that way.</value></data>
+  <data name="EOTA_DUSKNOIR_AMBIENT_4_3" xml:space="preserve"><value>Vespiquen is humming again. Apparently, you were a useful beginning after all.</value></data>
+  <data name="EOTA_DUSKNOIR_AMBIENT_4_4" xml:space="preserve"><value>The old and new guild now guard Echohaven together. I am getting used to it.</value></data>
+  <data name="EOTA_STORY_MEMORY_S3" xml:space="preserve"><value>S3 The Silence</value></data>
+  <data name="EOTA_STORY_S3_ARENA_001" xml:space="preserve"><value>There you are! I was starting to worry.</value></data>
+  <data name="EOTA_STORY_S3_ARENA_002" xml:space="preserve"><value>Look at those Pokémon. They came from the same nest, and each one found a different path.</value></data>
+  <data name="EOTA_STORY_S3_ARENA_003" xml:space="preserve"><value>Come home. I only tell the snow story beside the fire. That is a law now.</value></data>
+  <data name="EOTA_STORY_S3_FIRE_001" xml:space="preserve"><value>The snowy path shows the winter when Echohaven almost became empty. We call it the Silence.</value></data>
+  <data name="EOTA_STORY_S3_FIRE_002" xml:space="preserve"><value>The voice from the Abyss grew louder. Families packed sleds and lanterns and fled the town.</value></data>
+  <data name="EOTA_STORY_S3_FIRE_003" xml:space="preserve"><value>I often remember it backward. Then everyone comes home with their lanterns.</value></data>
+  <data name="EOTA_STORY_S3_FIRE_004" xml:space="preserve"><value>Back then, I could only watch. Today, I can warn you, help you, and celebrate every safe return.</value></data>
+  <data name="EOTA_STORY_S3_FIRE_005" xml:space="preserve"><value>And you really listen. Even with those surprisingly hard heads.</value></data>
+  <data name="EOTA_STORY_S3_FIRE_006" xml:space="preserve"><value>So I am officially staying as your very wise, very small guild adviser!</value></data>
+  <data name="EOTA_STORY_S3_FIRE_007" xml:space="preserve"><value>Payment: Berries. I am still negotiating that part with Kecleon.</value></data>
+  <data name="EOTA_STORY_S3_FIRE_008" xml:space="preserve"><value>I see something good tomorrow, by the way. All of you, back here beside the fire.</value></data>
+  <data name="EOTA_STORY_O4_001" xml:space="preserve"><value>Stop. The quarry was a workshop, not a treasury.</value></data>
+  <data name="EOTA_STORY_O4_002" xml:space="preserve"><value>So keep our paws off walls that merely sparkle?</value></data>
+  <data name="EOTA_STORY_O4_003" xml:space="preserve"><value>Exactly. Take what lies openly on your path. The guardian watches for that.</value></data>
+  <data name="EOTA_STORY_O4_004" xml:space="preserve"><value>And if something knocks behind us?</value></data>
+  <data name="EOTA_STORY_O4_005" xml:space="preserve"><value>Then you all turn around. No one chases a sound alone.</value></data>
+  <data name="EOTA_STORY_O4_006" xml:space="preserve"><value>The old work crews returned with dirty paws and clean lists.</value></data>
+  <data name="EOTA_STORY_O4_007" xml:space="preserve"><value>I can promise dirty paws.</value></data>
+  <data name="EOTA_STORY_O4_008" xml:space="preserve"><value>I would prefer complete lists.</value></data>
+  <data name="EOTA_STORY_O4_009" xml:space="preserve"><value>Turning back is not failure. You enter again tomorrow, prepared.</value></data>
+  <data name="EOTA_STORY_O4_010" xml:space="preserve"><value>Supplies. Team. Way home. Check them. Then go.</value></data>
+  <data name="EOTA_STORY_O5_001" xml:space="preserve"><value>Come closer to the fire. My wings are tingling just from your story!</value></data>
+  <data name="EOTA_STORY_O5_002" xml:space="preserve"><value>The thunderclap is over. My wing tips are still tingling, and I was not even there.</value></data>
+  <data name="EOTA_STORY_O5_003" xml:space="preserve"><value>The next ridge is called veiled. Sounds pretty. It is not.</value></data>
+  <data name="EOTA_STORY_O5_004" xml:space="preserve"><value>You will see false forks and hear voices trying to lure you away.</value></data>
+  <data name="EOTA_STORY_O5_005" xml:space="preserve"><value>Some paths pretend they know your team. Do not believe them right away.</value></data>
+  <data name="EOTA_STORY_O5_006" xml:space="preserve"><value>Ask one another when the guild feels too certain. Especially then.</value></data>
+  <data name="EOTA_STORY_O5_007" xml:space="preserve"><value>Old guild teams tied bells together so nobody followed a false voice alone.</value></data>
+  <data name="EOTA_STORY_O5_008" xml:space="preserve"><value>We have no bells. So talk loudly to one another. That is more fun anyway.</value></data>
+  <data name="EOTA_STORY_O5_009" xml:space="preserve"><value>And pack food. A full stomach is harder to fool.</value></data>
+  <data name="EOTA_STORY_O5_010" xml:space="preserve"><value>Now rest! Tomorrow, show the ridge how well your guild stays together.</value></data>
+  <data name="EOTA_STORY_O6_001" xml:space="preserve"><value>Before you leave for Veiled Ridge, I need to tell you something.</value></data>
+  <data name="EOTA_STORY_O6_002" xml:space="preserve"><value>The Abyss shows false paths and memories that feel real there.</value></data>
+  <data name="EOTA_STORY_O6_003" xml:space="preserve"><value>Years ago, I saw Echohaven in danger in a vision. I warned the town.</value></data>
+  <data name="EOTA_STORY_O6_004" xml:space="preserve"><value>Many escaped in time. But perhaps my warning drew the danger closer.</value></data>
+  <data name="EOTA_STORY_O6_005" xml:space="preserve"><value>That is why I will not tell you what my vision shows this time.</value></data>
+  <data name="EOTA_STORY_O6_006" xml:space="preserve"><value>Do not trust a prediction. Trust what your team can truly see.</value></data>
+  <data name="EOTA_STORY_O6_007" xml:space="preserve"><value>Check every fork. Ask one another. Never chase a voice alone.</value></data>
+  <data name="EOTA_STORY_O6_008" xml:space="preserve"><value>If you are afraid, say it aloud. Courage does not mean suffering quietly.</value></data>
+  <data name="EOTA_STORY_O6_009" xml:space="preserve"><value>Come back and tell me what was really there. That will help more than any vision.</value></data>
+  <data name="EOTA_STORY_O6_010" xml:space="preserve"><value>Short version: eyes open, ears open, team together. Xatu often needs more words.</value></data>
+  <data name="EOTA_STORY_O8_001" xml:space="preserve"><value>Champions Road has a grand name. Do not let it scare you.</value></data>
+  <data name="EOTA_STORY_O8_002" xml:space="preserve"><value>Among us, a champion was not a victor over others.</value></data>
+  <data name="EOTA_STORY_O8_003" xml:space="preserve"><value>Champion meant: you can make decisions and bring your whole team home safely.</value></data>
+  <data name="EOTA_STORY_O8_004" xml:space="preserve"><value>The rank was a responsibility, not a shiny medal.</value></data>
+  <data name="EOTA_STORY_O8_005" xml:space="preserve"><value>The guardian there was the strongest candidate of its age. Its final hearing never came to pass.</value></data>
+  <data name="EOTA_STORY_O8_006" xml:space="preserve"><value>It does not wait for an opponent. It waits for an ending.</value></data>
+  <data name="EOTA_STORY_O8_007" xml:space="preserve"><value>I tested you until now. Next, the old guild tests what you have learned.</value></data>
+  <data name="EOTA_STORY_O8_008" xml:space="preserve"><value>All right! Backs straight, hearts open, and snacks ready!</value></data>
+  <data name="EOTA_STORY_O8_009" xml:space="preserve"><value>The old champion has waited a very long time. Give him a good ending.</value></data>
+  <data name="EOTA_STORY_O8_010" xml:space="preserve"><value>Go. Return as a team that can be trusted with responsibility.</value></data>
+  <data name="EOTA_STORY_O9_001" xml:space="preserve"><value>There you are! That mountain was full of false paths. Very rudely built!</value></data>
+  <data name="EOTA_STORY_O9_002" xml:space="preserve"><value>This time, Pokémon are not only talking about what is still broken.</value></data>
+  <data name="EOTA_STORY_O9_003" xml:space="preserve"><value>Someone asked for a second bench because more Pokémon will sit here soon.</value></data>
+  <data name="EOTA_STORY_O9_004" xml:space="preserve"><value>The salvage crews are already betting on which outer route will become safe again first.</value></data>
+  <data name="EOTA_STORY_O9_005" xml:space="preserve"><value>A new town needs strong foundations and a few silly bets!</value></data>
+  <data name="EOTA_STORY_O9_006" xml:space="preserve"><value>The new posts are holding. We can keep building from there.</value></data>
+  <data name="EOTA_STORY_O9_007" xml:space="preserve"><value>New shoots are coming through the garden soil too. They simply started growing.</value></data>
+  <data name="EOTA_STORY_O9_008" xml:space="preserve"><value>We used to repair so nothing was lost. Now we build for new residents.</value></data>
+  <data name="EOTA_STORY_O9_009" xml:space="preserve"><value>Tomorrow, we pull bags out of ravines again. Today, we celebrate!</value></data>
+  <data name="EOTA_STORY_O9_010" xml:space="preserve"><value>I can already see more Pokémon in the square. And far more crumbs by the fire.</value></data>
+  <data name="EOTA_STORY_O9_011" xml:space="preserve"><value>Echohaven is not finished. But it is excited about tomorrow again.</value></data>
+  <data name="EOTA_STORY_O10_001" xml:space="preserve"><value>You were in Relic Tower. Good. What was missing from the registers?</value></data>
+  <data name="EOTA_STORY_O10_002" xml:space="preserve"><value>Not which names. Show me the places where names should have been.</value></data>
+  <data name="EOTA_STORY_O10_003" xml:space="preserve"><value>You describe clean gaps in the middle of complete lists.</value></data>
+  <data name="EOTA_STORY_O10_004" xml:space="preserve"><value>Then those names were not simply erased.</value></data>
+  <data name="EOTA_STORY_O10_005" xml:space="preserve"><value>Someone even removed the trace that ink had ever been there.</value></data>
+  <data name="EOTA_STORY_O10_006" xml:space="preserve"><value>The Abyss can swallow memories so completely that nobody above notices the gap.</value></data>
+  <data name="EOTA_STORY_O10_007" xml:space="preserve"><value>Then books, stories, and even friends forget the same Pokémon.</value></data>
+  <data name="EOTA_STORY_O10_008" xml:space="preserve"><value>That is why we record every gap. What is missing must not be forgotten again.</value></data>
+  <data name="EOTA_STORY_O10_009" xml:space="preserve"><value>So we cannot bring the missing names back?</value></data>
+  <data name="EOTA_STORY_O10_010" xml:space="preserve"><value>Not yet. But we can make sure someone keeps looking for them.</value></data>
+  <data name="EOTA_STORY_O11_001" xml:space="preserve"><value>The Moonlit Courtyard was beautiful, was it not? A festival under a moon that never sleeps.</value></data>
+  <data name="EOTA_STORY_O11_002" xml:space="preserve"><value>The Pokémon danced there so nobody had to be sad alone.</value></data>
+  <data name="EOTA_STORY_O11_003" xml:space="preserve"><value>They celebrated their friends and missed them at the same time. Both feelings were welcome.</value></data>
+  <data name="EOTA_STORY_O11_004" xml:space="preserve"><value>I knew that memory already. But because of you, I finally understand why it mattered.</value></data>
+  <data name="EOTA_STORY_O11_QUESTION" xml:space="preserve"><value>How did the Moonlit Courtyard feel to all of you?</value></data>
+  <data name="EOTA_STORY_O11_ANSWER_1" xml:space="preserve"><value>Sad, but important.</value></data>
+  <data name="EOTA_STORY_O11_ANSWER_2" xml:space="preserve"><value>It was beautiful.</value></data>
+  <data name="EOTA_STORY_O11_ANSWER_3" xml:space="preserve"><value>Remain silent.</value></data>
+  <data name="EOTA_STORY_O11_REPLY_1" xml:space="preserve"><value>That is how it felt to me too. Thank you for looking even though it hurt.</value></data>
+  <data name="EOTA_STORY_O11_REPLY_2" xml:space="preserve"><value>It was. Keep that beauty safe and tell other Pokémon about it.</value></data>
+  <data name="EOTA_STORY_O11_REPLY_3" xml:space="preserve"><value>That is all right. Some feelings need words only when they are ready.</value></data>
+  <data name="EOTA_STORY_O11_005" xml:space="preserve"><value>Celebi, you are talking to the Berry plants again.</value></data>
+  <data name="EOTA_STORY_O11_006" xml:space="preserve"><value>Memories are like roots. You cannot see them, but they hold something in place.</value></data>
+  <data name="EOTA_STORY_O11_007" xml:space="preserve"><value>When the soil is heavy, water slowly. The water still reaches the roots.</value></data>
+  <data name="EOTA_STORY_O11_008" xml:space="preserve"><value>And if you keep me from watering, only your words will reach them.</value></data>
+  <data name="EOTA_STORY_O11_009" xml:space="preserve"><value>Caught me! The garden is clearly wiser than I am today.</value></data>
+  <data name="EOTA_STORY_O11_010" xml:space="preserve"><value>That is comforting and a tiny bit cheeky.</value></data>
+  <data name="EOTA_STORY_O11_011" xml:space="preserve"><value>Perhaps that is exactly what Echohaven needs. Memories, water, and cheeky gardeners.</value></data>
+  <data name="EOTA_STORY_O11_012" xml:space="preserve"><value>Mostly water. Now help me with the can.</value></data>
+  <data name="EOTA_STORY_O11_013" xml:space="preserve"><value>Deal! And tomorrow we hold a festival of our own right here.</value></data>
+  <data name="EOTA_STORY_O12_001" xml:space="preserve"><value>Look at the square! Old and new residents are finally standing together.</value></data>
+  <data name="EOTA_STORY_O12_002" xml:space="preserve"><value>The old guild called this family work.</value></data>
+  <data name="EOTA_STORY_O12_003" xml:space="preserve"><value>Not because everyone was related. Because every return meant work for everyone.</value></data>
+  <data name="EOTA_STORY_O12_004" xml:space="preserve"><value>One carried the report, one the injured, one the bad news, and one supper.</value></data>
+  <data name="EOTA_STORY_O12_005" xml:space="preserve"><value>Those who carried only their own burden rarely brought the entire team home.</value></data>
+  <data name="EOTA_STORY_O12_006" xml:space="preserve"><value>My house is loud again. Even the door no longer sounds like a goodbye.</value></data>
+  <data name="EOTA_STORY_O12_007" xml:space="preserve"><value>The town does not have the same residents it did then. It need not.</value></data>
+  <data name="EOTA_STORY_O12_008" xml:space="preserve"><value>Family means everyone helps when a team comes home.</value></data>
+  <data name="EOTA_STORY_O12_009" xml:space="preserve"><value>Today, we open no path. We simply enjoy having everyone here.</value></data>
+  <data name="EOTA_STORY_O12_010" xml:space="preserve"><value>Tomorrow, we make another good moment. Perhaps with cake.</value></data>
+  <data name="EOTA_STORY_MEMORY_S4" xml:space="preserve"><value>S4 The Smudged Line</value></data>
+  <data name="EOTA_STORY_S4_001" xml:space="preserve"><value>Wait. This line was empty a moment ago.</value></data>
+  <data name="EOTA_STORY_S4_002" xml:space="preserve"><value>Beside the Guildmaster. Where his partner's name should be.</value></data>
+  <data name="EOTA_STORY_S4_003" xml:space="preserve"><value>There is ink now. Celebi.</value></data>
+  <data name="EOTA_STORY_S4_004" xml:space="preserve"><value>What? No. That cannot... Let me see.</value></data>
+  <data name="EOTA_STORY_S4_005" xml:space="preserve"><value>The notch in the cover. I made that.</value></data>
+  <data name="EOTA_STORY_S4_006" xml:space="preserve"><value>So it was me. I was there with him.</value></data>
+  <data name="EOTA_STORY_S4_007" xml:space="preserve"><value>And when he went below, the Abyss tore him from my memory.</value></data>
+  <data name="EOTA_STORY_S4_008" xml:space="preserve"><value>I saw your name. I kept silent because a vision must not replace your memory.</value></data>
+  <data name="EOTA_STORY_S4_009" xml:space="preserve"><value>The Guildmaster searched for his missing partner. All the way to the final path.</value></data>
+  <data name="EOTA_STORY_S4_010" xml:space="preserve"><value>That is why I know his voice. Not from a dream.</value></data>
+  <data name="EOTA_STORY_S4_011" xml:space="preserve"><value>I still cannot go with you. Down there, the Abyss could take what remains of me.</value></data>
+  <data name="EOTA_STORY_S4_012" xml:space="preserve"><value>Go to him. I will keep the fire lit here. For both journeys home.</value></data>
+  <data name="EOTA_STORY_S4_013" xml:space="preserve"><value>Tell him: his student keeps the ledger. Not one name was lost.</value></data>
+  <data name="EOTA_STORY_MEMORY_S5" xml:space="preserve"><value>S5 The Final Hearing</value></data>
+  <data name="EOTA_STORY_S5_PRE_001" xml:space="preserve"><value>Footsteps? After all this time, someone truly made it this far.</value></data>
+  <data name="EOTA_STORY_S5_PRE_002" xml:space="preserve"><value>You move like a team that plans to return home. Good. That is exactly what I will test.</value></data>
+  <data name="EOTA_STORY_S5_PRE_003" xml:space="preserve"><value>I am the final guardian. Face me or turn back safely. Both choices require courage.</value></data>
+  <data name="EOTA_STORY_S5_POST_001" xml:space="preserve"><value>Enough. You have passed.</value></data>
+  <data name="EOTA_STORY_S5_POST_002" xml:space="preserve"><value>This trial began many generations ago. Today, all of you finally ended it.</value></data>
+  <data name="EOTA_STORY_S5_POST_003" xml:space="preserve"><value>I remained here because I had lost someone. The Abyss even made me forget his name.</value></data>
+  <data name="EOTA_STORY_S5_POST_004" xml:space="preserve"><value>But as your guild opened the paths, my memories returned piece by piece.</value></data>
+  <data name="EOTA_STORY_S5_POST_005" xml:space="preserve"><value>Now I know the name again. Celebi was my partner.</value></data>
+  <data name="EOTA_STORY_S5_POST_006" xml:space="preserve"><value>Celebi lives? And waits in Echohaven for you? Then not one day down here was wasted.</value></data>
+  <data name="EOTA_STORY_S5_POST_007" xml:space="preserve"><value>You proved the Abyss cannot keep everything. Memories can come home.</value></data>
+  <data name="EOTA_STORY_S5_POST_008" xml:space="preserve"><value>Tell my student he may close my line. And Celebi still owes me a Berry.</value></data>
+  <data name="EOTA_STORY_S5_POST_009" xml:space="preserve"><value>Go home, new guildmaster. Echohaven is waiting for your report.</value></data>
+  <data name="EOTA_STORY_MEMORY_S6" xml:space="preserve"><value>S6 Harbor of Echoes</value></data>
+  <data name="EOTA_STORY_S6_001" xml:space="preserve"><value>They are back! Everyone, come here! The expedition is back!</value></data>
+  <data name="EOTA_STORY_S6_002" xml:space="preserve"><value>Report. Complete, please. Begin with the guildmaster.</value></data>
+  <data name="EOTA_STORY_S6_003" xml:space="preserve"><value>He held his post to the very end. Of course he did.</value></data>
+  <data name="EOTA_STORY_S6_004" xml:space="preserve"><value>He searched for Celebi and never stopped waiting for an answer.</value></data>
+  <data name="EOTA_STORY_S6_005" xml:space="preserve"><value>Then I will close his line. I will not cross it out. I will close it with honor.</value></data>
+  <data name="EOTA_STORY_S6_006" xml:space="preserve"><value>He remembers me? Truly? After all this time?</value></data>
+  <data name="EOTA_STORY_S6_007" xml:space="preserve"><value>And of course he mentioned the Berry. That is so typical! I really missed him.</value></data>
+  <data name="EOTA_STORY_S6_008" xml:space="preserve"><value>The Abyss is not gone, but it is calm. Your guild answered it.</value></data>
+  <data name="EOTA_STORY_S6_DUSKULL_001" xml:space="preserve"><value>Um, I have one more thing. The oldest account in the house belongs to the Bell mark again.</value></data>
+  <data name="EOTA_STORY_S6_DUSKULL_002" xml:space="preserve"><value>Balance: one Berry. I think Celebi is crying and laughing at the same time.</value></data>
+  <data name="EOTA_STORY_S6_009" xml:space="preserve"><value>The Guardian Guild is back on duty. The dungeons remain open so no echo has to be alone.</value></data>
+  <data name="EOTA_STORY_S6_010" xml:space="preserve"><value>And a guild needs a master. The last one made his choice very clear.</value></data>
+  <data name="EOTA_STORY_S6_011" xml:space="preserve"><value>Welcome home, guildmaster. From now on, we build the future together.</value></data>
+  <data name="EOTA_STORY_ACTOR_DUSKNOIR_0" xml:space="preserve"><value>The first path is open. From now on, what matters is not how quickly you travel, but whether you return together.</value></data>
+  <data name="EOTA_STORY_ACTOR_DUSKNOIR_1" xml:space="preserve"><value>Echohaven is growing. Keep every route home in mind; a guild bears responsibility in both directions.</value></data>
+  <data name="EOTA_STORY_ACTOR_DUSKNOIR_2" xml:space="preserve"><value>The deeper routes allow no carelessness. Check your supplies, your team, and your resolve.</value></data>
+  <data name="EOTA_STORY_ACTOR_DUSKNOIR_3" xml:space="preserve"><value>You have learned not to mistake echoes for orders. Keep listening closely.</value></data>
+  <data name="EOTA_STORY_ACTOR_DUSKNOIR_4" xml:space="preserve"><value>The final path calls for no grand speech. Return; we will take the report afterward.</value></data>
+  <data name="EOTA_STORY_ACTOR_CELEBI_3" xml:space="preserve"><value>Now I can stay with the guild without the next bell carrying me away. It still feels completely new.</value></data>
+  <data name="EOTA_STORY_ACTOR_CELEBI_4" xml:space="preserve"><value>The town sounds different since you opened so many paths. Not quieter. More like a song with room to breathe.</value></data>
+  <data name="EOTA_STORY_ACTOR_CELEBI_5" xml:space="preserve"><value>I can still hear him. But now I hear Echohaven too, and both can be true.</value></data>
+  <data name="EOTA_CELEBI_GUIDE_01" xml:space="preserve"><value>Bramble Woods is your first mission. Pack Oran Berries, stay together, and show Vespiquen what your team can do!</value></data>
+  <data name="EOTA_CELEBI_GUIDE_02" xml:space="preserve"><value>Faultline Ridge is full of cracks. Look before every step. Yes, even the small one.</value></data>
+  <data name="EOTA_CELEBI_GUIDE_03" xml:space="preserve"><value>The cliffs have lots of wind and very few railings. Stay away from edges unless flying is truly part of the plan.</value></data>
+  <data name="EOTA_CELEBI_GUIDE_04" xml:space="preserve"><value>Copper Quarry needs a light and a cool head. Not everything that shines belongs in your bag.</value></data>
+  <data name="EOTA_CELEBI_GUIDE_05" xml:space="preserve"><value>The thunder pass gets loud. Bring dry supplies and warn one another about electric fields.</value></data>
+  <data name="EOTA_CELEBI_GUIDE_06" xml:space="preserve"><value>Veiled Ridge shows false paths. If two of you see different things, stop and talk.</value></data>
+  <data name="EOTA_CELEBI_GUIDE_07" xml:space="preserve"><value>The snowy path needs warmth and patience. Nobody plays the hero when a teammate is freezing.</value></data>
+  <data name="EOTA_CELEBI_GUIDE_08" xml:space="preserve"><value>Champions Road tests good leaders. Bring every teammate safely in and safely out.</value></data>
+  <data name="EOTA_CELEBI_GUIDE_09" xml:space="preserve"><value>The next mountain is packed with traps. Check floors, walls, and suspiciously friendly shortcuts.</value></data>
+  <data name="EOTA_CELEBI_GUIDE_10" xml:space="preserve"><value>Look for the missing names in Relic Tower. Treasure is nice. Answers matter more this time.</value></data>
+  <data name="EOTA_CELEBI_GUIDE_11" xml:space="preserve"><value>The Moonlit Courtyard is a festival that never ends. Enter as guests and do not dance past the exit.</value></data>
+  <data name="EOTA_CELEBI_GUIDE_12" xml:space="preserve"><value>Every flower in the Secret Garden carries a memory. Step carefully and pick absolutely nothing.</value></data>
+  <data name="EOTA_CELEBI_GUIDE_13" xml:space="preserve"><value>The final path leads to the old guildmaster. I need to stay here this time. Go together and all come back.</value></data>
+  <data name="EOTA_CELEBI_CLEAR_01" xml:space="preserve"><value>You are back! Vespiquen really chased you through the brambles, did she not? Faultline Ridge is open. Berries first, heroic posing second!</value></data>
+  <data name="EOTA_CELEBI_CLEAR_02" xml:space="preserve"><value>Two paths cleared! I heard the cheering from the house. The cliffs are next. Please only fly if you actually have wings.</value></data>
+  <data name="EOTA_CELEBI_CLEAR_03" xml:space="preserve"><value>Three victories! Chatot already counted them three times. Copper Quarry is next. Pack a light and leave shiny nonsense alone.</value></data>
+  <data name="EOTA_CELEBI_CLEAR_04" xml:space="preserve"><value>The quarry is clear and all of you are still just as shiny as before. Excellent! Dry supplies and a brave team will help in the thunder pass.</value></data>
+  <data name="EOTA_CELEBI_CLEAR_05" xml:space="preserve"><value>You beat the storm! My wings tingle just hearing about it. Veiled Ridge plays tricks on teams. Stay close together.</value></data>
+  <data name="EOTA_CELEBI_CLEAR_06" xml:space="preserve"><value>There you are! The ridge could not split the team up. Bring warm supplies and even warmer heads to the snowy path.</value></data>
+  <data name="EOTA_CELEBI_CLEAR_07" xml:space="preserve"><value>Seven paths! The snow did not freeze you solid. Champions Road is not about showing off. It is about bringing everyone home safely.</value></data>
+  <data name="EOTA_CELEBI_CLEAR_08" xml:space="preserve"><value>That was championly! Yes, it is a word now. The next mountain is packed with traps. Check the floor, then check the floor again.</value></data>
+  <data name="EOTA_CELEBI_CLEAR_09" xml:space="preserve"><value>You outsmarted the lying mountain! Timburr would be proud of that footwork. In Relic Tower, look for names, not treasure.</value></data>
+  <data name="EOTA_CELEBI_CLEAR_10" xml:space="preserve"><value>Ten paths cleared! Names were missing in the tower, but yours is safe in Chatot's register. Enter the moonlit court as guests.</value></data>
+  <data name="EOTA_CELEBI_CLEAR_11" xml:space="preserve"><value>You even came back from a party that never ends. Impressive! The Secret Garden is beautiful and dangerous. Please do not step on the flowers.</value></data>
+  <data name="EOTA_CELEBI_CLEAR_12" xml:space="preserve"><value>Twelve paths! I am proud of all of you and a little nervous. Only Guildmaster Trail remains. Everyone come home safely.</value></data>
+  <data name="EOTA_CELEBI_CLEAR_13" xml:space="preserve"><value>You really did it! Thirteen paths, thirteen return reports, and no room left for sad goodbyes. We celebrate today. Tomorrow we find new adventures.</value></data>
+  <data name="EOTA_CELEBI_GUIDE_13_REVEALED" xml:space="preserve"><value>Now you know my connection to the guildmaster. Tell him I remember. Then come home.</value></data>
+  <data name="EOTA_CELEBI_GUIDE_POSTGAME" xml:space="preserve"><value>Another adventure? I will keep the house ready. You bring back stories, and I will find the snacks.</value></data>
+  <data name="EOTA_FRIEND_AREA_EMPTY" xml:space="preserve"><value>No inhabited Friend Area is available yet.</value></data>
+  <data name="EOTA_FRIEND_AREA_NO_NEIGHBORS" xml:space="preserve"><value>No neighboring inhabited Friend Area is available.</value></data>
+  <data name="EOTA_FRIEND_AREA_GREETING" xml:space="preserve"><value>It is peaceful here. Would you like to change anything?</value></data>
+  <data name="EOTA_FRIEND_AREA_PROMPT" xml:space="preserve"><value>What would you like to do?</value></data>
+  <data name="EOTA_FRIEND_AREA_JOIN" xml:space="preserve"><value>Join team</value></data>
+  <data name="EOTA_FRIEND_AREA_STANDBY" xml:space="preserve"><value>Stand by</value></data>
+  <data name="DLG_EOTA_MISSION_RETURN_PROMPT" xml:space="preserve"><value>The rescue job is complete. Return to Echohaven now?</value></data>
+  <data name="DLG_EOTA_MISSION_RETURN_NOW" xml:space="preserve"><value>Return now</value></data>
+  <data name="DLG_EOTA_MISSION_CONTINUE" xml:space="preserve"><value>Continue exploring</value></data>
+  <data name="MENU_EOTA_MISSION_LIST" xml:space="preserve"><value>Job List</value></data>
+  <data name="MENU_EOTA_SETTINGS_PAGE" xml:space="preserve"><value>Echoes of the Abyss</value></data>
+  <data name="MENU_EOTA_REWARD_STYLE" xml:space="preserve"><value>Mission rewards</value></data>
+  <data name="MENU_EOTA_REWARD_ORIGINAL" xml:space="preserve"><value>Detailed (separate)</value></data>
+  <data name="MENU_EOTA_REWARD_COMPACT" xml:space="preserve"><value>Compact (summarized)</value></data>
+  <data name="MENU_EOTA_MISSION_POST_COMPLETION" xml:space="preserve"><value>After completed mission</value></data>
+  <data name="MENU_EOTA_MISSION_THANKS" xml:space="preserve"><value>Thank you dialogue</value></data>
+  <data name="DLG_EOTA_MISSION_STAIR_WARNING" xml:space="preserve"><value>{0} accepted job(s) on this floor are still incomplete. Leave the floor anyway?</value></data>
+  <data name="MENU_EOTA_SPECIAL_TITLE" xml:space="preserve"><value>Special Skills</value></data>
+  <data name="MENU_EOTA_SPECIAL_ACTIVE" xml:space="preserve"><value>Active team</value></data>
+  <data name="MENU_EOTA_SPECIAL_RESERVE" xml:space="preserve"><value>Reserve</value></data>
+  <data name="MENU_EOTA_SPECIAL_MEMBER" xml:space="preserve"><value>{0}: {1}/{2}, equipped: {3}</value></data>
+  <data name="MENU_EOTA_SPECIAL_NONE" xml:space="preserve"><value>None</value></data>
+  <data name="EOTA_STAT_HP" xml:space="preserve"><value>HP</value></data>
+  <data name="EOTA_STAT_ATTACK" xml:space="preserve"><value>Attack</value></data>
+  <data name="EOTA_STAT_DEFENSE" xml:space="preserve"><value>Defense</value></data>
+  <data name="EOTA_STAT_SPECIAL_ATTACK" xml:space="preserve"><value>Sp. Atk</value></data>
+  <data name="EOTA_STAT_SPECIAL_DEFENSE" xml:space="preserve"><value>Sp. Def</value></data>
+  <data name="EOTA_STAT_SPEED" xml:space="preserve"><value>Speed</value></data>
+  <data name="EOTA_SKILL_BRAWL" xml:space="preserve"><value>Brawl</value></data>
+  <data name="EOTA_SKILL_BRAWL_DESC" xml:space="preserve"><value>Moves deal 10% more damage per enemy in the room, up to 50%.</value></data>
+  <data name="EOTA_SKILL_RAPID_BULLS_EYES" xml:space="preserve"><value>Rapid Bullseyes</value></data>
+  <data name="EOTA_SKILL_RAPID_BULLS_EYES_DESC" xml:space="preserve"><value>Multi hit moves never miss.</value></data>
+  <data name="EOTA_SKILL_STEAMROLL" xml:space="preserve"><value>Steamroll</value></data>
+  <data name="EOTA_SKILL_STEAMROLL_DESC" xml:space="preserve"><value>Damaging moves treat resisted and most immune matchups as neutral.</value></data>
+  <data name="EOTA_SKILL_THROWN_ITEM_BOOST" xml:space="preserve"><value>Thrown Item Boost</value></data>
+  <data name="EOTA_SKILL_THROWN_ITEM_BOOST_DESC" xml:space="preserve"><value>Thrown items deal 50% more damage and enemies cannot catch them.</value></data>
+  <data name="EOTA_SKILL_BLAST_CONTROL" xml:space="preserve"><value>Blast Control</value></data>
+  <data name="EOTA_SKILL_BLAST_CONTROL_DESC" xml:space="preserve"><value>Halves explosion damage taken by the team.</value></data>
+  <data name="EOTA_SKILL_DEFENSIVE_RHYTHM" xml:space="preserve"><value>Defensive Rhythm</value></data>
+  <data name="EOTA_SKILL_DEFENSIVE_RHYTHM_DESC" xml:space="preserve"><value>After an enemy hit, later enemy hits deal 20% less damage until the next turn.</value></data>
+  <data name="EOTA_SKILL_EVASIVE_RHYTHM" xml:space="preserve"><value>Evasive Rhythm</value></data>
+  <data name="EOTA_SKILL_EVASIVE_RHYTHM_DESC" xml:space="preserve"><value>After an enemy hit, later attacks are 25% less accurate until the next turn.</value></data>
+  <data name="EOTA_SKILL_NOTORIOUS_HEALING" xml:space="preserve"><value>Notorious Healing</value></data>
+  <data name="EOTA_SKILL_NOTORIOUS_HEALING_DESC" xml:space="preserve"><value>Doubles natural HP recovery while the belly is not empty.</value></data>
+  <data name="EOTA_SKILL_FOOD_FINDER" xml:space="preserve"><value>Food Finder</value></data>
+  <data name="EOTA_SKILL_FOOD_FINDER_DESC" xml:space="preserve"><value>May add a Tiny Apple to a regular dungeon floor.</value></data>
+  <data name="EOTA_SKILL_NOTORIOUS_FASTING" xml:space="preserve"><value>Notorious Fasting</value></data>
+  <data name="EOTA_SKILL_NOTORIOUS_FASTING_DESC" xml:space="preserve"><value>Prevents starvation damage, but not wall damage or the loss of natural healing.</value></data>
+  <data name="EOTA_SKILL_SMALL_STOMACH" xml:space="preserve"><value>Small Stomach</value></data>
+  <data name="EOTA_SKILL_SMALL_STOMACH_DESC" xml:space="preserve"><value>Any edible item fills the belly completely.</value></data>
+  <data name="EOTA_SKILL_WARY_WALK" xml:space="preserve"><value>Wary Walk</value></data>
+  <data name="EOTA_SKILL_WARY_WALK_DESC" xml:space="preserve"><value>May break an activated trap before it takes effect.</value></data>
+  <data name="EOTA_SKILL_NOTORIOUS_RESTORATION" xml:space="preserve"><value>Notorious Restoration</value></data>
+  <data name="EOTA_SKILL_NOTORIOUS_RESTORATION_DESC" xml:space="preserve"><value>Consumable items restore 50% more HP and belly.</value></data>
+  <data name="EOTA_SKILL_PP_POUCH" xml:space="preserve"><value>PP Pouch</value></data>
+  <data name="EOTA_SKILL_PP_POUCH_DESC" xml:space="preserve"><value>Defeating an enemy restores 5 PP to one depleted team move.</value></data>
+  <data name="EOTA_SKILL_SQUEEZE_OUT" xml:space="preserve"><value>Squeeze Out</value></data>
+  <data name="EOTA_SKILL_SQUEEZE_OUT_DESC" xml:space="preserve"><value>A move that reaches 0 PP may immediately recover 1 PP.</value></data>
+  <data name="EOTA_SKILL_XP_BOOST" xml:space="preserve"><value>XP Boost</value></data>
+  <data name="EOTA_SKILL_XP_BOOST_DESC" xml:space="preserve"><value>Doubles dungeon battle experience for active and eligible reserve members.</value></data>
+  <data name="MSG_EOTA_GUMMI_STAT" xml:space="preserve"><value>{0}'s {1} permanently rose by {2}!</value></data>
+  <data name="MSG_EOTA_GUMMI_SKILL_LEARNED" xml:space="preserve"><value>{0} learned the Special Skill {1}!</value></data>
+  <data name="MSG_EOTA_GUMMI_SKILL_DUPLICATE" xml:space="preserve"><value>{0} already knows the rolled Special Skill {1}.</value></data>
+  <data name="MSG_EOTA_SQUEEZE_OUT" xml:space="preserve"><value>{0} squeezed out 1 PP!</value></data>
+  <data name="MSG_EOTA_WARY_WALK" xml:space="preserve"><value>{0} noticed and broke the trap!</value></data>
+  <data name="MSG_EOTA_PP_POUCH" xml:space="preserve"><value>{0} recovered PP from the PP Pouch!</value></data>
+  <data name="MSG_EOTA_AWAKENING_START" xml:space="preserve"><value>{0} awakened!</value></data>
+  <data name="MSG_EOTA_AWAKENING_END" xml:space="preserve"><value>{0}'s awakening ended.</value></data>
+</root>
