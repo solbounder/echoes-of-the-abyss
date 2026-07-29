@@ -1,0 +1,1101 @@
+local State = {}
+local Recovery = require 'echoes_of_the_abyss.recovery'
+local StoryState = require 'echoes_of_the_abyss.story_state'
+local IntroState = require 'echoes_of_the_abyss.intro_state'
+
+State.SCHEMA_VERSION = 5
+State.ONBOARDING_VERSION = 1
+State.STARTER_SPECIES = { 'numel', 'phantump', 'wimpod' }
+State.LEGACY_STARTER_SPECIES = { 'chikorita', 'riolu', 'vulpix' }
+
+-- This is the canonical, serializer-facing order.  Never derive it from
+-- pairs(): queued construction and deterministic menus depend on it.
+State.FACILITY_ORDER = {
+  'Kecleon', 'Xatu', 'Storage', 'Bank', 'Electivire', 'Audino', 'Spinda',
+  'Noctowl', 'Klefki', 'Kirlia', 'Croagunk', 'Combee', 'Porygon2',
+  'Makuhita', 'Bibarel'
+}
+
+State.FACILITY_LIMITS = {
+  Kecleon = 3,
+  Xatu = 3,
+  Storage = 4,
+  Bank = 4,
+  Electivire = 1,
+  Audino = 1,
+  Spinda = 1,
+  Noctowl = 1,
+  Klefki = 1,
+  Kirlia = 1,
+  Croagunk = 3,
+  Combee = 3,
+  Porygon2 = 1,
+  Makuhita = 3,
+  Bibarel = 4
+}
+
+State.DEFAULT_SHOP_STOCK = {
+  { ItemId = 'berry_oran', Amount = 1, Price = 80 },
+  { ItemId = 'food_apple', Amount = 1, Price = 100 },
+  { ItemId = 'berry_leppa', Amount = 1, Price = 120 },
+  { ItemId = 'seed_blast', Amount = 1, Price = 160 }
+}
+
+local RECRUITMENT_REFUND_PERCENT = {
+  common = 25,
+  uncommon = 35,
+  rare = 50,
+  epic = 75,
+  mythic = 100
+}
+
+local LEGACY_RELICS = {
+  relic_abyss_shield = true,
+  relic_echo_seal = true,
+  relic_hunter_knot = true,
+  relic_pathfinder_compass = true,
+  relic_provision_cup = true
+}
+
+local LEGACY_REWARD_SKILLS = {
+  skill_break_strike = true,
+  skill_echo_beam = true,
+  skill_life_pulse = true
+}
+
+local function is_integer(value)
+  return type(value) == 'number' and math.type(value) == 'integer'
+end
+
+local function valid_species(species)
+  return type(species) == 'string' and
+    string.match(species, '^[a-z0-9_]+$') ~= nil
+end
+
+local function valid_content_id(value)
+  return type(value) == 'string' and
+    string.match(value, '^[a-z0-9_]+$') ~= nil
+end
+
+local function copy_stock(source)
+  local stock = {}
+  for index = 1, #source do
+    local entry = source[index]
+    stock[index] = {
+      ItemId = entry.ItemId,
+      Amount = entry.Amount,
+      Price = entry.Price
+    }
+  end
+  return stock
+end
+
+local function new_meta(abyss_sigil_unlocked)
+  return {
+    SchemaVersion = State.SCHEMA_VERSION,
+    IntroCompleted = false,
+    OnboardingVersion = 0,
+    StarterSelectionCompleted = false,
+    TownDevelopmentPoints = 0,
+    AbyssSigilUnlocked = abyss_sigil_unlocked == true,
+    TotalVictories = 0,
+    ExpansionTokens = 0,
+    PurchasedExpansionTokens = 0,
+    RewardedDungeons = {},
+    FacilityLevels = {
+      Kecleon = 1,
+      Xatu = 1,
+      Storage = 0,
+      Bank = 0,
+      Electivire = 0,
+      Audino = 0,
+      Spinda = 0,
+      Noctowl = 0,
+      Klefki = 0,
+      Kirlia = 0,
+      Croagunk = 0,
+      Combee = 0,
+      Porygon2 = 0,
+      Makuhita = 0,
+      Bibarel = 0
+    },
+    Construction = {
+      NextSequence = 1,
+      Queue = {},
+      PendingReveal = nil
+    },
+    Garden = {
+      FloorProgress = 0,
+      ReadyHarvests = {}
+    },
+    UnlockedSpecies = { 'numel', 'phantump', 'wimpod' },
+    DefeatAffinity = {},
+    Recruitment = {
+      TotalPulls = 0,
+      ConsecutiveDuplicates = 0,
+      PendingReveal = nil
+    },
+    Shop = {
+      Stock = copy_stock(State.DEFAULT_SHOP_STOCK),
+      RefreshCount = 0
+    },
+    NextAttemptSequence = 1,
+    LastSettledAttemptSequence = 0
+  }
+end
+
+-- Migration 3 must still construct the historical v4 envelope before the
+-- dedicated v4 -> v5 step runs.  Using new_meta() here would skip that step.
+local function new_meta_v4(abyss_sigil_unlocked)
+  return {
+    SchemaVersion = 4,
+    IntroCompleted = false,
+    OnboardingVersion = 0,
+    TownRank = 0,
+    AbyssSigilUnlocked = abyss_sigil_unlocked == true,
+    TotalVictories = 0,
+    ExpansionTokens = 0,
+    PurchasedExpansionTokens = 0,
+    FacilityLevels = { Kecleon = 1, Storage = 0, Bank = 0 },
+    UnlockedSpecies = { 'chikorita', 'riolu', 'vulpix' },
+    DefeatAffinity = {},
+    Recruitment = {
+      TotalPulls = 0,
+      ConsecutiveDuplicates = 0,
+      PendingReveal = nil
+    },
+    Shop = {
+      Stock = copy_stock(State.DEFAULT_SHOP_STOCK),
+      RefreshCount = 0
+    },
+    NextAttemptSequence = 1,
+    LastSettledAttemptSequence = 0
+  }
+end
+
+local function recruitment_refund(price, rarity)
+  local percent = RECRUITMENT_REFUND_PERCENT[rarity]
+  if percent == nil then return nil end
+  local rounded = math.floor((price * percent / 100) / 25) * 25
+  return math.max(25, rounded)
+end
+
+local function validate_species_list(ids, field_name, minimum, maximum, sorted)
+  if type(ids) ~= 'table' then return false, field_name .. ' must be a list' end
+  if #ids < minimum or #ids > maximum then
+    return false, field_name .. ' size is outside its supported range'
+  end
+  local seen = {}
+  local previous = nil
+  for index = 1, #ids do
+    local species = ids[index]
+    if not valid_species(species) then
+      return false, field_name .. ' contains an invalid species'
+    end
+    if seen[species] then return false, field_name .. ' contains duplicate species' end
+    if sorted and previous ~= nil and species <= previous then
+      return false, field_name .. ' must be strictly sorted'
+    end
+    seen[species] = true
+    previous = species
+  end
+  for key in pairs(ids) do
+    if not is_integer(key) or key < 1 or key > #ids then
+      return false, field_name .. ' contains a non-list key'
+    end
+  end
+  return true
+end
+
+local function validate_scalar_map(values, field_name)
+  if type(values) ~= 'table' then return false, field_name .. ' must be a table' end
+  for key, value in pairs(values) do
+    if not valid_species(key) or not is_integer(value) or value < 0 then
+      return false, field_name .. ' contains an invalid entry'
+    end
+  end
+  return true
+end
+
+local function validate_recruitment_result(result, unlocked)
+  local refund = type(result) == 'table' and
+    recruitment_refund(tonumber(result.Price) or 0, result.Rarity) or nil
+  if type(result) ~= 'table' or not is_integer(result.PullNumber) or
+      result.PullNumber < 1 or not valid_species(result.Species) or
+      refund == nil or type(result.Duplicate) ~= 'boolean' or
+      not is_integer(result.RefundAmount) or result.RefundAmount < 0 or
+      not is_integer(result.LegacyExpansionTokensAwarded) or
+      result.LegacyExpansionTokensAwarded < 0 or
+      type(result.GuaranteeApplied) ~= 'boolean' or
+      not is_integer(result.Price) or result.Price < 0 then
+    return false, 'Recruitment.PendingReveal contains an invalid result'
+  end
+  if result.Price ~= 500 + 25 * (result.PullNumber - 1) then
+    return false, 'Recruitment.PendingReveal result price is invalid'
+  end
+  if unlocked[result.Species] ~= true then
+    return false, 'Recruitment.PendingReveal species is not unlocked'
+  end
+  local expected_refund = result.Duplicate and refund or 0
+  if result.LegacyExpansionTokensAwarded > 0 then expected_refund = 0 end
+  if result.RefundAmount ~= expected_refund then
+    return false, 'Recruitment.PendingReveal refund value is invalid'
+  end
+  if not result.Duplicate and result.LegacyExpansionTokensAwarded ~= 0 then
+    return false, 'Recruitment.PendingReveal legacy token value is invalid'
+  end
+  return true
+end
+
+local function validate_pending_reveal(pending, meta, unlocked)
+  if pending == nil then return true end
+  if type(pending) ~= 'table' or
+      not is_integer(pending.FirstPullNumber) or pending.FirstPullNumber < 1 or
+      type(pending.Results) ~= 'table' or
+      (#pending.Results ~= 1 and #pending.Results ~= 5) or
+      not is_integer(pending.NextRevealIndex) or
+      pending.NextRevealIndex < 1 or
+      pending.NextRevealIndex > #pending.Results or
+      not is_integer(pending.GrossPrice) or pending.GrossPrice < 0 or
+      not is_integer(pending.TotalRefund) or pending.TotalRefund < 0 then
+    return false, 'Recruitment.PendingReveal is invalid'
+  end
+  if pending.FirstPullNumber ~=
+      meta.Recruitment.TotalPulls - #pending.Results + 1 then
+    return false, 'Recruitment.PendingReveal range does not match TotalPulls'
+  end
+  local gross = 0
+  local refund = 0
+  local trailing_duplicates = 0
+  for index = 1, #pending.Results do
+    local result = pending.Results[index]
+    local ok, err = validate_recruitment_result(result, unlocked)
+    if not ok then return false, err end
+    if result.PullNumber ~= pending.FirstPullNumber + index - 1 then
+      return false, 'Recruitment.PendingReveal pull numbers are not contiguous'
+    end
+    gross = gross + result.Price
+    refund = refund + result.RefundAmount
+    if result.Duplicate then
+      trailing_duplicates = trailing_duplicates + 1
+    else
+      trailing_duplicates = 0
+    end
+    for key in pairs(pending.Results) do
+      if not is_integer(key) or key < 1 or key > #pending.Results then
+        return false, 'Recruitment.PendingReveal Results is not a dense list'
+      end
+    end
+  end
+  if gross ~= pending.GrossPrice or refund ~= pending.TotalRefund then
+    return false, 'Recruitment.PendingReveal totals are invalid'
+  end
+  if trailing_duplicates > meta.Recruitment.ConsecutiveDuplicates then
+    return false, 'Recruitment.PendingReveal pity state is inconsistent'
+  end
+  return true
+end
+
+local function validate_rewarded_dungeons(ids)
+  if type(ids) ~= 'table' or #ids > 13 then
+    return false, 'RewardedDungeons must be a supported list'
+  end
+  local previous = nil
+  for index = 1, #ids do
+    local id = ids[index]
+    if type(id) ~= 'string' or
+        string.match(id, '^eota_[a-z0-9_]+$') == nil or
+        (previous ~= nil and id <= previous) then
+      return false, 'RewardedDungeons must be unique and strictly sorted'
+    end
+    previous = id
+  end
+  for key in pairs(ids) do
+    if not is_integer(key) or key < 1 or key > #ids then
+      return false, 'RewardedDungeons contains a non-list key'
+    end
+  end
+  return true
+end
+
+local function validate_facility_levels(levels)
+  if type(levels) ~= 'table' then return false, 'FacilityLevels is invalid' end
+  local seen = {}
+  for index = 1, #State.FACILITY_ORDER do
+    local id = State.FACILITY_ORDER[index]
+    local level = levels[id]
+    local minimum = (id == 'Kecleon' or id == 'Xatu') and 1 or 0
+    if not is_integer(level) or level < minimum or
+        level > State.FACILITY_LIMITS[id] then
+      return false, 'FacilityLevels is invalid for ' .. id
+    end
+    seen[id] = true
+  end
+  for id in pairs(levels) do
+    if seen[id] ~= true then return false, 'FacilityLevels contains unknown ' .. tostring(id) end
+  end
+  return true
+end
+
+local function validate_construction_job(job)
+  if type(job) ~= 'table' or not is_integer(job.Sequence) or job.Sequence < 1 or
+      State.FACILITY_LIMITS[job.FacilityId] == nil or
+      not is_integer(job.FromLevel) or not is_integer(job.ToLevel) or
+      job.ToLevel ~= job.FromLevel + 1 or job.FromLevel < 0 or
+      job.ToLevel > State.FACILITY_LIMITS[job.FacilityId] then
+    return false, 'Construction contains an invalid job'
+  end
+  return true
+end
+
+local function validate_construction(envelope, levels)
+  if type(envelope) ~= 'table' or not is_integer(envelope.NextSequence) or
+      envelope.NextSequence < 1 or type(envelope.Queue) ~= 'table' then
+    return false, 'Construction envelope is invalid'
+  end
+  local projected = {}
+  for id, level in pairs(levels) do projected[id] = level end
+  local previous_sequence = envelope.PendingReveal and
+    envelope.PendingReveal.Sequence or 0
+  if envelope.PendingReveal ~= nil then
+    local ok, err = validate_construction_job(envelope.PendingReveal)
+    if not ok then return false, err end
+    local reveal = envelope.PendingReveal
+    if levels[reveal.FacilityId] ~= reveal.ToLevel then
+      return false, 'Construction.PendingReveal does not match the completed level'
+    end
+  end
+  for index = 1, #envelope.Queue do
+    local job = envelope.Queue[index]
+    local ok, err = validate_construction_job(job)
+    if not ok then return false, err end
+    if job.Sequence <= previous_sequence or job.Sequence >= envelope.NextSequence then
+      return false, 'Construction sequences are not strictly ordered'
+    end
+    if projected[job.FacilityId] ~= job.FromLevel then
+      return false, 'Construction queue does not match projected facility levels'
+    end
+    projected[job.FacilityId] = job.ToLevel
+    previous_sequence = job.Sequence
+  end
+  for key in pairs(envelope.Queue) do
+    if not is_integer(key) or key < 1 or key > #envelope.Queue then
+      return false, 'Construction.Queue contains a non-list key'
+    end
+  end
+  if previous_sequence >= envelope.NextSequence then
+    return false, 'Construction.NextSequence is not ahead of all jobs'
+  end
+  return true
+end
+
+local function validate_garden(garden)
+  if type(garden) ~= 'table' or not is_integer(garden.FloorProgress) or
+      garden.FloorProgress < 0 or type(garden.ReadyHarvests) ~= 'table' or
+      #garden.ReadyHarvests > 3 then
+    return false, 'Garden envelope is invalid'
+  end
+  for index = 1, #garden.ReadyHarvests do
+    if not valid_content_id(garden.ReadyHarvests[index]) then
+      return false, 'Garden contains an invalid harvest'
+    end
+  end
+  return true
+end
+
+local function validate_shop(shop)
+  if type(shop) ~= 'table' or not is_integer(shop.RefreshCount) or
+      shop.RefreshCount < 0 or type(shop.Stock) ~= 'table' or
+      #shop.Stock > 12 then
+    return false, 'Shop envelope is invalid'
+  end
+  local seen = {}
+  for index = 1, #shop.Stock do
+    local entry = shop.Stock[index]
+    if type(entry) ~= 'table' or type(entry.ItemId) ~= 'string' or
+        string.match(entry.ItemId, '^[a-z0-9_]+$') == nil or
+        not is_integer(entry.Amount) or entry.Amount < 1 or entry.Amount > 99 or
+        not is_integer(entry.Price) or entry.Price < 1 then
+      return false, 'Shop stock contains an invalid entry'
+    end
+    if seen[entry.ItemId] then return false, 'Shop stock contains a duplicate item' end
+    seen[entry.ItemId] = true
+  end
+  for key in pairs(shop.Stock) do
+    if not is_integer(key) or key < 1 or key > #shop.Stock then
+      return false, 'Shop stock contains a non-list key'
+    end
+  end
+  return true
+end
+
+function State.ValidateMeta(meta)
+  if type(meta) ~= 'table' then return false, 'meta envelope must be a table' end
+  if meta.SchemaVersion ~= State.SCHEMA_VERSION then
+    return false, 'unsupported meta schema ' .. tostring(meta.SchemaVersion)
+  end
+  if type(meta.IntroCompleted) ~= 'boolean' then
+    return false, 'IntroCompleted must be boolean'
+  end
+  if not is_integer(meta.OnboardingVersion) or meta.OnboardingVersion < 0 or
+      meta.OnboardingVersion > State.ONBOARDING_VERSION then
+    return false, 'OnboardingVersion is outside its supported range'
+  end
+  if type(meta.StarterSelectionCompleted) ~= 'boolean' then
+    return false, 'StarterSelectionCompleted must be boolean'
+  end
+  if not is_integer(meta.TownDevelopmentPoints) or
+      meta.TownDevelopmentPoints < 0 then
+    return false, 'TownDevelopmentPoints must be a non-negative integer'
+  end
+  if type(meta.AbyssSigilUnlocked) ~= 'boolean' then
+    return false, 'AbyssSigilUnlocked must be boolean'
+  end
+  if not is_integer(meta.TotalVictories) or meta.TotalVictories < 0 then
+    return false, 'TotalVictories must be a non-negative integer'
+  end
+  if not is_integer(meta.ExpansionTokens) or meta.ExpansionTokens < 0 then
+    return false, 'ExpansionTokens must be a non-negative integer'
+  end
+  if not is_integer(meta.PurchasedExpansionTokens) or
+      meta.PurchasedExpansionTokens < 0 then
+    return false, 'PurchasedExpansionTokens must be a non-negative integer'
+  end
+  local ok, err = validate_rewarded_dungeons(meta.RewardedDungeons)
+  if not ok then return false, err end
+  local levels = meta.FacilityLevels
+  ok, err = validate_facility_levels(levels)
+  if not ok then return false, err end
+  ok, err = validate_construction(meta.Construction, levels)
+  if not ok then return false, err end
+  ok, err = validate_garden(meta.Garden)
+  if not ok then return false, err end
+  ok, err = validate_species_list(
+    meta.UnlockedSpecies, 'UnlockedSpecies', 3, 906, true)
+  if not ok then return false, err end
+  local unlocked = {}
+  for index = 1, #meta.UnlockedSpecies do unlocked[meta.UnlockedSpecies[index]] = true end
+  local current_starters, legacy_starters = true, true
+  for index = 1, #State.STARTER_SPECIES do
+    current_starters = current_starters and
+      unlocked[State.STARTER_SPECIES[index]] == true
+  end
+  for index = 1, #State.LEGACY_STARTER_SPECIES do
+    legacy_starters = legacy_starters and
+      unlocked[State.LEGACY_STARTER_SPECIES[index]] == true
+  end
+  if not current_starters and not legacy_starters then
+    return false, 'UnlockedSpecies is missing a supported starter set'
+  end
+  ok, err = validate_scalar_map(meta.DefeatAffinity, 'DefeatAffinity')
+  if not ok then return false, err end
+  if type(meta.Recruitment) ~= 'table' or
+      not is_integer(meta.Recruitment.TotalPulls) or
+      meta.Recruitment.TotalPulls < 0 or
+      not is_integer(meta.Recruitment.ConsecutiveDuplicates) or
+      meta.Recruitment.ConsecutiveDuplicates < 0 or
+      meta.Recruitment.ConsecutiveDuplicates > meta.Recruitment.TotalPulls then
+    return false, 'Recruitment counters are invalid'
+  end
+  ok, err = validate_pending_reveal(meta.Recruitment.PendingReveal, meta, unlocked)
+  if not ok then return false, err end
+  ok, err = validate_shop(meta.Shop)
+  if not ok then return false, err end
+  if not is_integer(meta.NextAttemptSequence) or meta.NextAttemptSequence < 1 or
+      not is_integer(meta.LastSettledAttemptSequence) or
+      meta.LastSettledAttemptSequence < 0 or
+      meta.LastSettledAttemptSequence >= meta.NextAttemptSequence then
+    return false, 'attempt sequence counters are invalid'
+  end
+  return true
+end
+
+local META_MIGRATIONS = {
+  [0] = function(meta)
+    if meta.AbyssSigilUnlocked == nil then
+      meta.AbyssSigilUnlocked = false
+    elseif type(meta.AbyssSigilUnlocked) ~= 'boolean' then
+      return false, 'legacy AbyssSigilUnlocked must be boolean'
+    end
+    meta.SchemaVersion = 1
+    return true
+  end,
+  [1] = function(meta)
+    local replacement = {
+      SchemaVersion = 2,
+      IntroCompleted = false,
+      TownTier = 0,
+      AbyssSigilUnlocked = meta.AbyssSigilUnlocked == true,
+      TotalVictories = 0,
+      Echoes = 0,
+      UnlockedSpecies = { 'chikorita', 'riolu', 'vulpix' },
+      DefeatAffinity = {},
+      Recruitment = {
+        TotalPulls = 0,
+        ConsecutiveDuplicates = 0,
+        PendingReveal = nil
+      },
+      PreparedProvision = nil,
+      NextRunSequence = 1,
+      LastSettledRunSequence = 0
+    }
+    for key in pairs(meta) do meta[key] = nil end
+    for key, value in pairs(replacement) do meta[key] = value end
+    return true
+  end,
+  [2] = function(meta)
+    local replacement = {
+      SchemaVersion = 3,
+      IntroCompleted = meta.IntroCompleted == true,
+      OnboardingVersion = 0,
+      TownTier = meta.TownTier or 0,
+      AbyssSigilUnlocked = meta.AbyssSigilUnlocked == true,
+      TotalVictories = meta.TotalVictories or 0,
+      Echoes = meta.Echoes or 0,
+      UnlockedSpecies = meta.UnlockedSpecies,
+      DefeatAffinity = meta.DefeatAffinity,
+      Recruitment = meta.Recruitment,
+      Shop = {
+        Stock = copy_stock(State.DEFAULT_SHOP_STOCK),
+        RefreshCount = 0
+      }
+    }
+    local effects = {
+      ProvisionRefund = type(meta.PreparedProvision) == 'table' and
+        tonumber(meta.PreparedProvision.Price) or 0,
+      RemoveLegacyRunContent = true
+    }
+    for key in pairs(meta) do meta[key] = nil end
+    for key, value in pairs(replacement) do meta[key] = value end
+    return true, nil, effects
+  end,
+  [3] = function(meta)
+    local old_tier = tonumber(meta.TownTier) or 0
+    local mapped_rank = ({ [0] = 0, [1] = 2, [2] = 3 })[old_tier] or 0
+    local replacement = new_meta_v4(meta.AbyssSigilUnlocked)
+    replacement.IntroCompleted = meta.IntroCompleted == true
+    replacement.OnboardingVersion = tonumber(meta.OnboardingVersion) or 0
+    replacement.TownRank = mapped_rank
+    replacement.TotalVictories = tonumber(meta.TotalVictories) or 0
+    replacement.ExpansionTokens = tonumber(meta.Echoes) or 0
+    replacement.UnlockedSpecies = meta.UnlockedSpecies
+    replacement.DefeatAffinity = meta.DefeatAffinity
+    replacement.Shop = meta.Shop or replacement.Shop
+    replacement.FacilityLevels = {
+      Kecleon = mapped_rank >= 3 and 3 or (mapped_rank >= 1 and 2 or 1),
+      Storage = mapped_rank >= 3 and 3 or (mapped_rank >= 1 and 1 or 0),
+      Bank = mapped_rank >= 3 and 2 or (mapped_rank >= 2 and 1 or 0)
+    }
+    local old_recruitment = meta.Recruitment or {}
+    replacement.Recruitment.TotalPulls = tonumber(old_recruitment.TotalPulls) or 0
+    replacement.Recruitment.ConsecutiveDuplicates =
+      tonumber(old_recruitment.ConsecutiveDuplicates) or 0
+    if type(old_recruitment.PendingReveal) == 'table' then
+      local old_pending = old_recruitment.PendingReveal
+      replacement.Recruitment.PendingReveal = {
+        PullNumber = old_pending.PullNumber,
+        Species = old_pending.Species,
+        Rarity = old_pending.Rarity,
+        Duplicate = old_pending.Duplicate == true,
+        RefundAmount = 0,
+        LegacyExpansionTokensAwarded = tonumber(old_pending.EchoesAwarded) or 0,
+        GuaranteeApplied = old_pending.GuaranteeApplied == true,
+        Price = old_pending.Price
+      }
+    end
+    local effects = {
+      RemoveLegacyRunContent = true,
+      NormalizeDefaultStarters = true
+    }
+    for key in pairs(meta) do meta[key] = nil end
+    for key, value in pairs(replacement) do meta[key] = value end
+    return true, nil, effects
+  end,
+  [4] = function(meta)
+    local old_rank = tonumber(meta.TownRank) or 0
+    if not is_integer(old_rank) or old_rank < 0 or old_rank > 5 then
+      return false, 'legacy TownRank is invalid'
+    end
+    local replacement = new_meta(meta.AbyssSigilUnlocked)
+    replacement.IntroCompleted = meta.IntroCompleted == true
+    replacement.OnboardingVersion = tonumber(meta.OnboardingVersion) or 0
+    replacement.StarterSelectionCompleted = true
+    replacement.TownDevelopmentPoints = math.floor(old_rank * (old_rank + 1) / 2)
+    replacement.TotalVictories = tonumber(meta.TotalVictories) or 0
+    replacement.ExpansionTokens = tonumber(meta.ExpansionTokens) or 0
+    replacement.PurchasedExpansionTokens =
+      tonumber(meta.PurchasedExpansionTokens) or 0
+    replacement.UnlockedSpecies = meta.UnlockedSpecies
+    replacement.DefeatAffinity = meta.DefeatAffinity
+    replacement.Shop = meta.Shop or replacement.Shop
+    replacement.NextAttemptSequence = tonumber(meta.NextAttemptSequence) or 1
+    replacement.LastSettledAttemptSequence =
+      tonumber(meta.LastSettledAttemptSequence) or 0
+
+    local old_levels = meta.FacilityLevels or {}
+    replacement.FacilityLevels.Kecleon = tonumber(old_levels.Kecleon) or 1
+    replacement.FacilityLevels.Storage = tonumber(old_levels.Storage) or 0
+    replacement.FacilityLevels.Bank = tonumber(old_levels.Bank) or 0
+    replacement.FacilityLevels.Electivire = old_rank >= 3 and 1 or 0
+    replacement.FacilityLevels.Audino = old_rank >= 4 and 1 or 0
+    replacement.FacilityLevels.Spinda = old_rank >= 5 and 1 or 0
+
+    local old_recruitment = meta.Recruitment or {}
+    replacement.Recruitment.TotalPulls =
+      tonumber(old_recruitment.TotalPulls) or 0
+    replacement.Recruitment.ConsecutiveDuplicates =
+      tonumber(old_recruitment.ConsecutiveDuplicates) or 0
+    if type(old_recruitment.PendingReveal) == 'table' then
+      local result = old_recruitment.PendingReveal
+      replacement.Recruitment.PendingReveal = {
+        FirstPullNumber = result.PullNumber,
+        Results = {
+          {
+            PullNumber = result.PullNumber,
+            Species = result.Species,
+            Rarity = result.Rarity,
+            Duplicate = result.Duplicate == true,
+            RefundAmount = tonumber(result.RefundAmount) or 0,
+            LegacyExpansionTokensAwarded =
+              tonumber(result.LegacyExpansionTokensAwarded) or 0,
+            GuaranteeApplied = result.GuaranteeApplied == true,
+            Price = result.Price
+          }
+        },
+        NextRevealIndex = 1,
+        GrossPrice = tonumber(result.Price) or 0,
+        TotalRefund = tonumber(result.RefundAmount) or 0
+      }
+    end
+
+    local effects = {
+      ClearAutomaticNicknames = true,
+      SeedRewardedDungeons = true,
+      ReconcileXatuLevel = true
+    }
+    for key in pairs(meta) do meta[key] = nil end
+    for key, value in pairs(replacement) do meta[key] = value end
+    return true, nil, effects
+  end
+}
+
+function State.MigrateMeta(meta)
+  if meta == nil then return true, new_meta(false), true, nil, {} end
+  if type(meta) ~= 'table' then
+    return false, meta, false, 'meta envelope must be a table', {}
+  end
+  local version = meta.SchemaVersion
+  if version == nil then version = 0 end
+  if not is_integer(version) or version < 0 then
+    return false, meta, false, 'invalid meta schema ' .. tostring(version), {}
+  end
+  if version > State.SCHEMA_VERSION then
+    return false, meta, false, 'newer meta schema ' .. tostring(version), {}
+  end
+
+  local changed = false
+  local effects = {}
+  while version < State.SCHEMA_VERSION do
+    local migration = META_MIGRATIONS[version]
+    if migration == nil then
+      return false, meta, changed,
+        'missing meta migration from ' .. tostring(version), effects
+    end
+    local ok, err, step_effects = migration(meta)
+    if not ok then return false, meta, changed, err, effects end
+    if step_effects ~= nil then
+      for key, value in pairs(step_effects) do effects[key] = value end
+    end
+    changed = true
+    version = meta.SchemaVersion
+  end
+  local ok, err = State.ValidateMeta(meta)
+  if not ok then return false, meta, changed, err, effects end
+  return true, meta, changed, nil, effects
+end
+
+local function receipt_markers()
+  local Settlement = require 'echoes_of_the_abyss.settlement'
+  local result = {}
+  if _DATA == nil or _DATA.Save == nil then return result end
+  for key in luanet.each(_DATA.Save.DungeonUnlocks.Keys) do
+    local marker = tostring(key)
+    if string.sub(marker, 1, #Settlement.MARKER_PREFIX) ==
+        Settlement.MARKER_PREFIX then
+      result[#result + 1] = marker
+    end
+  end
+  table.sort(result)
+  return result
+end
+
+local function drain_legacy_settlement(meta)
+  local markers = receipt_markers()
+  if #markers == 0 then return true, false end
+  if #markers > 1 then
+    return false, false, 'multiple legacy settlement receipts require manual recovery'
+  end
+  local Settlement = require 'echoes_of_the_abyss.settlement'
+  local receipt, parse_err = Settlement.ReceiptFromMarker(markers[1])
+  if receipt == nil then
+    return false, false, 'invalid legacy settlement receipt: ' .. tostring(parse_err)
+  end
+  local ok, result = Settlement.Apply(meta, receipt)
+  if not ok then return false, false, 'legacy settlement rejected: ' .. tostring(result) end
+  if result.Applied then
+    _DATA.Save.ActiveTeam.Money = _DATA.Save.ActiveTeam.Money + result.WalletPayout
+  end
+  _DATA.Save.DungeonUnlocks:Remove(markers[1])
+  PrintInfo('[EOTA] legacy_settlement_drained sequence=' ..
+    tostring(receipt.RunSequence) .. ' applied=' .. tostring(result.Applied == true))
+  return true, true
+end
+
+local function roster_characters()
+  local result = {}
+  if _DATA == nil or _DATA.Save == nil or _DATA.Save.ActiveTeam == nil then
+    return result
+  end
+  local team = _DATA.Save.ActiveTeam
+  for index = 0, team.Players.Count - 1 do result[#result + 1] = team.Players[index] end
+  for index = 0, team.Assembly.Count - 1 do result[#result + 1] = team.Assembly[index] end
+  return result
+end
+
+local function remove_legacy_run_content()
+  if _DATA == nil or _DATA.Save == nil or _DATA.Save.ActiveTeam == nil then
+    return 0, 0
+  end
+  local team = _DATA.Save.ActiveTeam
+  local removed_items = 0
+  local removed_skills = 0
+  for index = team:GetInvCount() - 1, 0, -1 do
+    if LEGACY_RELICS[tostring(team:GetInv(index).ID)] then
+      team:RemoveFromInv(index)
+      removed_items = removed_items + 1
+    end
+  end
+  for item_id in pairs(LEGACY_RELICS) do
+    if team.Storage:ContainsKey(item_id) then
+      removed_items = removed_items + tonumber(team.Storage[item_id])
+      team.Storage:Remove(item_id)
+    end
+  end
+  for index = team.BoxStorage.Count - 1, 0, -1 do
+    if LEGACY_RELICS[tostring(team.BoxStorage[index].ID)] then
+      team.BoxStorage:RemoveAt(index)
+      removed_items = removed_items + 1
+    end
+  end
+  for _, character in ipairs(roster_characters()) do
+    if LEGACY_RELICS[tostring(character.EquippedItem.ID)] then
+      character:SilentDequipItem()
+      removed_items = removed_items + 1
+    end
+    for slot = character.BaseSkills.Count - 1, 0, -1 do
+      if LEGACY_REWARD_SKILLS[tostring(character.BaseSkills[slot].SkillNum)] then
+        character:DeleteSkill(slot, false)
+        removed_skills = removed_skills + 1
+      end
+    end
+  end
+  return removed_items, removed_skills
+end
+
+local function default_skills_match(character, template)
+  if character.BaseSkills.Count ~= template.BaseSkills.Count then return false end
+  for slot = 0, character.BaseSkills.Count - 1 do
+    local current = character.BaseSkills[slot]
+    local expected = template.BaseSkills[slot]
+    if tostring(current.SkillNum) ~= tostring(expected.SkillNum) or
+        current.CanForget ~= expected.CanForget then
+      return false
+    end
+  end
+  return true
+end
+
+local function normalize_default_starters()
+  if _DATA == nil or _DATA.Save == nil or _DATA.Save.ActiveTeam == nil then
+    return 0
+  end
+  local starter = {}
+  for index = 1, #State.LEGACY_STARTER_SPECIES do
+    starter[State.LEGACY_STARTER_SPECIES[index]] = true
+  end
+  local normalized = 0
+  for _, character in ipairs(roster_characters()) do
+    local species = tostring(character.BaseForm.Species)
+    if starter[species] and character.Level == 10 and character.EXP == 0 and
+        tostring(character.Nickname) == species then
+      local monster_id = RogueEssence.Dungeon.MonsterID(
+        species, 0, 'normal', Gender.Unknown)
+      local compare_random = RogueElements.ReRandom(0)
+      local level_ten = _DATA.Save.ActiveTeam:CreatePlayer(
+        compare_random, monster_id, 10, '', _DATA.Start.Personality)
+      if default_skills_match(character, level_ten) then
+        local replacement_random = RogueElements.ReRandom(0)
+        local level_five = _DATA.Save.ActiveTeam:CreatePlayer(
+          replacement_random, monster_id, 5, '', _DATA.Start.Personality)
+        character.Level = 5
+        character.EXP = 0
+        for slot = 0, character.BaseSkills.Count - 1 do
+          character.BaseSkills[slot] =
+            RogueEssence.Dungeon.SlotSkill(level_five.BaseSkills[slot])
+        end
+        character:FullRestore()
+        normalized = normalized + 1
+      end
+    end
+  end
+  return normalized
+end
+
+local function clear_automatic_nicknames()
+  local cleared = 0
+  for _, character in ipairs(roster_characters()) do
+    local species = string.lower(tostring(character.BaseForm.Species))
+    local nickname = string.lower(tostring(character.Nickname))
+    if nickname ~= '' and nickname == species then
+      character.Nickname = ''
+      cleared = cleared + 1
+    end
+  end
+  return cleared
+end
+
+local function seed_rewarded_dungeons(meta)
+  if _DATA == nil or _DATA.Save == nil then return 0 end
+  local Campaign = require 'echoes_of_the_abyss.campaign'
+  local active_id = type(SV.EOTA.Attempt) == 'table' and
+    SV.EOTA.Attempt.DungeonId or nil
+  local rewarded = {}
+  for index = 1, #Campaign.DUNGEONS do
+    local id = Campaign.DUNGEONS[index].Id
+    -- An unsettled legacy attempt is deliberately excluded.  If it resumes,
+    -- its captured eligibility decides the reward; if it is discarded it can
+    -- never create a second settlement.
+    if id ~= active_id and Campaign.IsCompleted(id) then
+      rewarded[#rewarded + 1] = id
+    end
+  end
+  table.sort(rewarded)
+  meta.RewardedDungeons = rewarded
+  return #rewarded
+end
+
+local function reconcile_xatu_level(meta)
+  if _DATA == nil or _DATA.Save == nil then return false end
+  local Campaign = require 'echoes_of_the_abyss.campaign'
+  local compatible = math.min(3, Campaign.RecruitmentAvailabilityTier() + 1)
+  if meta.FacilityLevels.Xatu >= compatible then return false end
+  meta.FacilityLevels.Xatu = compatible
+  return true
+end
+
+local function migrate_active_attempt(meta, legacy)
+  local attempt = SV.EOTA.Attempt
+  if type(attempt) ~= 'table' then return false end
+  local rewarded = {}
+  for index = 1, #meta.RewardedDungeons do
+    rewarded[meta.RewardedDungeons[index]] = true
+  end
+  local changed = false
+  if attempt.FirstClearEligible == nil then
+    attempt.FirstClearEligible = rewarded[attempt.DungeonId] ~= true
+    changed = true
+  end
+  if attempt.LegacyVictoryApplied == nil then
+    attempt.LegacyVictoryApplied = legacy and attempt.Outcome == 'victory' or false
+    changed = true
+  end
+  return changed
+end
+
+function State.Ensure()
+  SV = SV or {}
+  SV.EOTA = SV.EOTA or {}
+  local existing_eota_state = SV.EOTA.Meta ~= nil or
+    SV.EOTA.Story ~= nil or SV.EOTA.Intro ~= nil
+  local missing_intro_state = existing_eota_state and SV.EOTA.Intro == nil
+  local current_meta = SV.EOTA.Meta
+  local current_version = current_meta ~= nil and current_meta.SchemaVersion or 0
+  if current_version == nil then current_version = 0 end
+  local legacy = type(current_version) == 'number' and
+    current_version < State.SCHEMA_VERSION
+  local drained = false
+  if legacy then
+    Recovery.BackupMainSave('migrate_meta_v5')
+    if current_version == 2 and current_meta ~= nil then
+      local drain_ok, did_drain, drain_err = drain_legacy_settlement(current_meta)
+      if not drain_ok then return false, drain_err end
+      drained = did_drain
+    end
+  end
+
+  local ok, meta, changed, err, effects = State.MigrateMeta(current_meta)
+  if not ok then return false, err end
+  SV.EOTA.Meta = meta
+  if effects.ProvisionRefund ~= nil and effects.ProvisionRefund > 0 and
+      _DATA ~= nil and _DATA.Save ~= nil then
+    _DATA.Save.ActiveTeam.Money = _DATA.Save.ActiveTeam.Money +
+      effects.ProvisionRefund
+    PrintInfo('[EOTA] legacy_provision_refunded amount=' ..
+      tostring(effects.ProvisionRefund))
+  end
+  local removed_items, removed_skills = 0, 0
+  local normalized_starters = 0
+  local cleared_nicknames = 0
+  local seeded_dungeons = 0
+  if effects.RemoveLegacyRunContent then
+    removed_items, removed_skills = remove_legacy_run_content()
+    SV.EOTA.Run = nil
+  elseif SV.EOTA.Run ~= nil then
+    -- Schema v3 never owns an expedition envelope.  Seeing one after the
+    -- migration indicates stale v2 data and is safer to discard than execute.
+    SV.EOTA.Run = nil
+    changed = true
+  end
+  if effects.NormalizeDefaultStarters then
+    normalized_starters = normalize_default_starters()
+  end
+  if effects.ClearAutomaticNicknames then
+    cleared_nicknames = clear_automatic_nicknames()
+  end
+  if effects.SeedRewardedDungeons then
+    seeded_dungeons = seed_rewarded_dungeons(meta)
+  end
+  if effects.ReconcileXatuLevel then reconcile_xatu_level(meta) end
+  if migrate_active_attempt(meta, legacy) then changed = true end
+  local migrated_valid, migrated_err = State.ValidateMeta(meta)
+  if not migrated_valid then return false, migrated_err end
+  local story_ok, story_err, story_changed = StoryState.Ensure()
+  if not story_ok then return false, story_err end
+  if story_changed then changed = true end
+  local intro_v1 = not missing_intro_state and
+    type(SV.EOTA.Intro) == 'table' and SV.EOTA.Intro.SchemaVersion == 1
+  if missing_intro_state and not legacy then
+    Recovery.BackupMainSave('migrate_intro_v1')
+  elseif intro_v1 then
+    Recovery.BackupMainSave('migrate_intro_v2')
+  end
+  local intro_ok, intro_err, intro_changed =
+    IntroState.Ensure(existing_eota_state)
+  if not intro_ok then return false, intro_err end
+  if missing_intro_state then
+    meta.IntroCompleted = true
+    meta.StarterSelectionCompleted = true
+  end
+  if intro_changed or missing_intro_state then changed = true end
+  if changed or drained then
+    EOTA.StateMigrationNeedsSave = true
+    PrintInfo('[EOTA] meta_migrated schema=5 relics_removed=' ..
+      tostring(removed_items) .. ' reward_skills_removed=' ..
+      tostring(removed_skills) .. ' starters_normalized=' ..
+      tostring(normalized_starters) .. ' automatic_names_cleared=' ..
+      tostring(cleared_nicknames) .. ' rewarded_dungeons_seeded=' ..
+      tostring(seeded_dungeons))
+  end
+  return true
+end
+
+function State.IsSigilUnlocked()
+  local ok, err = State.Ensure()
+  assert(ok, err)
+  return SV.EOTA.Meta.AbyssSigilUnlocked == true
+end
+
+function State.MarkIntroCompleted()
+  local ok, err = State.Ensure()
+  assert(ok, err)
+  if SV.EOTA.Meta.IntroCompleted then return false end
+  Recovery.BackupMainSave('complete_intro')
+  SV.EOTA.Meta.IntroCompleted = true
+  local valid, validation_err = State.ValidateMeta(SV.EOTA.Meta)
+  assert(valid, validation_err)
+  return true
+end
+
+function State.MarkOnboardingCompleted()
+  local ok, err = State.Ensure()
+  assert(ok, err)
+  if SV.EOTA.Meta.OnboardingVersion >= State.ONBOARDING_VERSION then return false end
+  Recovery.BackupMainSave('complete_onboarding')
+  SV.EOTA.Meta.OnboardingVersion = State.ONBOARDING_VERSION
+  local valid, validation_err = State.ValidateMeta(SV.EOTA.Meta)
+  assert(valid, validation_err)
+  return true
+end
+
+function State.RecordDefeatAffinity(species)
+  local ok, err = State.Ensure()
+  assert(ok, err)
+  assert(valid_species(species), 'invalid defeated species')
+  local affinity = SV.EOTA.Meta.DefeatAffinity
+  affinity[species] = (affinity[species] or 0) + 1
+  return affinity[species]
+end
+
+function State.ApplyBossVictory(meta, dungeon_id, final_dungeon, first_clear_eligible)
+  assert(type(meta) == 'table' and
+    type(dungeon_id) == 'string' and
+    string.match(dungeon_id, '^eota_[a-z0-9_]+$') ~= nil and
+    type(final_dungeon) == 'boolean' and
+    type(first_clear_eligible) == 'boolean',
+    'boss completion contract is invalid')
+  meta.TotalVictories = meta.TotalVictories + 1
+  local already_rewarded = false
+  for index = 1, #meta.RewardedDungeons do
+    if meta.RewardedDungeons[index] == dungeon_id then
+      already_rewarded = true
+      break
+    end
+  end
+  local token_awarded = first_clear_eligible and not already_rewarded
+  if token_awarded then
+    meta.RewardedDungeons[#meta.RewardedDungeons + 1] = dungeon_id
+    table.sort(meta.RewardedDungeons)
+    meta.ExpansionTokens = meta.ExpansionTokens + 1
+  end
+  if final_dungeon then meta.AbyssSigilUnlocked = true end
+  return {
+    VictoryNumber = meta.TotalVictories,
+    TokenAwarded = token_awarded,
+    FirstClear = token_awarded
+  }
+end
+
+function State.RecordBossVictory(dungeon_id, final_dungeon, first_clear_eligible)
+  local ok, err = State.Ensure()
+  assert(ok, err)
+  local result = State.ApplyBossVictory(
+    SV.EOTA.Meta, dungeon_id, final_dungeon, first_clear_eligible)
+  local valid, validation_err = State.ValidateMeta(SV.EOTA.Meta)
+  assert(valid, validation_err)
+  return result
+end
+
+function State.ResetShopRefreshCount()
+  local ok, err = State.Ensure()
+  assert(ok, err)
+  local previous = SV.EOTA.Meta.Shop.RefreshCount
+  SV.EOTA.Meta.Shop.RefreshCount = 0
+  return previous ~= 0
+end
+
+function State.AssertHubClean()
+  local ok, err = State.Ensure()
+  assert(ok, err)
+  assert(SV.EOTA.Run == nil, 'legacy run state leaked into the schema-v5 hub')
+  return true
+end
+
+function State.ResetMeta()
+  Recovery.BackupMainSave('reset_test_meta')
+  SV = SV or {}
+  SV.EOTA = {
+    Meta = new_meta(false), Story = StoryState.New(), Intro = IntroState.New()
+  }
+end
+
+return State

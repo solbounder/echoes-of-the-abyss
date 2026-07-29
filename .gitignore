@@ -1,0 +1,43 @@
+# Local PMDO dependencies and runtime output
+.deps/
+runtime/
+artifacts/
+publish/
+build/
+
+# .NET output
+**/bin/
+**/obj/
+TestResults/
+
+# PMDO runtime state
+**/SAVE/
+**/REPLAY/
+**/RESCUE/
+**/LOG/
+**/Screenshots/
+**/SCREENSHOT/
+
+# Local test/debug exports
+*.dmp
+*.trace.json
+*.state.json
+*.test-result.json
+*.pending
+*.write
+*.corrupt
+
+# Editor and OS state
+.vs/
+.idea/
+.vscode/
+*.user
+*.suo
+*.tmp
+*.bak
+Thumbs.db
+Desktop.ini
+
+# Generated release packages
+*.zip
+*.sha256

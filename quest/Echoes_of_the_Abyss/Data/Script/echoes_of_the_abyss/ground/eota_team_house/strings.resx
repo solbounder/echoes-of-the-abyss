@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="TeamHouse_Welcome" xml:space="preserve"><value>Welcome! Use the Assembly to choose one to four active members, set the leader, sort, rename, or inspect your friends.</value></data>
+  <data name="TeamHouse_Saved" xml:space="preserve"><value>Registered and ready! Your leader is already waiting outside.</value></data>
+  <data name="TeamBoard_Welcome" xml:space="preserve"><value>The team board lists every companion currently resting in reserve.</value></data>
+  <data name="TeamBoard_Saved" xml:space="preserve"><value>The new expedition team has been pinned to the board.</value></data>
+</root>

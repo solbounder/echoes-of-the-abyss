@@ -1,0 +1,393 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="Intro_Starter_Prompt" xml:space="preserve"><value>Wer öffnet die Augen? Paragoni hält viel aus. Camaub kämpft langsam und kraftvoll. Reißlaus ist flink. Wähle eines. Die beiden anderen schließen sich nicht automatisch an.</value></data>
+  <data name="Intro_Starter_Title" xml:space="preserve"><value>Wer bist du?</value></data>
+  <data name="Intro_Mode_Prompt" xml:space="preserve"><value>Möchtest du das Intro ansehen oder überspringen?</value></data>
+  <data name="Intro_Mode_Watch" xml:space="preserve"><value>Intro ansehen</value></data>
+  <data name="Intro_Mode_Skip" xml:space="preserve"><value>Intro überspringen</value></data>
+  <data name="Intro_Team_Ask" xml:space="preserve"><value>Bevor du losziehst, fehlt noch etwas im Register. Wie soll dein Team heißen?</value></data>
+  <data name="Intro_Team_Confirm" xml:space="preserve"><value>Soll der Name {0} eingetragen werden?</value></data>
+  <data name="Intro_Legacy_Team_Ask" xml:space="preserve"><value>In meinem Register fehlt ausgerechnet euer Teamname. Das lässt sich sofort berichtigen.</value></data>
+  <data name="Intro_Skip_Xatu" xml:space="preserve"><value>Der Brombeerwald ist freigegeben. Plaudagei verwaltet Team {0}, und mein Fokus ruft Echos, die euch geantwortet haben.</value></data>
+  <data name="Intro_Skip_Celebi" xml:space="preserve"><value>Team {0} darf in meinem Haus am Platz wohnen. Ich bin am Brunnen, wenn ihr den nächsten Weg braucht.</value></data>
+  <data name="Intro_S0_C_001" xml:space="preserve"><value>Los, gleich um die Ecke. Alle warten schon!</value></data>
+  <data name="Intro_S0_C_002" xml:space="preserve"><value>Celebi! Endlich! Und wer ist dein neuer Freund?</value></data>
+  <data name="Intro_S0_C_003" xml:space="preserve"><value>Auf der Wiese gefunden. Einfach so! Es ist ein Pokémon, kein Pilz. Ich habe nachgesehen.</value></data>
+  <data name="Intro_S0_C_004" xml:space="preserve"><value>Dann herzlich willkommen! Wenn du hierbleiben und Abenteuer erleben willst, brauchst du ein Team.</value></data>
+  <data name="Intro_S0_C_005" xml:space="preserve"><value>Auch ein Team mit nur einem Mitglied zählt. Aber ohne Namen kann ich nichts abstempeln. Und ich liebe Stempel.</value></data>
+  <data name="Intro_S0_C_006" xml:space="preserve"><value>Team {0}! Eingetragen, abgestempelt und offiziell!</value></data>
+  <data name="Intro_S0_C_007" xml:space="preserve"><value>Team {0}? Klingt stark! Dafür baue ich gern!</value></data>
+  <data name="Intro_S0_C_008" xml:space="preserve"><value>Und es klingt nach neuer Kundschaft. Willkommen, Team {0}! Schaut euch ruhig um.</value></data>
+  <data name="Intro_S0_C_009" xml:space="preserve"><value>Team {0}, wenn unten etwas schiefgeht, rückt meine Seilschaft aus. Wir holen euch und so viel Gepäck wie möglich zurück.</value></data>
+  <data name="Intro_S0_C_010" xml:space="preserve"><value>Und wohnen könnt ihr bei mir. Mein Haus ist groß genug und viel zu still. Willkommen zu Hause, Team {0}!</value></data>
+  <data name="Intro_S0_C_011" xml:space="preserve"><value>Team {0}, hört gut zu. Unter Echohafen führen dreizehn Dungeons in den Abyss.</value></data>
+  <data name="Intro_S0_C_012" xml:space="preserve"><value>Dort werden vergessene Erinnerungen zu Echos. Manche helfen euch. Andere greifen an.</value></data>
+  <data name="Intro_S0_C_013" xml:space="preserve"><value>Am Ende jedes Weges wartet ein Wächter. Besiegt ihn, dann öffnet sich der nächste Dungeon.</value></data>
+  <data name="Intro_S0_C_014" xml:space="preserve"><value>Erfahrung, Freunde und Poké behaltet ihr. Getragene Gegenstände können verloren gehen. Darum gibt es meine Seilschaft!</value></data>
+  <data name="Intro_S0_C_015" xml:space="preserve"><value>Der erste Sieg in jedem Dungeon bringt eine Ausbaumarke. Praktibalk baut damit neue Angebote für die Stadt.</value></data>
+  <data name="Intro_S0_C_016" xml:space="preserve"><value>Und ich sage euch, welcher Weg als Nächstes dran ist. Sehr wichtige Aufgabe. Fast so wichtig wie Snacks.</value></data>
+  <data name="Intro_S0_D_001" xml:space="preserve"><value>Stopp. Bevor hier jemand ohne Plan in den Wald rennt.</value></data>
+  <data name="Intro_S0_D_002" xml:space="preserve"><value>Zwirrfinst. Wächter dieser Gilde.</value></data>
+  <data name="Intro_S0_D_003" xml:space="preserve"><value>Von der alten Gilde bin nur noch ich übrig. Ihr seid die neue. Also hört gut zu.</value></data>
+  <data name="Intro_S0_D_004" xml:space="preserve"><value>Euer erster Auftrag ist der Brombeerwald. Acht Ebenen. Am Ende wartet Vespiquen.</value></data>
+  <data name="Intro_S0_D_005" xml:space="preserve"><value>Sie ist streng, nicht böse. Sie prüft, ob ihr zusammenarbeitet und aufeinander aufpasst.</value></data>
+  <data name="Intro_S0_D_006" xml:space="preserve"><value>Packt Beeren ein. Kämpft klug. Und dreht um, wenn eure Kräfte schwinden.</value></data>
+  <data name="Intro_S0_D_007" xml:space="preserve"><value>Besiegt Vespiquen, dann wird der nächste Weg frei. So geht es Schritt für Schritt tiefer.</value></data>
+  <data name="Intro_S0_D_008" xml:space="preserve"><value>Ich führe ein Buch über jedes Team, das diese Wege betritt.</value></data>
+  <data name="Intro_S0_D_009" xml:space="preserve"><value>Team {0} steht jetzt darin. Ich erwarte viele Einträge und keinen Abschied.</value></data>
+  <data name="Intro_S0_D_010" xml:space="preserve"><value>Der Brombeerwald ist offen. Holt euch bei Kecleon, was ihr braucht.</value></data>
+  <data name="Intro_S0_D_011" xml:space="preserve"><value>Und dann kehrt zurück. Das ist kein Wunsch. Das ist eine Dienstanweisung.</value></data>
+  <data name="Intro_S0_D_012" xml:space="preserve"><value>Habt ihr gehört? Zurückkehren ist Pflicht! Das gefällt mir. Kommt, Team {0}. Euer Haus wartet.</value></data>
+  <data name="Recruitment_Reveal_New" xml:space="preserve"><value>Das Echo nimmt Gestalt an: {0} hat sich deiner Reserve angeschlossen!</value></data>
+  <data name="Recruitment_Reveal_Duplicate" xml:space="preserve"><value>Der Resonanzruf findet erneut {0}. Seine vertraute Stimme erstattet dir {1} Poké in den Geldbeutel.</value></data>
+  <data name="Recruitment_Reveal_LegacyDuplicate" xml:space="preserve"><value>Der alte Ruf findet erneut {0}. Seine bereits gewährte Altbelohnung bleibt als {1} Ausbaumarke(n) erhalten.</value></data>
+  <data name="TeamHouse_Welcome" xml:space="preserve"><value>Willkommen! In der Reserve wählst du ein bis vier aktive Mitglieder, den Anführer, Reihenfolge, Spitznamen und Zusammenfassungen.</value></data>
+  <data name="TeamHouse_Size_Title" xml:space="preserve"><value>Wie viele Mitglieder sollen an der nächsten Expedition teilnehmen?</value></data>
+  <data name="TeamHouse_Size_One" xml:space="preserve"><value>{0} Mitglied</value></data>
+  <data name="TeamHouse_Size_Many" xml:space="preserve"><value>{0} Mitglieder</value></data>
+  <data name="TeamHouse_Leader_Title" xml:space="preserve"><value>Wähle den Anführer</value></data>
+  <data name="TeamHouse_Member_Title" xml:space="preserve"><value>Wähle Mitglied {0} von {1}</value></data>
+  <data name="TeamHouse_Confirm" xml:space="preserve"><value>Soll {0} der sichtbare Anführer dieses Teams aus {1} Mitgliedern sein?</value></data>
+  <data name="TeamHouse_Saved" xml:space="preserve"><value>Eingetragen und bereit! Dein Anführer wartet schon auf dem Platz.</value></data>
+  <data name="Xatu_Menu_Title" xml:space="preserve"><value>Xatus Echofokus</value></data>
+  <data name="Xatu_Menu_Recruit" xml:space="preserve"><value>Ein Pokémon Echo ziehen</value></data>
+  <data name="Recruitment_Menu_Draw" xml:space="preserve"><value>Einen Resonanzruf durchführen</value></data>
+  <data name="Recruitment_Menu_Draw_Five" xml:space="preserve"><value>Fünf Resonanzrufe durchführen (Xatu Stufe 3)</value></data>
+  <data name="Recruitment_Menu_Odds" xml:space="preserve"><value>Chancen und Affinitätsboni ansehen</value></data>
+  <data name="Recruitment_Status" xml:space="preserve"><value>Preis: {0} Poké · Geldbeutel: {1}[br]Garantie: {2}[br]Rekrutierbare Arten: {3} · Noch gesperrt: {4}[br]Seltenheitschancen: Häufig {5} · Ungewöhnlich {6} · Selten {7} · Episch {8} · Mythisch {9}[br]Stärkste Affinität: {10}</value></data>
+  <data name="Recruitment_Pity_Ready" xml:space="preserve"><value>Die nächste Ziehung garantiert eine noch gesperrte Art.</value></data>
+  <data name="Recruitment_Pity_Progress" xml:space="preserve"><value>{0}/3 Duplikate in Folge bis zur Garantie</value></data>
+  <data name="Recruitment_Pity_Exhausted" xml:space="preserve"><value>Alle durch deinen Dungeonfortschritt rekrutierbaren Arten sind freigeschaltet; Duplikate erstatten Poké.</value></data>
+  <data name="Recruitment_Affinity_Entry" xml:space="preserve"><value>{0} ×{1} ({2} besiegt)</value></data>
+  <data name="Recruitment_Affinity_None" xml:space="preserve"><value>noch keine besiegte Art dieser Stadtstufe</value></data>
+  <data name="Recruitment_Confirm" xml:space="preserve"><value>{0} Poké aus dem Geldbeutel für diesen Resonanzruf ausgeben? Bankgeld wird nicht verwendet.</value></data>
+  <data name="Recruitment_Confirm_Batch" xml:space="preserve"><value>{0} Resonanzrufe für insgesamt {1} Poké durchführen? Alle Ergebnisse werden jetzt festgelegt und anschließend einzeln enthüllt.</value></data>
+  <data name="Recruitment_Insufficient" xml:space="preserve"><value>Dieser Resonanzruf kostet {0} Poké, aber dein Geldbeutel enthält {1}. Hebe bei Bedarf zuerst Bankgeld ab.</value></data>
+  <data name="Kecleon_Welcome" xml:space="preserve"><value>Willkommen am Versorgungsstand von Echohafen! Kaufe, verkaufe oder lass dir ein frisches Sortiment zeigen.</value></data>
+  <data name="Shop_MenuTitle" xml:space="preserve"><value>Kecleons Laden</value></data>
+  <data name="Shop_Buy" xml:space="preserve"><value>Items kaufen</value></data>
+  <data name="Shop_Sell" xml:space="preserve"><value>Items verkaufen</value></data>
+  <data name="Shop_Refresh" xml:space="preserve"><value>Sortiment erneuern ({0})</value></data>
+  <data name="Shop_Explain" xml:space="preserve"><value>Wie funktioniert dein Laden?</value></data>
+  <data name="Shop_Exit" xml:space="preserve"><value>Laden verlassen</value></data>
+  <data name="Shop_StockEmpty" xml:space="preserve"><value>Hoppla! Du hast mir das letzte Item abgekauft. Eine Sortimentserneuerung füllt den Stand wieder.</value></data>
+  <data name="Shop_InsufficientFunds" xml:space="preserve"><value>Das kostet {0}, aber dein Geldbeutel enthält nur {1}. Bankgeld bleibt sicher auf der Bank.</value></data>
+  <data name="Shop_BagFull" xml:space="preserve"><value>Dein Beutel ist bis zum Rand voll! Schaffe etwas Platz; deine Auswahl bleibt hier liegen.</value></data>
+  <data name="Shop_BuyConfirm" xml:space="preserve"><value>Diese Auswahl ({1}) für insgesamt {0} kaufen?</value></data>
+  <data name="Shop_BuyComplete" xml:space="preserve"><value>Eine ausgezeichnete Wahl! Deine Vorräte sind gepackt.</value></data>
+  <data name="Shop_BagEmpty" xml:space="preserve"><value>Im Moment ist nichts in deinem Beutel, das du verkaufen könntest.</value></data>
+  <data name="Shop_SellConfirm" xml:space="preserve"><value>Diese Auswahl ({1}) für insgesamt {0} verkaufen?</value></data>
+  <data name="Shop_SellComplete" xml:space="preserve"><value>Verkauft! Weit gereiste Ware ist mir immer willkommen.</value></data>
+  <data name="Shop_RefreshConfirm" xml:space="preserve"><value>{0} für ein vollständig neues Sortiment bezahlen?</value></data>
+  <data name="Shop_RefreshComplete" xml:space="preserve"><value>Tadaa! {0} frische Items, für {1} hervorgeholt.</value></data>
+  <data name="Shop_Goodbye" xml:space="preserve"><value>Komm vor der nächsten Expedition wieder. Vorbereitete Erkunder sind meine Lieblingskunden!</value></data>
+  <data name="Shop_Explain_Stock" xml:space="preserve"><value>Ich biete eine kleine wechselnde Auswahl aus Echohafens Vorratspool an. Mit jedem Stadtausbau finde ich mehr verschiedene Waren.</value></data>
+  <data name="Shop_Explain_Refresh" xml:space="preserve"><value>Heute nichts Passendes dabei? Für die angezeigte Gebühr ersetze ich die ganze Auswahl. Doch jede Erneuerung wird etwas teurer.</value></data>
+  <data name="Shop_Explain_Reset" xml:space="preserve"><value>Bei jedem Expeditionsstart fällt die Erneuerungsgebühr auf ihren Anfangspreis zurück. Gekaufte Items bleiben natürlich deine!</value></data>
+  <data name="Timburr_Tier0" xml:space="preserve"><value>Echohafen ist noch ein Außenposten. Du hast {0} Siege und {1} Echoes. Bring mir nach einem Sieg ein Echo, dann bereite ich Bank und Lager vor.</value></data>
+  <data name="Timburr_Tier1" xml:space="preserve"><value>Der erste Ausbau steht. Du hast {0} Siege und {1} Echoes. Drei Siege und fünf weitere Echoes finanzieren das Trainingsviertel.</value></data>
+  <data name="Timburr_Tier2" xml:space="preserve"><value>Echohafens wichtigste Einrichtungen sind wiederaufgebaut. Du hast {0} Siege und {1} Echoes; nun können wir Details verbessern, ohne die Stadtstufe zu erhöhen.</value></data>
+  <data name="Plot_Bank" xml:space="preserve"><value>Ein verwittertes Fundament trägt Zwirrlichts Bankwappen. Timburrs Pläne erfordern Stadtstufe 1.</value></data>
+  <data name="Plot_Storage" xml:space="preserve"><value>Leere Regale markieren Kangamas künftigen Lagerstand. Timburrs Pläne erfordern Stadtstufe 1.</value></data>
+  <data name="Plot_Training" xml:space="preserve"><value>Trainingspuppen und vergrabene Kabel markieren Elevolteks künftiges Trainingsviertel. Es erfordert Stadtstufe 2.</value></data>
+  <data name="Town_Sign_Text" xml:space="preserve"><value>Echohafen Platz. Norden: Abyss Tor. Westen: Kecleon. Osten: Praktibalk und künftige Einrichtungen. Mitte: Celebis Teamhaus, Brunnen und Xatus Echofokus.</value></data>
+  <data name="Town_Upgrade_Confirm" xml:space="preserve"><value>{1} Echoes investieren, um Echohafen auf Stadtstufe {0} auszubauen?</value></data>
+  <data name="Town_Upgrade_Tier1" xml:space="preserve"><value>Geschafft! Zwirrlichts Bank und Kangamas Lager sind geöffnet. Xatu kann nun ungewöhnliche und seltene Echos rufen, und Kecleon kann mehr Vorräte anbieten.</value></data>
+  <data name="Town_Upgrade_Tier2" xml:space="preserve"><value>Das Trainingsviertel läuft! Elevoltek lehrt Echohafen Techniken und verwaltet reguläre Attacken. Epische und mythische Echos sowie Kecleons erweitertes Sortiment sind nun verfügbar.</value></data>
+  <data name="Town_Upgrade_Max" xml:space="preserve"><value>Der geplante Wiederaufbau ist abgeschlossen. Weitere Verbesserungen erhöhen die Stadtstufe nicht.</value></data>
+  <data name="Facility_Bank_Welcome" xml:space="preserve"><value>Willkommen bei der Echohafen Bank. Hier kannst du Geld einzahlen oder abheben.</value></data>
+  <data name="Facility_Storage_Welcome" xml:space="preserve"><value>Willkommen! Ich lagere getragene und ausgerüstete Items oder gebe Vorräte zurück.</value></data>
+  <data name="Facility_Training_Welcome" xml:space="preserve"><value>Nur reguläre Attacken, sauber und zuverlässig! Ich helfe jedem Partner beim Erinnern oder Vergessen.</value></data>
+  <data name="Training_Choose_Member" xml:space="preserve"><value>Wähle ein Pokémon aus dem aktiven Team oder dem Lager.</value></data>
+  <data name="Training_Choose_Move" xml:space="preserve"><value>An welche Attacke soll sich {0} erinnern?</value></data>
+  <data name="Training_Replace" xml:space="preserve"><value>Alle vier Attackenplätze sind belegt. Eine Attacke ersetzen?</value></data>
+  <data name="Training_Learned" xml:space="preserve"><value>{0} hat sich an {1} erinnert. Das dauerhafte Attackenset wurde gespeichert.</value></data>
+  <data name="Training_Forgotten" xml:space="preserve"><value>{0} hat {1} vergessen. Das dauerhafte Attackenset wurde gespeichert.</value></data>
+  <data name="Training_No_Eligible" xml:space="preserve"><value>Derzeit kann kein freigeschaltetes Pokémon diese Trainingsoption nutzen.</value></data>
+  <data name="Speaker_Xatu" xml:space="preserve"><value>Xatu</value></data>
+  <data name="Speaker_Kecleon" xml:space="preserve"><value>Kecleon</value></data>
+  <data name="Speaker_Timburr" xml:space="preserve"><value>Praktibalk</value></data>
+  <data name="Speaker_Dusknoir" xml:space="preserve"><value>Zwirrfinst</value></data>
+  <data name="Speaker_Duskull" xml:space="preserve"><value>Zwirrlicht</value></data>
+  <data name="Speaker_Kangaskhan" xml:space="preserve"><value>Kangama</value></data>
+  <data name="Speaker_Electivire" xml:space="preserve"><value>Elevoltek</value></data>
+  <data name="TownGuide_Menu_Title" xml:space="preserve"><value>Was möchtest du über Echohafen wissen?</value></data>
+  <data name="TownGuide_Menu_Overview" xml:space="preserve"><value>Wo finde ich was?</value></data>
+  <data name="TownGuide_Menu_Team" xml:space="preserve"><value>Wie funktioniert Celebis Teamhaus?</value></data>
+  <data name="TownGuide_Menu_Expeditions" xml:space="preserve"><value>Wie funktionieren Expeditionen?</value></data>
+  <data name="TownGuide_Menu_Facilities" xml:space="preserve"><value>Wie wächst die Stadt?</value></data>
+  <data name="TownGuide_Overview" xml:space="preserve"><value>Celebis Teamhaus steht in der Stadtmitte. Celebi stellt es der Gilde als Quartier bereit. Mein Fokus, Kecleons Laden und Praktibalks Baustelle liegen ringsum.</value></data>
+  <data name="TownGuide_Team" xml:space="preserve"><value>Plaudageis Teamstand verwaltet die Gilde in Celebis Haus. Wähle ein bis vier Mitglieder, Anführer, Reihenfolge oder Spitznamen. Der Anführer erscheint sofort als Stadtavatar.</value></data>
+  <data name="TownGuide_Expeditions" xml:space="preserve"><value>Wähle am Expeditionsbrett ein Ziel. Erfahrung, Poké und Attacken bleiben nach Niederlage oder Aufgabe. Bidiza birgt anfangs einen ablegbaren Itemplatz; bei einem Sieg bleiben alle Items und der nächste Weg öffnet sich.</value></data>
+  <data name="TownGuide_Facilities" xml:space="preserve"><value>Bei Praktibalk gibst du Ausbaumarken für die Einrichtung deiner Wahl aus. Der erste Boss Sieg jedes Dungeons gibt eine Marke. Weitere kannst du mit erarbeitetem Poké kaufen. Die älteste vorgemerkte Verbesserung wird nach deinem nächsten Dungeon Besuch fertig, egal, wie er endet.</value></data>
+  <data name="Xatu_Recruitment_Welcome" xml:space="preserve"><value>Der Fokus ruht. Sollen wir ein Echo rufen, oder möchtest du erst hören, wie die Resonanz wirkt?</value></data>
+  <data name="Xatu_Recruitment_Explanation" xml:space="preserve"><value>Jeder Resonanzruf kostet Poké und ruft eine durch deinen Dungeonfortschritt verfügbare Art. Ein neues Pokémon kommt in die Reserve; eine vertraute Stimme erstattet einen Teil des Preises.</value></data>
+  <data name="Xatu_Recruitment_Affinity_Short" xml:space="preserve"><value>Besiegst du eine Art, stärkst du ihre Affinität und ihr Echo lässt sich leichter rufen. Ihre grundlegende Seltenheit bleibt gleich.</value></data>
+  <data name="Xatu_Recruitment_Guarantee" xml:space="preserve"><value>Nach drei vertrauten Echos in Folge ruft die nächste Ziehung eine noch nicht freigeschaltete Art, falls eine verfügbar ist.</value></data>
+  <data name="Xatu_Recruitment_Goodbye" xml:space="preserve"><value>Der Fokus wird warten. Kehre zurück, wenn du wieder lauschen möchtest.</value></data>
+  <data name="Expedition_Menu_Title" xml:space="preserve"><value>Wähle deine nächste Expedition.</value></data>
+  <data name="Expedition_List_Entry" xml:space="preserve"><value>{0} · empfohlenes Lv. {1}{2}</value></data>
+  <data name="Expedition_Completed_Tag" xml:space="preserve"><value> · geschafft</value></data>
+  <data name="Expedition_Confirm" xml:space="preserve"><value>Mit {2} Teammitglied(ern) nach {0} reisen?[br]Empfohlenes Level: {1}.[br]Bei einem Sieg bleiben alle Items. Nach Niederlage oder Aufgabe werden bis zu {3} ablegbare Itemplätze geborgen.</value></data>
+  <data name="Recovery_Unlimited" xml:space="preserve"><value>alle</value></data>
+  <data name="Recovery_Report_Lost" xml:space="preserve"><value>Bidizas Trupp hat {0} von {1} ablegbaren Itemplätzen geborgen. {2} konnten nicht gerettet werden. Baue den Bergungsstand aus, um nach gescheiterten Expeditionen mehr heimzubringen.</value></data>
+  <data name="Recovery_Report_All" xml:space="preserve"><value>Bidizas Trupp hat alle {0} ablegbaren Itemplätze dieser Expedition geborgen.</value></data>
+  <data name="Legacy_Run_Migrated" xml:space="preserve"><value>Die alte Roguelite Expedition konnte nach dem Kampagnenumbau nicht fortgesetzt werden. Der geschützte Echohafen Spielstand wurde wiederhergestellt. Dauerhafter Stadtfortschritt und Rekrutierungsfortschritt blieben erhalten.</value></data>
+  <data name="TownGuide_Onboarding_Prompt" xml:space="preserve"><value>Echohafen hat sich verändert. Möchtest du eine kurze Führung durch die Stadt und ihre Expeditionen?</value></data>
+  <data name="Xatu_Menu_Explain" xml:space="preserve"><value>Rekrutierung erklären</value></data>
+  <data name="Xatu_Menu_TownGuide" xml:space="preserve"><value>Zeig mir Echohafen</value></data>
+  <data name="Xatu_Menu_ReplayIntro" xml:space="preserve"><value>Echohafens Geschichte erzählen</value></data>
+  <data name="Training_Custom_Menu" xml:space="preserve"><value>Echohafen Techniken</value></data>
+  <data name="Training_Custom_Choose" xml:space="preserve"><value>Wer soll {0} trainieren?</value></data>
+  <data name="Training_Custom_None" xml:space="preserve"><value>Alle Pokémon in deinem Kader beherrschen diese Technik bereits.</value></data>
+  <data name="Speaker_Chatot" xml:space="preserve"><value>Plaudagei</value></data>
+  <data name="Speaker_Audino" xml:space="preserve"><value>Ohrdoch</value></data>
+  <data name="Speaker_Spinda" xml:space="preserve"><value>Pandirl</value></data>
+  <data name="Speaker_Bidoof" xml:space="preserve"><value>Bidiza</value></data>
+  <data name="Timburr_Menu_Title" xml:space="preserve"><value>Praktibalks Baupläne</value></data>
+  <data name="Timburr_Status" xml:space="preserve"><value>{0} abgeschlossene Verbesserung(en), {1} Ausbaumarke(n), {2} Sieg(e). Jede Tour bringt Material, auch die harten. Was bauen wir?</value></data>
+  <data name="Timburr_Rank_Option" xml:space="preserve"><value>Echohafens Rang erhöhen</value></data>
+  <data name="Timburr_Buy_Token_Option" xml:space="preserve"><value>Eine Ausbaumarke kaufen ({0})</value></data>
+  <data name="Timburr_Facilities_Option" xml:space="preserve"><value>Verbesserung einer Einrichtung planen</value></data>
+  <data name="Town_Rank_Confirm" xml:space="preserve"><value>{1} Ausbaumarke(n) ausgeben, um Echohafen auf Rang {0} zu erhöhen?</value></data>
+  <data name="Town_Rank_Max" xml:space="preserve"><value>Alle Viertel stehen. Echohafen hat Rang 5 erreicht!</value></data>
+  <data name="Town_Tokens_Required" xml:space="preserve"><value>Jeder Bauschritt braucht {0} Ausbaumarke. Schließe einen neuen Dungeon ab oder kaufe hier eine.</value></data>
+  <data name="Town_Token_Buy_Confirm" xml:space="preserve"><value>Eine Ausbaumarke für {0} kaufen? Vor Bankstufe 3 darf nur der Geldbeutel verwendet werden.</value></data>
+  <data name="Town_Token_Bought" xml:space="preserve"><value>Fester Handel! Du besitzt jetzt {0} Ausbaumarke(n).</value></data>
+  <data name="Town_Money_Required" xml:space="preserve"><value>Diese Arbeit kostet {0}. Bring mehr Poké, dann bauen wir weiter.</value></data>
+  <data name="Facility_Upgrade_Title" xml:space="preserve"><value>Ausbau</value></data>
+  <data name="Facility_Upgrade_Option" xml:space="preserve"><value>{0} · Stufe {1} · nächste {2}</value></data>
+  <data name="Facility_Upgrade_Confirm" xml:space="preserve"><value>{0} für {2} auf Stufe {1} verbessern?</value></data>
+  <data name="Facility_Upgrade_Complete" xml:space="preserve"><value>{0} Stufe {1} ist fertig. Lotrecht und solide!</value></data>
+  <data name="Facility_Upgrade_Rank_Required" xml:space="preserve"><value>Dafür brauchen wir zuerst Stadtrang {0}.</value></data>
+  <data name="Facility_Upgrade_Max" xml:space="preserve"><value>Diese Einrichtung ist bereits vollständig verbessert.</value></data>
+  <data name="Town_Rank_1" xml:space="preserve"><value>Kangamas Lager ist geöffnet. Die Stadt kann endlich aufatmen.</value></data>
+  <data name="Town_Rank_2" xml:space="preserve"><value>Zwirrlichts Bank ist geöffnet. Ersparnisse haben nun ein sicheres Zuhause.</value></data>
+  <data name="Town_Rank_3" xml:space="preserve"><value>Elevolteks Trainingsstand läuft. Reguläres Attackentraining ist verfügbar.</value></data>
+  <data name="Town_Rank_4" xml:space="preserve"><value>Ohrdoch eröffnet ein Trainingslager für zurückgefallene Gefährten.</value></data>
+  <data name="Town_Rank_5" xml:space="preserve"><value>Pandirls Saftbar vollendet den Platz. Echohafen lebt wieder!</value></data>
+  <data name="Plot_Audino" xml:space="preserve"><value>Ohrdochs ruhiger Trainingstisch öffnet bei Stadtrang {0}.</value></data>
+  <data name="Plot_Cafe" xml:space="preserve"><value>Pandirls künftige Saftbar öffnet bei Stadtrang {0}.</value></data>
+  <data name="Facility_Audino_Welcome" xml:space="preserve"><value>Niemand soll zurückbleiben. Ich trainiere einen schwächeren Freund bis Level {0}, zehn Level unter dem nächsten Weg.</value></data>
+  <data name="Audino_No_Eligible" xml:space="preserve"><value>Alle sind bereits Level {0} oder höher. Wie schön!</value></data>
+  <data name="Audino_Confirm" xml:space="preserve"><value>{0} für {2} bis Level {1} trainieren?</value></data>
+  <data name="Audino_Complete" xml:space="preserve"><value>{0} hat Level {1} erreicht. Atme durch. Das hast du dir verdient.</value></data>
+  <data name="Facility_Cafe_Welcome" xml:space="preserve"><value>Beere, Apfel, Wackeln, Wirbel! Aus normalem Essen mixe ich schlichten Erfahrungssaft ohne seltsame Buffs.</value></data>
+  <data name="Cafe_No_Food" xml:space="preserve"><value>Kein passendes Essen im Beutel. Äpfel, Riesenäpfel, Bananen und Tsitrubeeren funktionieren.</value></data>
+  <data name="Cafe_Choose_Food" xml:space="preserve"><value>Wähle eine Zutat.</value></data>
+  <data name="Cafe_Choose_Member" xml:space="preserve"><value>Wer bekommt den Saft?</value></data>
+  <data name="Cafe_Complete" xml:space="preserve"><value>{0} erhält {1} Erfahrung. Wirbelnder Erfolg!</value></data>
+  <data name="Construction_Queued" xml:space="preserve"><value>Abgemacht! Ich fange mit {0} Stufe {1} an. Nach deinem nächsten Dungeon Besuch ist Auftrag #{2} fertig, auch wenn du dich zurückziehen musst.</value></data>
+  <data name="Construction_Complete" xml:space="preserve"><value>Geschafft! {0} Stufe {1} steht. Komm, sieh dir an, was wir gemeinsam aufgebaut haben!</value></data>
+  <data name="Construction_Development_Required" xml:space="preserve"><value>Für diesen Bauplatz muss Echohafen erst {0} fertige Ausbauten vorweisen. Dann öffne ich den Ostflügel.</value></data>
+  <data name="Construction_One_Token" xml:space="preserve"><value>1 Ausbaumarke</value></data>
+  <data name="Facility_Name_Bibarel" xml:space="preserve"><value>Bidizas Bergungstrupp</value></data>
+  <data name="Bidoof_Welcome" xml:space="preserve"><value>Bergungstrupp Stufe {0}, bereit zum Einsatz! Nach einer gescheiterten Expedition bringen wir momentan {1} zurück.</value></data>
+  <data name="Bidoof_Menu_Title" xml:space="preserve"><value>Bidizas Bergungslager</value></data>
+  <data name="Bidoof_Menu_Upgrade" xml:space="preserve"><value>Bergungstrupp verbessern</value></data>
+  <data name="Bidoof_Menu_Explain" xml:space="preserve"><value>Wie funktioniert die Bergung?</value></data>
+  <data name="Bidoof_Capacity_Slots" xml:space="preserve"><value>{0} Plätze für Items</value></data>
+  <data name="Bidoof_Capacity_Unlimited" xml:space="preserve"><value>alle Items</value></data>
+  <data name="Bidoof_Explain_Outcome" xml:space="preserve"><value>Gewinnst du eine Expedition, behältst du alles. Bei einer Niederlage oder einem Rückzug eilen wir los und bergen so viele normale Plätze im Beutel oder für getragene Items, wie unser Trupp tragen kann. Schlüsselitems sind immer sicher.</value></data>
+  <data name="Bidoof_Explain_Selection" xml:space="preserve"><value>Wir sichern zuerst die Sachen mit dem höchsten Verkaufswert! Bei gleichem Wert retten wir seltene und getragene Items zuerst. Ein ganzer Stapel zählt als ein Platz.</value></data>
+  <data name="Bidoof_Upgrade_Confirm" xml:space="preserve"><value>1 Ausbaumarke ausgeben, damit der Trupp {0} bergen kann? Praktibalk ist nach deiner nächsten Expedition fertig, auch wenn du dich zurückziehst.</value></data>
+  <data name="Bidoof_Upgrade_Queued" xml:space="preserve"><value>Klasse! Ich mache die Seile bereit, während Praktibalk loslegt. Nach deiner nächsten Expedition kann Auftrag #{1} {0} bergen.</value></data>
+  <data name="Bidoof_Upgrade_Max" xml:space="preserve"><value>Unser Trupp kann schon alles zurückbringen! Niemand bleibt zurück und deine Ausrüstung auch nicht!</value></data>
+  <data name="Bidoof_Upgrade_Token_Required" xml:space="preserve"><value>Wir brauchen 1 Ausbaumarke, bevor Praktibalk das Bergungslager verbessern kann.</value></data>
+  <data name="Plot_Not_Built" xml:space="preserve"><value>Der Stand ist noch nicht gebaut. Praktibalk kann ihn für eine Ausbaumarke vormerken. Fertig wird er nach dem nächsten abgeschlossenen Dungeon Besuch.</value></data>
+  <data name="Speaker_Noctowl" xml:space="preserve"><value>Noctuh</value></data>
+  <data name="Archive_Welcome" xml:space="preserve"><value>Willkommen im Expeditionsarchiv. Ich halte jeden bekannten Weg und jeden bezwungenen Gipfel gewissenhaft fest.</value></data>
+  <data name="Archive_Menu_Title" xml:space="preserve"><value>Welchen bekannten Expeditionsweg möchtest du nachschlagen?</value></data>
+  <data name="Archive_Route_Entry" xml:space="preserve"><value>{0} · empfohlenes Lv. {1} · {2}</value></data>
+  <data name="Archive_Status_Open" xml:space="preserve"><value>offen</value></data>
+  <data name="Archive_Status_Complete" xml:space="preserve"><value>abgeschlossen</value></data>
+  <data name="Archive_Detail_Open" xml:space="preserve"><value>{0} ist noch nicht abgeschlossen. Empfohlen wird Level {1}. Der erste Boss Sieg öffnet den nächsten Weg und bringt genau eine Ausbaumarke.</value></data>
+  <data name="Archive_Detail_Complete" xml:space="preserve"><value>{0} ist als abgeschlossen verzeichnet. Empfohlenes Level: {1}. Die einmalige Ausbaumarke dieses Weges wurde bereits geborgen.</value></data>
+  <data name="Speaker_Klefki" xml:space="preserve"><value>Clavion</value></data>
+  <data name="Appraisal_Welcome" xml:space="preserve"><value>Kling klang! Für {0} pro Schatzbox finde ich den richtigen Schlüssel und öffne sie sicher.</value></data>
+  <data name="Appraisal_Choose" xml:space="preserve"><value>Wähle die Schatzboxen aus deinem Beutel, die ich öffnen soll.</value></data>
+  <data name="Appraisal_Empty" xml:space="preserve"><value>Kein Schloss, kein Schlüsselchen. Du hast gerade keine auswählbare Schatzbox dabei.</value></data>
+  <data name="Appraisal_Confirm" xml:space="preserve"><value>{0} Schatzbox(en) für insgesamt {1} öffnen?</value></data>
+  <data name="Appraisal_No_Money" xml:space="preserve"><value>Die gewählten Schlösser kosten zusammen {0}. Dafür reicht dein Geld noch nicht.</value></data>
+  <data name="Appraisal_Complete" xml:space="preserve"><value>Klick, klack, offen! Sieh dir an, was in deinen Boxen verborgen war.</value></data>
+  <data name="Speaker_Kirlia" xml:space="preserve"><value>Kirlia</value></data>
+  <data name="Evolution_Welcome" xml:space="preserve"><value>Die Quelle antwortet nur auf echte Entwicklungsvoraussetzungen. Wenn der richtige Augenblick gekommen ist, helfe ich deinem Freund hindurch.</value></data>
+  <data name="Evolution_Choose" xml:space="preserve"><value>Wessen mögliche Entwicklung soll die Quelle prüfen?</value></data>
+  <data name="Evolution_Unavailable" xml:space="preserve"><value>Für {0} ist keine weitere Entwicklung verzeichnet. Seine Reise ist deshalb nicht weniger wertvoll.</value></data>
+  <data name="Evolution_Not_Ready" xml:space="preserve"><value>{0} kann sich entwickeln, doch die regulären Voraussetzungen sind noch nicht erfüllt.</value></data>
+  <data name="Evolution_Branch_Title" xml:space="preserve"><value>Welche Entwicklung soll {0} wählen?</value></data>
+  <data name="Evolution_Confirm" xml:space="preserve"><value>Soll sich {0} jetzt zu {1} entwickeln?</value></data>
+  <data name="Evolution_Complete" xml:space="preserve"><value>Die Quelle leuchtet auf! {0} hat sich zu {1} entwickelt.</value></data>
+  <data name="Facility_Name_Noctowl" xml:space="preserve"><value>Noctuhs Expeditionsarchiv</value></data>
+  <data name="Facility_Name_Klefki" xml:space="preserve"><value>Clavions Schatzschlosserei</value></data>
+  <data name="Facility_Name_Kirlia" xml:space="preserve"><value>Kirlias Leuchtquell Altar</value></data>
+  <data name="Speaker_Croagunk" xml:space="preserve"><value>Glibunkel</value></data>
+  <data name="Croagunk_Welcome" xml:space="preserve"><value>Heh. Werkstattstufe {0}. Bring mir die richtigen Materialien, dann mache ich etwas Besseres daraus.</value></data>
+  <data name="Croagunk_None" xml:space="preserve"><value>Du hast gerade für keines meiner Rezepte die nötigen Materialien.</value></data>
+  <data name="Croagunk_Choose" xml:space="preserve"><value>Wähle, was ich herstellen soll. Materialien dürfen aus Beutel, getragenen Items oder Lager kommen.</value></data>
+  <data name="Croagunk_Choose_Tribute" xml:space="preserve"><value>Wähle die zusätzlichen Materialien für {0}.</value></data>
+  <data name="Croagunk_Confirm" xml:space="preserve"><value>{0} gegen {1} tauschen und {2} bezahlen?</value></data>
+  <data name="Croagunk_No_Money" xml:space="preserve"><value>Die Arbeit kostet {0}. Komm wieder, wenn dein Geldbeutel zustimmt.</value></data>
+  <data name="Croagunk_Complete" xml:space="preserve"><value>Fertig. {0} liegt jetzt direkt im Lager.</value></data>
+  <data name="Speaker_Combee" xml:space="preserve"><value>Wadribie</value></data>
+  <data name="Combee_Welcome" xml:space="preserve"><value>Im Garten sind {0} von {1} Ernteplätzen bereit. Fortschritt bis zur nächsten Ernte: {2}/{3} abgeschlossene Dungeon Etagen.</value></data>
+  <data name="Combee_Empty" xml:space="preserve"><value>Noch ist nichts reif. Schließe weitere Dungeon Etagen ab, dann wächst der Garten ganz von selbst weiter!</value></data>
+  <data name="Combee_Confirm" xml:space="preserve"><value>Alle {0} fertigen Ernten ins Lager schicken?</value></data>
+  <data name="Combee_Complete" xml:space="preserve"><value>Alle {0} Ernten sind sicher im Lager. Summ summ!</value></data>
+  <data name="Speaker_Porygon2" xml:space="preserve"><value>Porygon2</value></data>
+  <data name="Porygon2_Welcome" xml:space="preserve"><value>LEGALER FÄHIGKEITS SERVICE ONLINE. Eine Neukonfiguration kostet {0}.</value></data>
+  <data name="Porygon2_Choose" xml:space="preserve"><value>Wähle das Pokémon, dessen Fähigkeit neu konfiguriert werden soll.</value></data>
+  <data name="Porygon2_No_Alternative" xml:space="preserve"><value>{0} besitzt in seiner aktuellen Form keine andere legale Fähigkeit.</value></data>
+  <data name="Porygon2_Ability_Title" xml:space="preserve"><value>Wähle eine legale Fähigkeit für {0}.</value></data>
+  <data name="Porygon2_Confirm" xml:space="preserve"><value>Die Fähigkeit von {0} für {2} zu {1} ändern?</value></data>
+  <data name="Porygon2_No_Money" xml:space="preserve"><value>TRANSAKTION ABGELEHNT. Benötigter Betrag: {0}.</value></data>
+  <data name="Porygon2_Complete" xml:space="preserve"><value>NEUKONFIGURATION ABGESCHLOSSEN. {0} besitzt jetzt {1}.</value></data>
+  <data name="Speaker_Makuhita" xml:space="preserve"><value>Makuhita</value></data>
+  <data name="Makuhita_Welcome" xml:space="preserve"><value>Das stärkste Teammitglied ist Level {0}. Auf dieser Dojo Stufe kann ich bis Level {1} trainieren.</value></data>
+  <data name="Makuhita_Choose" xml:space="preserve"><value>Wer möchte zum stärksten geeigneten Teammitglied aufschließen?</value></data>
+  <data name="Makuhita_No_Eligible" xml:space="preserve"><value>Gerade kann hier niemand ein Level gewinnen. Erkundet weiter oder verbessert das Dojo!</value></data>
+  <data name="Makuhita_Confirm" xml:space="preserve"><value>{0} für {2} vollständig auf Level {1} trainieren? Neue Attacken beim Levelaufstieg werden dabei normal verarbeitet.</value></data>
+  <data name="Makuhita_No_Money" xml:space="preserve"><value>So viel Training kostet {0}. Große Fortschritte brauchen große Ersparnisse!</value></data>
+  <data name="Makuhita_Complete" xml:space="preserve"><value>Starke Leistung! {0} hat Level {1} erreicht.</value></data>
+  <data name="Facility_Name_Croagunk" xml:space="preserve"><value>Glibunkels Tauschwerkstatt</value></data>
+  <data name="Facility_Name_Combee" xml:space="preserve"><value>Wadribies Beerengarten</value></data>
+  <data name="Facility_Name_Porygon2" xml:space="preserve"><value>Porygon2s Fähigkeitslabor</value></data>
+  <data name="Facility_Name_Makuhita" xml:space="preserve"><value>Makuhitas Aufhol Dojo</value></data>
+  <data name="Facility_Name_Kecleon" xml:space="preserve"><value>Kecleons Kramladen</value></data>
+  <data name="Facility_Name_Xatu" xml:space="preserve"><value>Xatus Rekrutierungsfokus</value></data>
+  <data name="Facility_Name_Storage" xml:space="preserve"><value>Kangamas Lager</value></data>
+  <data name="Facility_Name_Bank" xml:space="preserve"><value>Zwirrlichts Bank</value></data>
+  <data name="Facility_Name_Electivire" xml:space="preserve"><value>Elevolteks Training</value></data>
+  <data name="Facility_Name_Audino" xml:space="preserve"><value>Ohrdochs Klinik</value></data>
+  <data name="Facility_Name_Spinda" xml:space="preserve"><value>Pandirs Café</value></data>
+  <data name="Facility_Info_Level" xml:space="preserve"><value>Stufe {0}/{1}</value></data>
+  <data name="Facility_Info_Projected" xml:space="preserve"><value>Bereits geplant: Stufe {0}</value></data>
+  <data name="Facility_Info_Stages" xml:space="preserve"><value>Ausbaustufen:</value></data>
+  <data name="Facility_Info_Tokens" xml:space="preserve"><value>Ausbaumarken: {0}</value></data>
+  <data name="Facility_Info_Ready" xml:space="preserve"><value>Nächste: Stufe {0} · Preis: 1 Ausbaumarke</value></data>
+  <data name="Facility_Info_Max" xml:space="preserve"><value>MAX · Kein weiterer Ausbau verfügbar.</value></data>
+  <data name="Facility_Info_Development" xml:space="preserve"><value>Gesperrt · Benötigt {0} abgeschlossene Stadtausbauten.</value></data>
+  <data name="Facility_Info_Token_Required" xml:space="preserve"><value>Preis: 1 Ausbaumarke · Dir fehlt noch eine Marke.</value></data>
+  <data name="Facility_Info_Page_Hint" xml:space="preserve"><value>{0}: {1}</value></data>
+  <data name="Facility_Info_Page_Info" xml:space="preserve"><value>Info</value></data>
+  <data name="Facility_Info_Page_Stages" xml:space="preserve"><value>Stufen</value></data>
+  <data name="Facility_Info_Description_Kecleon" xml:space="preserve"><value>Ein größerer Laden bietet nach jeder Expedition mehr Gegenstände an.</value></data>
+  <data name="Facility_Info_Stages_Kecleon" xml:space="preserve"><value>St.1: 4 Angebote&#10;St.2: 6 Angebote, größere Auswahl&#10;St.3: 8 Angebote, größte Auswahl</value></data>
+  <data name="Facility_Info_Description_Xatu" xml:space="preserve"><value>Erweitert die Rekrutenauswahl und schaltet später fünf Ziehungen auf einmal frei.</value></data>
+  <data name="Facility_Info_Stages_Xatu" xml:space="preserve"><value>St.1: Basisrekrutierung&#10;St.2: größerer Kandidatenpool&#10;St.3: größter Pool und Fünferziehung</value></data>
+  <data name="Facility_Info_Description_Storage" xml:space="preserve"><value>Erhöht die Menge an Gegenständen, die Kangama zwischen Expeditionen schützt.</value></data>
+  <data name="Facility_Info_Stages_Storage" xml:space="preserve"><value>St.1: 64 Plätze&#10;St.2: 128 Plätze&#10;St.3: 256 Plätze&#10;St.4: unbegrenzt</value></data>
+  <data name="Facility_Info_Description_Bank" xml:space="preserve"><value>Schützt Geld und zahlt nach erkundeten Ebenen begrenzte Zinsen.</value></data>
+  <data name="Facility_Info_Stages_Bank" xml:space="preserve"><value>St.1: Einlagen&#10;St.2: 1 %, Limit 250&#10;St.3: 2 %, Limit 750, Bauzugriff&#10;St.4: 3 %, Limit 2000</value></data>
+  <data name="Facility_Info_Description_Electivire" xml:space="preserve"><value>Schaltet Elevolteks Attackentraining frei.</value></data>
+  <data name="Facility_Info_Stages_Electivire" xml:space="preserve"><value>St.1: Attackentraining freigeschaltet</value></data>
+  <data name="Facility_Info_Description_Audino" xml:space="preserve"><value>Schaltet Ohrdochs heilende Klinik frei.</value></data>
+  <data name="Facility_Info_Stages_Audino" xml:space="preserve"><value>St.1: Klinik freigeschaltet</value></data>
+  <data name="Facility_Info_Description_Spinda" xml:space="preserve"><value>Schaltet Pandirs Café für Unterstützung durch Speisen frei.</value></data>
+  <data name="Facility_Info_Stages_Spinda" xml:space="preserve"><value>St.1: Café freigeschaltet</value></data>
+  <data name="Facility_Info_Description_Noctowl" xml:space="preserve"><value>Schaltet ein Archiv für Expeditionsrouten und Ergebnisse frei.</value></data>
+  <data name="Facility_Info_Stages_Noctowl" xml:space="preserve"><value>St.1: Expeditionsarchiv freigeschaltet</value></data>
+  <data name="Facility_Info_Description_Klefki" xml:space="preserve"><value>Schaltet die Begutachtung und Öffnung geborgener Schatztruhen frei.</value></data>
+  <data name="Facility_Info_Stages_Klefki" xml:space="preserve"><value>St.1: Schatzschlosserei freigeschaltet</value></data>
+  <data name="Facility_Info_Description_Kirlia" xml:space="preserve"><value>Schaltet den Leuchtquell Altar für mögliche Entwicklungen frei.</value></data>
+  <data name="Facility_Info_Stages_Kirlia" xml:space="preserve"><value>St.1: Entwicklungsaltar freigeschaltet</value></data>
+  <data name="Facility_Info_Description_Croagunk" xml:space="preserve"><value>Erweitert den Tauschkatalog um zunehmend seltene Angebote.</value></data>
+  <data name="Facility_Info_Stages_Croagunk" xml:space="preserve"><value>St.1: gewöhnlich, 1000 Poké&#10;St.2: ungewöhnlich, 5000 Poké&#10;St.3: selten, 25000 Poké</value></data>
+  <data name="Facility_Info_Description_Combee" xml:space="preserve"><value>Erzeugt nach geschafften Ebenen Beeren und lagert fertige Ernten.</value></data>
+  <data name="Facility_Info_Stages_Combee" xml:space="preserve"><value>St.1: alle 8 Ebenen, 1 Ernte&#10;St.2: alle 6, bis zu 2&#10;St.3: alle 4, bis zu 3</value></data>
+  <data name="Facility_Info_Description_Porygon2" xml:space="preserve"><value>Konfiguriert eine mögliche Fähigkeit für 7500 Poké pro Nutzung neu.</value></data>
+  <data name="Facility_Info_Stages_Porygon2" xml:space="preserve"><value>St.1: Fähigkeitslabor freigeschaltet</value></data>
+  <data name="Facility_Info_Description_Makuhita" xml:space="preserve"><value>Lässt schwächere Teammitglieder zum stärksten Mitglied aufschließen.</value></data>
+  <data name="Facility_Info_Stages_Makuhita" xml:space="preserve"><value>St.1: Limit 30&#10;St.2: Limit 60&#10;St.3: Limit 100</value></data>
+  <data name="Ambient_Visitor_Sentret" xml:space="preserve"><value>Das Feuer macht diese Ecke fast zu einem kleinen Zuhause. Rattfratz bewacht den wärmsten Platz und Zigzachs findet immer trockenes Holz.</value></data>
+  <data name="Ambient_Sentret_Question" xml:space="preserve"><value>Was zieht dich nach einer langen Expedition ans Lagerfeuer?</value></data>
+  <data name="Ambient_Sentret_Answer_Stories" xml:space="preserve"><value>Geschichten</value></data>
+  <data name="Ambient_Sentret_Answer_Warmth" xml:space="preserve"><value>Etwas Warmes</value></data>
+  <data name="Ambient_Sentret_Answer_Quiet" xml:space="preserve"><value>Die Ruhe</value></data>
+  <data name="Ambient_Sentret_Response_Stories" xml:space="preserve"><value>Dann heb mir einen Platz in deiner nächsten Erzählung auf! Am Feuer werden die besten Geschichten immer ein wenig größer.</value></data>
+  <data name="Ambient_Sentret_Response_Warmth" xml:space="preserve"><value>Das verstehe ich. Warme Pfoten und eine warme Mahlzeit lassen selbst einen harten Dungeon weit weg wirken.</value></data>
+  <data name="Ambient_Sentret_Response_Quiet" xml:space="preserve"><value>Das ist meine Lieblingsantwort. Sogar die Flammen scheinen zu flüstern, wenn sie niemand zur Eile drängt.</value></data>
+  <data name="Ambient_Visitor_Rattata" xml:space="preserve"><value>Ich habe den Stuhl direkt am Feuer genommen. Mein Schweif friert zuerst, aber von hier höre ich Wiesor und Zigzachs perfekt.</value></data>
+  <data name="Ambient_Visitor_Zigzagoon" xml:space="preserve"><value>Ich habe jeden trockenen Zweig auf dieser Lichtung gefunden! Wiesor meint, ich soll ein paar für morgen lassen, aber das Feuer sieht so glücklich aus.</value></data>
+  <data name="Ambient_Builder_Machop" xml:space="preserve"><value>Ich vermesse erst den Weg, bevor ich die nächste Ladung trage. Kleinstein prüft die Steine und Digda zeigt uns, wo der Boden hält.</value></data>
+  <data name="Ambient_Builder_Geodude" xml:space="preserve"><value>Diese Kante braucht ein flacheres Fundament. Machollo bewegt die schweren Stücke, doch ein guter Weg beginnt mit geduldiger Steinarbeit.</value></data>
+  <data name="Ambient_Builder_Diglett" xml:space="preserve"><value>Hier ist der Boden fest, bei den Blumen etwas weicher. Ich tauche überall kurz auf, damit niemand eine Mauer auf eine hohle Stelle setzt.</value></data>
+  <data name="Ambient_Garden_Budew" xml:space="preserve"><value>Blubella und Sonnflora haben ihren Tisch und ich diesen ruhigen Sitzplatz. Einen Garten kann man teilen, ohne jedes Schweigen teilen zu müssen.</value></data>
+  <data name="Ambient_Garden_Bellossom" xml:space="preserve"><value>Sonnflora und ich haben diesen Tisch wegen des Sonnenlichts gewählt. Selbst eine kurze Pause wirkt festlich, wenn der Garten um uns tanzt.</value></data>
+  <data name="Ambient_Garden_Sunflora" xml:space="preserve"><value>Blubella entdeckt jede neue Blüte vor mir! Wir sitzen hier, bis das Licht weiterzieht, und vergleichen dann die hellsten Ecken.</value></data>
+  <data name="Ambient_Resident_Marill" xml:space="preserve"><value>Diese Blumen machen die ruhige Seite der Stadt einladend. Ich halte hier an, wenn ich eine kleine, farbenfrohe Pause brauche.</value></data>
+  <data name="Ambient_Resident_Skitty" xml:space="preserve"><value>Ich mag diesen Weg, weil alle mit einem anderen Gesicht vorbeikommen. Über eine Stadt lernt man viel, wenn man beobachtet, wer langsamer wird.</value></data>
+  <data name="Ambient_Resident_Togetic" xml:space="preserve"><value>Dieses Schild zeigt zu so vielen Wegen. Ich lese es immer wieder, als könnte einer der Pfeile plötzlich ein Abenteuer für mich auswählen.</value></data>
+  <data name="CampaignPhase_Xatu_1" xml:space="preserve"><value>Drei Wege leuchten jetzt klar. Echohafen wacht wirklich wieder auf.</value></data>
+  <data name="CampaignPhase_Xatu_2" xml:space="preserve"><value>Die neuen Echos reden durcheinander. Gut, dass ihr als Team besser zuhört.</value></data>
+  <data name="CampaignPhase_Xatu_3" xml:space="preserve"><value>Der Blick nach unten wird dunkler. Euer Rückweg bleibt trotzdem hell.</value></data>
+  <data name="CampaignPhase_Xatu_4" xml:space="preserve"><value>Nur wenige Wege fehlen noch. Sogar meine Federn sind gespannt.</value></data>
+  <data name="CampaignPhase_Kecleon_1" xml:space="preserve"><value>Mehr Abenteuer, mehr Ausrüstung, mehr Kundschaft! Was für eine wunderbare Reihenfolge.</value></data>
+  <data name="CampaignPhase_Kecleon_2" xml:space="preserve"><value>Ihr bringt Wünsche aus den seltsamsten Dungeons. Zufällig habe ich genau das Richtige!</value></data>
+  <data name="CampaignPhase_Kecleon_3" xml:space="preserve"><value>Tiefe Wege brauchen kluge Einkäufe. Teuer und klug sind natürlich nicht immer dasselbe.</value></data>
+  <data name="CampaignPhase_Kecleon_4" xml:space="preserve"><value>Der letzte Weg ist lang. Kauft nützlich, packt leicht und kommt wieder vorbei!</value></data>
+  <data name="CampaignPhase_Timburr_1" xml:space="preserve"><value>Jeder freie Weg macht Echohafen stärker. Ich kann das fast in den Balken spüren!</value></data>
+  <data name="CampaignPhase_Timburr_2" xml:space="preserve"><value>Die Stadt wächst! Meine Aufgabenliste leider auch. Genau so mag ich das!</value></data>
+  <data name="CampaignPhase_Timburr_3" xml:space="preserve"><value>Mehr Pfoten, mehr Hämmer, mehr Fortschritt! Hört ihr das Klopfen?</value></data>
+  <data name="CampaignPhase_Timburr_4" xml:space="preserve"><value>Wenn ihr zurückkommt, soll ganz Echohafen stehen und jubeln. Also an die Arbeit!</value></data>
+  <data name="CampaignPhase_Duskull_1" xml:space="preserve"><value>Ähm, eure Ersparnisse sind bei mir sicher. Ich passe wirklich gut darauf auf.</value></data>
+  <data name="CampaignPhase_Duskull_2" xml:space="preserve"><value>Die Wege werden länger. Ein kleines Polster in der Bank fühlt sich dann sehr gut an.</value></data>
+  <data name="CampaignPhase_Duskull_3" xml:space="preserve"><value>Keine Sorge. Selbst wenn es draußen dunkel wird, bewache ich jedes einzelne Poké.</value></data>
+  <data name="CampaignPhase_Duskull_4" xml:space="preserve"><value>Geht ruhig auf Abenteuer. Eure Ersparnisse bewegen sich keinen Zentimeter. Versprochen!</value></data>
+  <data name="CampaignPhase_Kangaskhan_1" xml:space="preserve"><value>Beutel her! Ich räume alles so ordentlich ein, dass selbst ein Apfel seinen Platz kennt.</value></data>
+  <data name="CampaignPhase_Kangaskhan_2" xml:space="preserve"><value>So viele neue Wege, so viele Fundstücke! Keine Sorge, ich habe noch eine freie Ecke entdeckt.</value></data>
+  <data name="CampaignPhase_Kangaskhan_3" xml:space="preserve"><value>Nehmt nur mit, was ihr braucht. Den Rest hüte ich wie ein Kangama sein Junges.</value></data>
+  <data name="CampaignPhase_Kangaskhan_4" xml:space="preserve"><value>Wenn ihr heimkommt, stehen eure Sachen bereit. Und vielleicht ein kleiner Snack.</value></data>
+  <data name="CampaignPhase_Electivire_1" xml:space="preserve"><value>Neue Gegner? Perfekt! Füße fest, Blick nach vorn und los!</value></data>
+  <data name="CampaignPhase_Electivire_2" xml:space="preserve"><value>Die erste Übung sitzt? Gut! Jetzt noch einmal, bis eure Muskeln sie mitsummen.</value></data>
+  <data name="CampaignPhase_Electivire_3" xml:space="preserve"><value>In der Tiefe zählt keine Angeberei. Saubere Bewegung, starker Treffer!</value></data>
+  <data name="CampaignPhase_Electivire_4" xml:space="preserve"><value>Atmen, zielen, zuschlagen! Wer ruhig bleibt, hat länger Kraft.</value></data>
+  <data name="CampaignPhase_Chatot_1" xml:space="preserve"><value>Das Teamhaus klingt endlich wie eine echte Gilde. Laut, lebendig und kaum zu sortieren!</value></data>
+  <data name="CampaignPhase_Chatot_2" xml:space="preserve"><value>Neue Wege, neue Freunde, neue Formulare! Bleibt bitte in dieser Reihenfolge.</value></data>
+  <data name="CampaignPhase_Chatot_3" xml:space="preserve"><value>Für die Tiefe braucht ihr Freunde, denen ihr vertraut. Und die pünktlich zum Appell kommen.</value></data>
+  <data name="CampaignPhase_Chatot_4" xml:space="preserve"><value>Egal wie weit ihr geht, dieses Register hält euren Platz frei. Sauber alphabetisch!</value></data>
+  <data name="CampaignPhase_Audino_1" xml:space="preserve"><value>Autsch, ihr seht müde aus. Hinsetzen, tief atmen, dann prüfen wir jede Schramme.</value></data>
+  <data name="CampaignPhase_Audino_2" xml:space="preserve"><value>Mut ist toll. Eine Pause zur richtigen Zeit ist noch toller.</value></data>
+  <data name="CampaignPhase_Audino_3" xml:space="preserve"><value>Auch Helden schnaufen. Kommt her, ich habe schon das weiche Kissen bereit.</value></data>
+  <data name="CampaignPhase_Audino_4" xml:space="preserve"><value>Erst heil heimkommen, dann gibt es Pflege und ein großes Lob.</value></data>
+  <data name="CampaignPhase_Spinda_1" xml:space="preserve"><value>Auf neue Wege! Mein Beerenmix wackelt vor Freude gleich mit.</value></data>
+  <data name="CampaignPhase_Spinda_2" xml:space="preserve"><value>Lange Reise? Dann braucht ihr eine Pause, die im Glas herumtanzt!</value></data>
+  <data name="CampaignPhase_Spinda_3" xml:space="preserve"><value>Ein Schluck, ein Wirbel, ein klarer Kopf. Nicht kleckern!</value></data>
+  <data name="CampaignPhase_Spinda_4" xml:space="preserve"><value>Auf eure Heimkehr! Ich stoße schon mal an. Ganz vorsichtig.</value></data>
+  <data name="CampaignPhase_Bidoof_1" xml:space="preserve"><value>Meine Seile sind gepackt und die Crew ist wach. Na ja, fast die ganze Crew.</value></data>
+  <data name="CampaignPhase_Bidoof_2" xml:space="preserve"><value>Je tiefer ihr geht, desto länger wird mein Rettungsseil. Das ist erstaunlich viel Seil!</value></data>
+  <data name="CampaignPhase_Bidoof_3" xml:space="preserve"><value>Wenn ein Abenteuer schiefgeht, kommen wir euch holen. Dafür sind Freunde und Knoten da!</value></data>
+  <data name="CampaignPhase_Bidoof_4" xml:space="preserve"><value>Die Crew wartet auf euer Zeichen. Aber noch lieber sehen wir euch einfach durch das Tor kommen.</value></data>
+  <data name="CampaignPhase_Noctowl_1" xml:space="preserve"><value>Drei neue Berichte! Mein Archiv raschelt vor Aufregung.</value></data>
+  <data name="CampaignPhase_Noctowl_2" xml:space="preserve"><value>Diese Routen passen zusammen wie Teile eines Puzzles. Reicht mir die nächste Karte!</value></data>
+  <data name="CampaignPhase_Noctowl_3" xml:space="preserve"><value>Tiefe Einträge sind schwer zu lesen. Gut, dass ich große Augen habe.</value></data>
+  <data name="CampaignPhase_Noctowl_4" xml:space="preserve"><value>Was ihr entdeckt, bekommt hier einen festen Platz. Nichts geht verloren.</value></data>
+  <data name="CampaignPhase_Klefki_1" xml:space="preserve"><value>Klingeling! Neue Wege bedeuten neue Schlösser und ich liebe beides.</value></data>
+  <data name="CampaignPhase_Klefki_2" xml:space="preserve"><value>Diese Schatzbox hat ein freches Schloss. Mein Schlüssel ist frecher.</value></data>
+  <data name="CampaignPhase_Klefki_3" xml:space="preserve"><value>Kein Schloss bleibt ewig zu. Es muss nur den richtigen Schlüssel kennenlernen.</value></data>
+  <data name="CampaignPhase_Klefki_4" xml:space="preserve"><value>Bringt eure Boxen heil heim. Ich lasse die Schlüssel schon klimpern.</value></data>
+  <data name="CampaignPhase_Kirlia_1" xml:space="preserve"><value>Die Quelle funkelt, wenn euer Team zusammenhält. Schaut nur!</value></data>
+  <data name="CampaignPhase_Kirlia_2" xml:space="preserve"><value>Eure Freundschaft fühlt sich heute stärker an. Vielleicht ist jemand bereit zu wachsen.</value></data>
+  <data name="CampaignPhase_Kirlia_3" xml:space="preserve"><value>Keine Eile. Entwicklung wartet, bis Herz und Körper beide Ja sagen.</value></data>
+  <data name="CampaignPhase_Kirlia_4" xml:space="preserve"><value>Vertraut euch. Wenn der richtige Moment kommt, merkt ihr es alle.</value></data>
+  <data name="CampaignPhase_Croagunk_1" xml:space="preserve"><value>Neue Route, neue Zutaten. Zeigt her. Ich tausche nur fair. Meistens.</value></data>
+  <data name="CampaignPhase_Croagunk_2" xml:space="preserve"><value>Je tiefer ihr geht, desto seltsamer wird das Zeug. Genau mein Geschmack.</value></data>
+  <data name="CampaignPhase_Croagunk_3" xml:space="preserve"><value>Seltene Zutaten sind kein Spielzeug. Gebt sie lieber dem Profi mit dem coolen Grinsen.</value></data>
+  <data name="CampaignPhase_Croagunk_4" xml:space="preserve"><value>Bringt Funde mit. Ich mache etwas Nützliches daraus. Oder wenigstens etwas Glänzendes.</value></data>
+  <data name="CampaignPhase_Combee_1" xml:space="preserve"><value>Summ summ! Neue Wege machen den Garten ganz kribbelig.</value></data>
+  <data name="CampaignPhase_Combee_2" xml:space="preserve"><value>Jede Reise hilft unseren Pflanzen. Fragt nicht wie. Sie sind geheimnisvoll!</value></data>
+  <data name="CampaignPhase_Combee_3" xml:space="preserve"><value>Während ihr kämpft, wachsen hier Beeren. Teamarbeit auf Entfernung!</value></data>
+  <data name="CampaignPhase_Combee_4" xml:space="preserve"><value>Kommt bald zurück. Wir wollen euch die neuen Blüten zeigen!</value></data>
+  <data name="CampaignPhase_Porygon2_1" xml:space="preserve"><value>FORTSCHRITT GEFUNDEN. FREUDE GELADEN. PIEP.</value></data>
+  <data name="CampaignPhase_Porygon2_2" xml:space="preserve"><value>NEUE ROUTEN ERKANNT. MUTIGES TEAM EBENFALLS ERKANNT.</value></data>
+  <data name="CampaignPhase_Porygon2_3" xml:space="preserve"><value>TIEFENANALYSE LÄUFT. SNACKVORRAT SOLLTE AUCH LAUFEN.</value></data>
+  <data name="CampaignPhase_Porygon2_4" xml:space="preserve"><value>RÜCKKEHR ERWARTET. WILLKOMMENSMELDUNG BEREIT.</value></data>
+  <data name="CampaignPhase_Makuhita_1" xml:space="preserve"><value>Neue Wege, neues Training! Zeigt mir eure stärkste Siegerpose!</value></data>
+  <data name="CampaignPhase_Makuhita_2" xml:space="preserve"><value>Ausdauer schlägt Angeberei. Zehn Kniebeugen. Und los!</value></data>
+  <data name="CampaignPhase_Makuhita_3" xml:space="preserve"><value>Fester Stand, ruhiger Atem, lauter Kampfruf! Das weckt sogar mich.</value></data>
+  <data name="CampaignPhase_Makuhita_4" xml:space="preserve"><value>Geht stark los und kommt stärker heim. Dann trainieren wir noch einmal!</value></data>
+</root>

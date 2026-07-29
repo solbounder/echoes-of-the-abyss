@@ -1,0 +1,124 @@
+local Campaign = require 'echoes_of_the_abyss.campaign'
+local Attempt = require 'echoes_of_the_abyss.attempt'
+local Recovery = require 'echoes_of_the_abyss.recovery'
+local State = require 'echoes_of_the_abyss.state'
+local Team = require 'echoes_of_the_abyss.team'
+
+local Run = {}
+
+Run.HUB_ZONE = Campaign.HUB_ZONE
+Run.HUB_MAP = Campaign.HUB_MAP
+
+local function assert_start_allowed(dungeon_id)
+  State.AssertHubClean()
+  Team.EnsureStarters()
+  local entry = Campaign.Get(dungeon_id)
+  assert(entry ~= nil, 'unknown campaign dungeon ' .. tostring(dungeon_id))
+  assert(Campaign.IsUnlocked(dungeon_id),
+    'campaign dungeon is not unlocked: ' .. tostring(dungeon_id))
+  assert(SV.EOTA.Meta.Recruitment.PendingReveal == nil,
+    'reveal the pending Xatu recruitment before starting an adventure')
+  assert(SV.EOTA.Meta.Construction.PendingReveal == nil,
+    'acknowledge the completed Echohaven construction before starting an adventure')
+  local _, members = Team.GetSelection()
+  assert(#members >= 1 and #members <= Team.MAX_ACTIVE,
+    'an adventure requires one to four active team members')
+  return entry, members
+end
+
+function Run.Start(dungeon_id)
+  local entry, members = assert_start_allowed(dungeon_id)
+  Recovery.BackupMainSave('start_campaign_dungeon')
+  State.ResetShopRefreshCount()
+  Attempt.Start(dungeon_id)
+  local valid, validation_err = State.ValidateMeta(SV.EOTA.Meta)
+  assert(valid, validation_err)
+
+  -- Native Progress preserves levels, EXP, moves and wallet while still using
+  -- PMDO's normal quicksave/resume lifecycle. Victory keeps the complete
+  -- inventory; the hub settlement applies Bidoof's item recovery capacity to
+  -- defeat and Give Up.
+  GAME:GroundSave()
+  EOTA.ActiveCampaignDungeon = dungeon_id
+  PrintInfo('[EOTA] campaign_start dungeon=' .. dungeon_id ..
+    ' level=' .. tostring(entry.Level) ..
+    ' team=' .. table.concat(members, ',') ..
+    ' stakes=progress shop_refresh_reset=true attempt=' ..
+    tostring(SV.EOTA.Attempt.Sequence))
+  GAME:EnterDungeon(
+    dungeon_id,
+    0,
+    0,
+    0,
+    RogueEssence.Data.GameProgress.DungeonStakes.Progress,
+    true,
+    false)
+end
+
+function Run.DebugStartAtFloor(dungeon_id, floor_index)
+  assert(_DIAG.DevMode == true,
+    'campaign floor jump is available only in developer mode')
+  assert(type(floor_index) == 'number' and math.type(floor_index) == 'integer' and
+    floor_index >= 0, 'campaign floor jump requires a non-negative integer')
+  local entry, members = assert_start_allowed(dungeon_id)
+  Recovery.BackupMainSave('debug_start_campaign_floor')
+  State.ResetShopRefreshCount()
+  Attempt.Start(dungeon_id)
+  local valid, validation_err = State.ValidateMeta(SV.EOTA.Meta)
+  assert(valid, validation_err)
+  GAME:GroundSave()
+  EOTA.ActiveCampaignDungeon = dungeon_id
+  PrintInfo('[EOTA] campaign_debug_start dungeon=' .. dungeon_id ..
+    ' floor=' .. tostring(floor_index) .. ' team=' ..
+    table.concat(members, ',') .. ' stakes=progress')
+  GAME:EnterDungeon(
+    dungeon_id,
+    0,
+    floor_index,
+    0,
+    RogueEssence.Data.GameProgress.DungeonStakes.Progress,
+    true,
+    false)
+end
+
+function Run.CompleteDungeon(dungeon_id)
+  local entry = Campaign.Get(dungeon_id)
+  assert(entry ~= nil, 'unknown completed campaign dungeon ' .. tostring(dungeon_id))
+  if entry.NextId ~= nil and not Campaign.IsUnlocked(entry.NextId) then
+    GAME:UnlockDungeon(entry.NextId)
+    PrintInfo('[EOTA] campaign_unlocked dungeon=' .. entry.NextId ..
+      ' reason=boss_clear predecessor=' .. dungeon_id)
+  end
+  PrintInfo('[EOTA] campaign_boss_cleared dungeon=' .. dungeon_id ..
+    ' settlement=pending_hub_reconcile final=' .. tostring(entry.Final == true))
+  return entry
+end
+
+function Run.FinishSegment(dungeon_id, result)
+  local entry = Campaign.Get(dungeon_id)
+  assert(entry ~= nil, 'unknown campaign exit ' .. tostring(dungeon_id))
+  local cleared = RogueEssence.Data.GameProgress.ResultType.Cleared
+  local victory = result == cleared
+  if victory then Run.CompleteDungeon(dungeon_id) end
+  local outcome = Attempt.Finish(result)
+
+  PrintInfo('[EOTA] campaign_finish dungeon=' .. dungeon_id ..
+    ' result=' .. tostring(result) ..
+    ' outcome=' .. outcome ..
+    ' native_progress=true loss_penalty=bidoof_item_recovery')
+  local probe_mode = _DIAG.DevMode == true and
+    System.Environment.GetEnvironmentVariable('EOTA_CAMPAIGN_RUNTIME_PROBE') or nil
+  local runtime_probe = probe_mode ~= nil and probe_mode ~= ''
+  GAME:EndDungeonRun(
+    result,
+    Run.HUB_ZONE,
+    -1,
+    Run.HUB_MAP,
+    0,
+    not runtime_probe,
+    victory,
+    dungeon_id)
+  GAME:EnterZone(Run.HUB_ZONE, -1, Run.HUB_MAP, 0)
+end
+
+return Run

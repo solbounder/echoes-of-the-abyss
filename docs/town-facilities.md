@@ -1,0 +1,41 @@
+# Echohaven facilities
+
+Quest `0.7.0` uses schema-v5 facility levels rather than a linear town rank.
+Every queued level costs one Expansion Token and completes after the next
+settled expedition. The oldest job completes first and its reveal is saved.
+
+| Facility | Levels | Current status |
+|---|---:|---|
+| Kecleon, Xatu | 3 each | implemented |
+| Storage, Bank | 4 each | implemented |
+| Electivire, Audino, Spinda | 1 each | implemented |
+| Bibarel (operator Bidoof) | 4 | implemented |
+| Noctowl, Klefki, Kirlia | 1 each | physical east-wing services implemented |
+| Croagunk, Combee, Makuhita | 3 each | implemented |
+| Porygon2 | 1 | implemented |
+
+Noctowl provides the expedition archive. Klefki appraises existing locked boxes
+through the native PMDO appraisal menu for 150 Poké. Kirlia exposes only normal
+PMDO evolution branches and requirements. None introduces relics or custom
+Roguelite combat rewards.
+
+Croagunk combines ordinary material recipes with PMDO's legal exclusive-item
+trade catalog. Levels 1–3 expose exclusive outputs of matching rarity; native
+rarity prices are 1,000/5,000/25,000 Poké, while ordinary recipes consume only
+their listed materials. Combee earns one random berry or Nectar harvest every
+8/6/4 completed dungeon floors and holds 1/2/3 harvests. Full gardens preserve
+overflow progress until space is claimed. Porygon2 changes slot-zero abilities
+only among the current form's legal alternatives for 7,500 Poké. Makuhita can
+raise a weaker roster member to the strongest roster level, capped at
+30/60/100 by facility level; each gained level costs `level² × 10` Poké and
+normal PMDO level-up move processing still runs.
+
+The first clear of each dungeon grants one Expansion Token; repeat clears do
+not. Timburr also sells tokens at 5k, 10k twice, 20k twice, 50k three times,
+100k five times, then 250k each. Bank level 3 enables confirmed wallet-then-bank
+payments.
+
+Core upgrade effects remain: Kecleon stock 4/6/8, Xatu pool expansion and a
+level-3 five-call batch, Storage 64/128/256/unlimited, Bank interest, Audino
+catch-up training, Bidoof recovery slots 1/2/4/8/unlimited, and ordinary Spinda
+food EXP.

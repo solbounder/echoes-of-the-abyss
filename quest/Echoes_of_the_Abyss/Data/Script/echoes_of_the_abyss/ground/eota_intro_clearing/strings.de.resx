@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="Intro_S0_A_001" xml:space="preserve"><value>Tief unter dem Nebel liegt ein Ort, den fast alle vergessen haben.</value></data>
+  <data name="Intro_S0_A_002" xml:space="preserve"><value>Dort warten Wege, Häuser und Stimmen. Ganz still. Aber nicht fort.</value></data>
+  <data name="Intro_S0_A_003" xml:space="preserve"><value>Manchmal schwappt eine Erinnerung nach oben wie eine Blase im Wasser.</value></data>
+  <data name="Intro_S0_A_004" xml:space="preserve"><value>Heute ist etwas anderes heraufgekommen.</value></data>
+  <data name="Intro_S0_A_005" xml:space="preserve"><value>Ein neues Pokémon. Allein auf einer Wiese.</value></data>
+  <data name="Intro_S0_B_001" xml:space="preserve"><value>He! Hallo? Bitte wach auf!</value></data>
+  <data name="Intro_S0_B_002" xml:space="preserve"><value>Oh! Du atmest. Puh. Ich hatte schon einen sehr schlechten Morgen befürchtet.</value></data>
+  <data name="Intro_S0_B_003" xml:space="preserve"><value>Kannst du aufstehen? Langsam. Der Boden läuft nicht weg.</value></data>
+  <data name="Intro_S0_B_Question" xml:space="preserve"><value>Wie reagierst du?</value></data>
+  <data name="Intro_S0_B_Answer_1" xml:space="preserve"><value>Wo bin ich?</value></data>
+  <data name="Intro_S0_B_Answer_2" xml:space="preserve"><value>Wer bist du?</value></data>
+  <data name="Intro_S0_B_Answer_3" xml:space="preserve"><value>Schweigen</value></data>
+  <data name="Intro_S0_B_Reply_1" xml:space="preserve"><value>Auf einer Lichtung hinter Echohafen. Keine Sorge, ich kenne den Rückweg.</value></data>
+  <data name="Intro_S0_B_Reply_2" xml:space="preserve"><value>Ich bin Celebi. Ich wohne gleich in Echohafen und finde normalerweise keine Pokémon im Gras.</value></data>
+  <data name="Intro_S0_B_Reply_3" xml:space="preserve"><value>Okay. Dann schweigen wir kurz zusammen. Das kann ich auch. Ungefähr drei Sekunden.</value></data>
+  <data name="Intro_S0_B_004" xml:space="preserve"><value>Du musst jetzt gar nichts erklären. Erst einmal bringen wir dich an einen sicheren Ort.</value></data>
+  <data name="Intro_S0_B_005" xml:space="preserve"><value>In Echohafen gibt es Wasser, Essen und Plaudagei. Plaudagei hat für wirklich alles ein Formular.</value></data>
+  <data name="Intro_S0_B_006" xml:space="preserve"><value>Komm mit! Ich zeige dir den Weg. Und falls deine Beine wackeln, gehen wir eben langsam.</value></data>
+</root>
