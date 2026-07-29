@@ -1,0 +1,33 @@
+name: Bug report
+description: Report a reproducible EOTA playtest problem
+title: "[Bug] "
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: Please remove personal save data before attaching files or logs.
+  - type: input
+    id: version
+    attributes:
+      label: EOTA and PMDO versions
+      placeholder: EOTA 0.7.0 / PMDO 0.8.12 / Windows 11 x64
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected result
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual result and error text
+    validations:
+      required: true

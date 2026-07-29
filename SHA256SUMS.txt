@@ -1,0 +1,2 @@
+97bbb6ea472ac4e5b4a34f506e19d47ca65c429999157067ea059b32db102d08  Echoes-of-the-Abyss-0.8.0-PMDO-0.8.12-windows-x64.zip
+2b98238673b31faccd0b296096bf9e78a1c08f67282336da08d54af8a7c2df8c  Echoes-of-the-Abyss-0.8.0-quest-source.zip

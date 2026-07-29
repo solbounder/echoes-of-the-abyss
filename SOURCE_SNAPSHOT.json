@@ -1,0 +1,18 @@
+{
+    "format":  1,
+    "publicTag":  "v0.8.0",
+    "privateSourceCommit":  "b20992654f0237882436d0e0222039537fb5bb04",
+    "questTree":  "a3336aae4c6f31fc92538648bc31f878e23fbea7",
+    "runtimePatchHead":  "422ea2d5f73da40d100d8141aafe80711e7ae7d4",
+    "runtimePatchTree":  "1777851c826435cca591170679261eda32d9f40f",
+    "packages":  [
+                     {
+                         "name":  "Echoes-of-the-Abyss-0.8.0-PMDO-0.8.12-windows-x64.zip",
+                         "sha256":  "97BBB6EA472AC4E5B4A34F506E19D47CA65C429999157067EA059B32DB102D08"
+                     },
+                     {
+                         "name":  "Echoes-of-the-Abyss-0.8.0-quest-source.zip",
+                         "sha256":  "2B98238673B31FACCD0B296096BF9E78A1C08F67282336DA08D54AF8A7C2DF8C"
+                     }
+                 ]
+}

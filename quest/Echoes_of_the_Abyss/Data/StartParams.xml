@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <StartChars>
+    <StartChar>
+      <Species>riolu</Species>
+      <Form>0</Form>
+      <Skin>normal</Skin>
+      <Gender>Male</Gender>
+      <Name>Riolu</Name>
+    </StartChar>
+  </StartChars>
+  <StartTeams>
+    <StartTeam>Echoes</StartTeam>
+  </StartTeams>
+  <StartLevel>5</StartLevel>
+  <MaxLevel>100</MaxLevel>
+  <StartPersonality>5</StartPersonality>
+  <DefaultZone>eota_echohaven</DefaultZone>
+  <DefaultRank>none</DefaultRank>
+  <DefaultSkin>normal</DefaultSkin>
+  <DefaultAI>stick_together</DefaultAI>
+  <DefaultTile>none</DefaultTile>
+  <DefaultElement>none</DefaultElement>
+  <DefaultMapStatus>clear</DefaultMapStatus>
+  <DefaultIntrinsic>none</DefaultIntrinsic>
+  <DefaultSkill>attack</DefaultSkill>
+  <DefaultMonster>missingno</DefaultMonster>
+  <StartMap>
+    <Zone>eota_echohaven</Zone>
+    <Segment>-1</Segment>
+    <ID>0</ID>
+    <Entry>0</Entry>
+  </StartMap>
+  <GenFloor>floor</GenFloor>
+  <GenWall>wall</GenWall>
+  <GenUnbreakable>unbreakable</GenUnbreakable>
+</root>

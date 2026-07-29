@@ -1,0 +1,27 @@
+name: Playtest feedback
+description: Share balanced feedback about the public playtest
+title: "[Feedback] "
+labels: [playtest]
+body:
+  - type: input
+    id: progress
+    attributes:
+      label: Furthest dungeon or story point reached
+    validations:
+      required: true
+  - type: textarea
+    id: worked
+    attributes:
+      label: What worked well?
+    validations:
+      required: true
+  - type: textarea
+    id: improve
+    attributes:
+      label: What should be improved?
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: Optional balance, dialogue, or accessibility notes
