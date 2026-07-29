@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Header>
+  <Name>Echoes of the Abyss</Name>
+  <Author>solbounder</Author>
+  <Description>A persistent PMD campaign through Echohaven and the Abyss.</Description>
+  <Namespace>echoes_of_the_abyss</Namespace>
+  <UUID>2C2D73F1-7350-4F53-9016-77E03ED4768F</UUID>
+  <Version>0.8.1</Version>
+  <GameVersion>0.8.12.0</GameVersion>
+  <ModType>Quest</ModType>
+  <Relationships />
+</Header>

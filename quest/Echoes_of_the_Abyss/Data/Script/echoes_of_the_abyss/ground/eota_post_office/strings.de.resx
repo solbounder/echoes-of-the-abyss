@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="Pelipper_Clerk_Dialogue" xml:space="preserve"><value>Willkommen in Echohafens Pelipper Station! Wir ordnen erst die alten Routenbücher, bevor der Fernpostdienst wieder starten kann.</value></data>
+  <data name="Pelipper_Courier_Dialogue" xml:space="preserve"><value>Der Seewind meint es heute gut mit uns. Sobald die äußeren Routen sicher sind, fliegen auch diese Postsäcke wieder!</value></data>
+  <data name="CampaignPhase_Pelipper_Clerk_1" xml:space="preserve"><value>Drei sichere Wege bedeuten drei Stapel neuer Routenmeldungen. Endlich gute Büroarbeit!</value></data>
+  <data name="CampaignPhase_Pelipper_Clerk_2" xml:space="preserve"><value>Die Winterroute steht wieder im Buch. Diesmal schreibe ich auch jede Heimkehr hinein.</value></data>
+  <data name="CampaignPhase_Pelipper_Clerk_3" xml:space="preserve"><value>Die alten Register haben Lücken. Unsere neuen bekommen keine.</value></data>
+  <data name="CampaignPhase_Pelipper_Clerk_4" xml:space="preserve"><value>Heute ist die erste Ferntaube seit Jahren gelandet. Bald wird aus Hoffnung wieder ein Fahrplan.</value></data>
+  <data name="CampaignPhase_Pelipper_Courier_1" xml:space="preserve"><value>Der Wind trägt schon wieder Namen aus drei Richtungen heran.</value></data>
+  <data name="CampaignPhase_Pelipper_Courier_2" xml:space="preserve"><value>Über dem Schnee ist die Luft klar. Eine gute Route für vorsichtige Flügel.</value></data>
+  <data name="CampaignPhase_Pelipper_Courier_3" xml:space="preserve"><value>Manche Briefe reisen länger als ihre Schreiber. Wir bringen trotzdem jeden an.</value></data>
+  <data name="CampaignPhase_Pelipper_Courier_4" xml:space="preserve"><value>Der Grund summt und der Himmel antwortet. Die Postsäcke fliegen wieder.</value></data>
+</root>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="TeamHouse_Welcome" xml:space="preserve"><value>Willkommen! In der Reserve wählst du ein bis vier aktive Mitglieder, den Anführer, Reihenfolge, Spitznamen und Zusammenfassungen.</value></data>
+  <data name="TeamHouse_Saved" xml:space="preserve"><value>Eingetragen und bereit! Dein Anführer wartet bereits draußen.</value></data>
+  <data name="TeamBoard_Welcome" xml:space="preserve"><value>Auf der Teamtafel stehen alle Gefährten, die gerade in der Reserve rasten.</value></data>
+  <data name="TeamBoard_Saved" xml:space="preserve"><value>Das neue Expeditionsteam hängt jetzt an der Tafel.</value></data>
+</root>

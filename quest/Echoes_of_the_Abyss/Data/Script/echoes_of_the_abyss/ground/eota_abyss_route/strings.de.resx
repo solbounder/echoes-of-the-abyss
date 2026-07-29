@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="Abyss_Menu_Title" xml:space="preserve"><value>Abstieg wählen</value></data>
+  <data name="Abyss_List_Entry" xml:space="preserve"><value>{0}  Lv. {1}{2}{3}</value></data>
+  <data name="Abyss_Challenge_Tag" xml:space="preserve"><value> [Prüfung]</value></data>
+  <data name="Abyss_Completed_Tag" xml:space="preserve"><value> [Gemeistert]</value></data>
+  <data name="Abyss_Type_Main" xml:space="preserve"><value>Hauptroute</value></data>
+  <data name="Abyss_Type_Secret" xml:space="preserve"><value>Geheimroute</value></data>
+  <data name="Abyss_Status_Open" xml:space="preserve"><value>Offen</value></data>
+  <data name="Abyss_Status_Complete" xml:space="preserve"><value>Gemeistert</value></data>
+  <data name="Abyss_Summary_Meta" xml:space="preserve"><value>{0} · Tiefe {3} · Lv. {1} · {2}</value></data>
+  <data name="Abyss_Lore_Depth_1" xml:space="preserve"><value>Frische Wurzeln klammern sich an den Saum, wo der Abgrund erstmals den lebenden Wald berührt.</value></data>
+  <data name="Abyss_Lore_Depth_2" xml:space="preserve"><value>Gebrochene Grate und windgeformte Klippen bilden den ersten echten Abstieg.</value></data>
+  <data name="Abyss_Lore_Depth_3" xml:space="preserve"><value>Erzadern tragen den Puls ferner Gewitter durch das Gestein.</value></data>
+  <data name="Abyss_Lore_Depth_4" xml:space="preserve"><value>Nebel, Schnee und alte Schatten verbergen Wege, die nie stillstehen.</value></data>
+  <data name="Abyss_Lore_Depth_5" xml:space="preserve"><value>Die Bruchzone prüft erfahrene Teams mit feindlichem Gelände und Hinterhalten.</value></data>
+  <data name="Abyss_Lore_Depth_6" xml:space="preserve"><value>Alte Ruinen erinnern sich an Himmel und Gärten, die nicht mehr existieren.</value></data>
+  <data name="Abyss_Lore_Depth_7" xml:space="preserve"><value>Am Grund bewachen Hitze und drachenhafte Echos das älteste Geheimnis des Abgrunds.</value></data>
+  <data name="Abyss_Boss_Unknown" xml:space="preserve"><value>Boss: unbekannt. Erreiche den Wächter einmal, um ihn zu erfassen.</value></data>
+  <data name="Abyss_Boss_Known" xml:space="preserve"><value>Bekannter Boss: {0}</value></data>
+  <data name="Abyss_Controls" xml:space="preserve"><value>Bestätigen: Abstieg · Abbrechen: zurück</value></data>
+  <data name="Abyss_Confirm" xml:space="preserve"><value>Nach {0} hinabsteigen?\nEmpfohlenes Level: {1}\nAktive Mitglieder: {2}\nBergungskapazität: {3}\n\n{4}</value></data>
+  <data name="Abyss_Recovery_Unlimited" xml:space="preserve"><value>Unbegrenzt</value></data>
+  <data name="Abyss_Rule_None" xml:space="preserve"><value>Keine Eintrittsbeschränkungen.</value></data>
+  <data name="Abyss_Rule_Level" xml:space="preserve"><value>Das Level wird vorübergehend auf {0} begrenzt.</value></data>
+  <data name="Abyss_Rule_Skills" xml:space="preserve"><value>Attacken werden vorübergehend an dieses Level angepasst.</value></data>
+  <data name="Abyss_Rule_Solo" xml:space="preserve"><value>Nur der Anführer darf eintreten.</value></data>
+  <data name="Abyss_Rule_Team" xml:space="preserve"><value>Höchstens {0} Pokémon dürfen eintreten.</value></data>
+  <data name="Abyss_Rule_Money" xml:space="preserve"><value>Mitgeführtes Geld wird vor dem Eintritt eingelagert.</value></data>
+  <data name="Abyss_Rule_No_Items" xml:space="preserve"><value>Keine mitgebrachten Items.</value></data>
+  <data name="Abyss_Rule_No_Items_Treasure" xml:space="preserve"><value>Keine normalen Items; Schatzitems sind ausgenommen.</value></data>
+  <data name="Abyss_Rule_Items" xml:space="preserve"><value>Höchstens {0} mitgebrachte Items.</value></data>
+  <data name="Abyss_Rule_Items_Treasure" xml:space="preserve"><value>Höchstens {0} normale Items; Schatzitems sind ausgenommen.</value></data>
+</root>
