@@ -1,0 +1,31 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+  </PropertyGroup>
+
+  <Target Name="ValidatePinnedNLua" BeforeTargets="ResolveReferences">
+    <Error Condition="'$(PMDOUpstreamRoot)' == ''"
+           Text="Set PMDOUpstreamRoot to the pinned PMDODump checkout." />
+    <Error Condition="!Exists('$(PMDOUpstreamRoot)\PMDC\RogueEssence\NLua\lib\Release\net6.0\NLua.dll')"
+           Text="Pinned NLua output is missing. Run tools/Build-Upstream.ps1 first." />
+    <Error Condition="!Exists('$(PMDOUpstreamRoot)\PMDC\PMDC\runtimes\win-x64\native\lua54.dll')"
+           Text="Pinned win-x64 lua54.dll is missing." />
+  </Target>
+
+  <ItemGroup>
+    <Reference Include="NLua">
+      <HintPath>$(PMDOUpstreamRoot)\PMDC\RogueEssence\NLua\lib\Release\net6.0\NLua.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
+    <Reference Include="KeraLua">
+      <HintPath>$(PMDOUpstreamRoot)\PMDC\RogueEssence\NLua\lib\Release\net6.0\KeraLua.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
+    <None Include="$(PMDOUpstreamRoot)\PMDC\PMDC\runtimes\win-x64\native\lua54.dll"
+          Link="lua54.dll" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>
