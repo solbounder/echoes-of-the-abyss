@@ -971,29 +971,44 @@ local function present_item_recovery()
   if report == nil then return false end
   EOTA.PendingItemRecoveryReport = nil
   if report.TotalDroppable < 1 then return false end
-  UI:ResetSpeaker(false)
-  if report.LostCount > 0 then
-    UI:WaitShowDialogue(STRINGS:Format(
-      STRINGS.MapStrings['Recovery_Report_Lost'],
-      tostring(report.RetainedCount), tostring(report.TotalDroppable),
-      tostring(report.LostCount)))
+  local smoke_token = _DIAG.DevMode == true and
+    System.Environment.GetEnvironmentVariable('EOTA_SMOKE_TOKEN') or nil
+  if smoke_token ~= nil and smoke_token ~= '' then
+    PrintInfo('[EOTA] recovery_report_presented retained=' ..
+      tostring(report.RetainedCount) .. ' total=' ..
+      tostring(report.TotalDroppable) .. ' lost=' ..
+      tostring(report.LostCount) .. ' visible=false automated=true')
   else
-    UI:WaitShowDialogue(STRINGS:Format(
-      STRINGS.MapStrings['Recovery_Report_All'],
-      tostring(report.RetainedCount)))
+    UI:ResetSpeaker(false)
+    if report.LostCount > 0 then
+      UI:WaitShowDialogue(STRINGS:Format(
+        STRINGS.MapStrings['Recovery_Report_Lost'],
+        tostring(report.RetainedCount), tostring(report.TotalDroppable),
+        tostring(report.LostCount)))
+    else
+      UI:WaitShowDialogue(STRINGS:Format(
+        STRINGS.MapStrings['Recovery_Report_All'],
+        tostring(report.RetainedCount)))
+    end
   end
   return true
 end
 
 local function present_first_defeat_help()
   if SV.EOTA.Meta.FirstDefeatHelpPending ~= true then return false end
-  Dialogue.SetSpeaker('celebi', 'concerned')
-  UI:WaitShowDialogue(STRINGS:Format(
-    STRINGS.MapStrings['First_Defeat_Celebi_Intro']))
-  Dialogue.SetSpeaker('celebi', 'warm')
-  SOUND:PlayFanfare('Fanfare/Treasure')
-  UI:WaitShowDialogue(STRINGS:Format(
-    STRINGS.MapStrings['First_Defeat_Celebi_Gift']))
+  local smoke_token = _DIAG.DevMode == true and
+    System.Environment.GetEnvironmentVariable('EOTA_SMOKE_TOKEN') or nil
+  if smoke_token ~= nil and smoke_token ~= '' then
+    PrintInfo('[EOTA] first_defeat_help_presented visible=false automated=true')
+  else
+    Dialogue.SetSpeaker('celebi', 'concerned')
+    UI:WaitShowDialogue(STRINGS:Format(
+      STRINGS.MapStrings['First_Defeat_Celebi_Intro']))
+    Dialogue.SetSpeaker('celebi', 'warm')
+    SOUND:PlayFanfare('Fanfare/Treasure')
+    UI:WaitShowDialogue(STRINGS:Format(
+      STRINGS.MapStrings['First_Defeat_Celebi_Gift']))
+  end
   SV.EOTA.Meta.FirstDefeatHelpPending = false
   GAME:GroundSave()
   return true
@@ -1052,11 +1067,11 @@ local function start_campaign_runtime_probe()
     Attempt.Start('eota_guildmaster_trail')
     EOTA.ActiveCampaignDungeon = 'eota_guildmaster_trail'
     -- BeginGame spends several minutes deserializing every generated D13
-    -- floor before honoring a debug floor jump.  ContinueDungeon is PMDC's
-    -- native current-adventure map transition and loads the requested final
-    -- map directly; the real D13 zone, boss map and production story
-    -- selection still execute without a carrier or probe-only override.
-    GAME:ContinueDungeon('eota_guildmaster_trail', 0, 30, 0)
+    -- floor before honoring a debug floor jump. ContinueDungeon is PMDC's
+    -- native current-adventure map transition and loads terminal floor 129
+    -- directly; the real D13 zone, boss map and production story selection
+    -- still execute without a carrier or probe-only override.
+    GAME:ContinueDungeon('eota_guildmaster_trail', 0, 129, 0)
   elseif mode == 'death' or mode == 'abandon' or mode == 'side_abandon' then
     -- Isolated runtime evidence for native Progress merging and interest.
     SV.EOTA.Meta.FacilityLevels.Bank = 3
@@ -1097,9 +1112,9 @@ local function start_campaign_runtime_probe()
   elseif mode == 'floor' then
     EOTA.Debug.StartDungeon('eota_bramble_woods')
   else
-    -- Bramble Woods segment 0 contains seven generated floors followed by
-    -- its authored boss_beehive map at zero-based index 7.
-    EOTA.Debug.StartDungeonFloor('eota_bramble_woods', 7)
+    -- Bramble Woods segment 0 contains nine generated floors followed by
+    -- its authored boss_beehive map at zero-based index 9.
+    EOTA.Debug.StartDungeonFloor('eota_bramble_woods', 9)
   end
   return true
 end

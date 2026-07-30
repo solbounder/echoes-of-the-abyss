@@ -12,7 +12,9 @@ package.loaded['echoes_of_the_abyss.campaign'] = {
   Get = function(id)
     if id == D7.Id then return D7 end
     if id == D13.Id then return D13 end
-  end
+  end,
+  MarkBossEncountered = function() end,
+  ResolveBossLevel = function(entry) return entry.Level end
 }
 package.loaded['echoes_of_the_abyss.dialogue'] = {
   SetSpeaker = function() EOTA.SpeakerActive = true end
@@ -299,6 +301,17 @@ SV.EOTA.Attempt.DungeonId = D13.Id
 local repeat_map = new_map(D13, false)
 assert(Boss.PrepareMap(D13.BossMap, repeat_map) == true and
   #repeat_map.MapEffect.OnMapStarts.Priorities == 3)
+cases = cases + 1
+
+-- Direct static-map transitions may expose an empty AssetName even though the
+-- transition supplied the correct map name.
+fresh(true)
+SV.EOTA.Attempt.DungeonId = D13.Id
+local direct_map = new_map(D13, false)
+direct_map.AssetName = ''
+assert(Boss.PrepareMap(D13.BossMap, direct_map) == true)
+assert(EOTA.CampaignBossState ~= nil and
+  EOTA.CampaignBossState.ZoneId == D13.Id)
 cases = cases + 1
 
 EOTA_MODULE_HARNESS_RESULT_JSON = '{' ..

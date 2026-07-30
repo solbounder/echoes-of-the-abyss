@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.8.7 - 2026-07-25
+## 0.8.7 - 2026-07-30
 
 - Xatu's Resonance Call is now presented as a staged in-engine ritual instead
   of a single dialogue line. The player is drawn into a chamber where a ring of

@@ -12,7 +12,10 @@ local function current_entry(map_name, map)
   if _ZONE == nil then return nil end
   local entry = Campaign.Get(tostring(_ZONE.CurrentZoneID))
   if entry == nil or map == nil then return nil end
-  local asset = tostring(map.AssetName or map_name)
+  local asset = tostring(map.AssetName or '')
+  if asset == '' then
+    asset = tostring(map_name or '')
+  end
   if asset ~= entry.BossMap then return nil end
   return entry
 end

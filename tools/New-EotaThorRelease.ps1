@@ -26,9 +26,9 @@ $runtimeGame = Join-Path $android `
 $androidVersion = [string]$project.Project.PropertyGroup.ApplicationDisplayVersion
 $versionCode = [string]$project.Project.PropertyGroup.ApplicationVersion
 $questVersion = [string]$mod.Header.Version
-if ($androidVersion -cne '0.1.11' -or $versionCode -cne '12' -or
+if ($androidVersion -cne '0.1.12' -or $versionCode -cne '13' -or
     $questVersion -cne '0.8.7') {
-    throw "Release must use Android 0.1.11/12 and Quest 0.8.7."
+    throw "Release must use Android 0.1.12/13 and Quest 0.8.7."
 }
 if (-not (Test-Path -LiteralPath $apkPath) -or
     ([IO.File]::ReadAllText($runtimeGame)).IndexOf(
@@ -81,7 +81,7 @@ ECHOES OF THE ABYSS - ANDROID THOR RELEASE
 
 This final combined release contains:
 
-  Android player: 0.1.11 (versionCode 12)
+  Android player: 0.1.12 (versionCode 13)
   Quest:           0.8.7
   EOTA runtime:    contract 3
 
@@ -91,7 +91,7 @@ Epic/Mythic hard pity, and rarity-scaled reveal presentation. It also retains
 the DX-style Rainbow/DX Gummi and Special Skill system and prior playtest fixes.
 
 1. Extract this ZIP on the Thor.
-2. Install PMDO-Android-Player-v0.1.11.apk over the existing app.
+2. Install PMDO-Android-Player-v0.1.12.apk over the existing app.
    Do not uninstall the app.
 3. In the launcher import the Echoes_of_the_Abyss folder or ZIP content as
    the Quest replacement.

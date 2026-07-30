@@ -161,6 +161,6 @@ if ($baseHashBefore -ne (Get-OptionalHash $baseSave)) {
     CurrentSentinel = $true
     ThirdRestartReadOnly = $true
     BaseSaveUnchanged = $true
-    SchemaVersion = 7
+    SchemaVersion = 11
     Passed = $true
 }

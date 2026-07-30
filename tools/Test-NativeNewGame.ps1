@@ -115,7 +115,7 @@ if ($baseHashBefore -ne (Get-OptionalHash $baseSave)) {
     Entry = 'TopMenu.TOP_NEW'
     DebugBootstrapUsed = $false
     StartZone = 'eota_echohaven'
-    SchemaVersion = 7
+    SchemaVersion = 11
     StarterSelection = 'Phantump selected; active=1; Assembly=0'
     IntroRendered = $true
     QuestSaveCreated = $true

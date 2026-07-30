@@ -16,13 +16,13 @@ $android = (Resolve-Path -LiteralPath $AndroidRoot).Path
 $quest = (Resolve-Path -LiteralPath $QuestRoot).Path
 $apkSource = Join-Path $android `
     'src\PMDO.Android\bin\Release\net10.0-android\android-arm64\io.github.solbounder.pmdoandroid-Signed.apk'
-$apkName = 'PMDO-Android-Player-v0.1.11.apk'
+$apkName = 'PMDO-Android-Player-v0.1.12.apk'
 [xml]$project = [IO.File]::ReadAllText((Join-Path $android 'src\PMDO.Android\PMDO.Android.csproj'))
 [xml]$mod = [IO.File]::ReadAllText((Join-Path $quest 'Mod.xml'))
-if ([string]$project.Project.PropertyGroup.ApplicationDisplayVersion -cne '0.1.11' -or
-    [string]$project.Project.PropertyGroup.ApplicationVersion -cne '12' -or
+if ([string]$project.Project.PropertyGroup.ApplicationDisplayVersion -cne '0.1.12' -or
+    [string]$project.Project.PropertyGroup.ApplicationVersion -cne '13' -or
     [string]$mod.Header.Version -cne '0.8.7') {
-    throw 'Thor release sources do not match Android 0.1.11/12 and Quest 0.8.7.'
+    throw 'Thor release sources do not match Android 0.1.12/13 and Quest 0.8.7.'
 }
 $source = @{}
 foreach ($file in @(Get-ChildItem -LiteralPath $quest -Recurse -File)) {
@@ -98,7 +98,7 @@ try {
             $reader.Dispose()
             $guideStream.Dispose()
         }
-        if (-not $guide.Contains('Android player: 0.1.11') -or
+        if (-not $guide.Contains('Android player: 0.1.12') -or
             -not $guide.Contains('Quest:           0.8.7') -or
             -not $guide.Contains('EOTA runtime:    contract 3') -or
             -not $guide.Contains(
@@ -123,7 +123,7 @@ try {
     Package = $packagePath
     Entries = $expectedCount
     SHA256 = (Get-FileHash $packagePath -Algorithm SHA256).Hash
-    AndroidVersion = '0.1.11'
+    AndroidVersion = '0.1.12'
     QuestVersion = '0.8.7'
     RuntimeContract = 3
     Passed = $true

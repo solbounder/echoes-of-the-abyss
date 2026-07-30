@@ -19,7 +19,7 @@ $actionNames = @(
     'Timburr_Site', 'Bank_Service', 'Storage_Service', 'Training_Service',
     'Audino_Service', 'Cafe_Service', 'Bidoof_Service', 'Noctowl_Service',
     'Klefki_Service', 'Kirlia_Service', 'Croagunk_Service', 'Combee_Service',
-    'Porygon2_Service', 'Makuhita_Service'
+    'Porygon2_Service', 'Makuhita_Service', 'Noctowl_Board'
 )
 $expectedCallbacks = 'callbacks=' + (($actionNames | ForEach-Object { "${_}:1" }) -join ',')
 
@@ -145,9 +145,9 @@ try {
         }
         $Matches[1]
     })
-    if ($stationRecords.Count -ne 19 -or
+    if ($stationRecords.Count -ne 20 -or
         @(Compare-Object -ReferenceObject $actionNames -DifferenceObject $stationNames).Count -ne 0) {
-        throw 'Physical station evidence does not cover the nineteen canonical services exactly once.'
+        throw 'Physical station evidence does not cover the twenty canonical interactions exactly once.'
     }
     $boundaryNames = @(
         'west', 'east', 'north', 'south',
@@ -205,9 +205,9 @@ if ($baseHashBefore -ne (Get-OptionalHash $baseSave)) {
 # is covered through the exact GroundMap collision grid, a conservative 16x16
 # eight-direction floodfill, and the engine's actual ProcessObjectInteract path.
 [pscustomobject]@{
-    ReachableStations = 19
-    EngineActionCallbackEntries = 19
-    RegisteredCallbacks = 37
+    ReachableStations = 20
+    EngineActionCallbackEntries = 20
+    RegisteredCallbacks = 38
     ExpeditionExits = 3
     OwnerNpcCallbacks = 13
     BoundaryApproaches = 8

@@ -226,7 +226,28 @@ local function build_collision_contract(map)
   }
 end
 
-local function interaction_candidate(contract, object)
+local function front_uniquely_selects(map, focused, expected, pixel_x, pixel_y,
+    direction_x, direction_y)
+  local front = RogueElements.Rect(
+    pixel_x + direction_x, pixel_y + direction_y,
+    ACTOR_SIZE, ACTOR_SIZE)
+  local action_targets = 0
+  for obstacle in luanet.each(map:Find(front)) do
+    if LUA_ENGINE:TypeOf(obstacle) == luanet.ctype(GroundObjectType) and
+        obstacle.EntEnabled and obstacle.TriggerType == TriggerType.Action then
+      action_targets = action_targets + 1
+      if obstacle.EntName ~= expected then return false end
+    elseif LUA_ENGINE:TypeOf(obstacle) == luanet.ctype(GroundCharType) and
+        obstacle ~= focused and obstacle.EntEnabled and
+        (obstacle.TriggerType ~= TriggerType.None or
+          obstacle:HasScriptEvent(LuaEventType.Action)) then
+      return false
+    end
+  end
+  return action_targets == 1
+end
+
+local function interaction_candidate(contract, map, focused, object)
   local bounds = object.Bounds
   local best = nil
   for _, node in ipairs(contract.Nodes) do
@@ -264,7 +285,10 @@ local function interaction_candidate(contract, object)
       direction_y = -1
       pixel_y = object_bottom
     end
-    if direction ~= nil and (best == nil or node.Distance < best.Distance) then
+    if direction ~= nil and
+        front_uniquely_selects(map, focused, object.EntName,
+          pixel_x, pixel_y, direction_x, direction_y) and
+        (best == nil or node.Distance < best.Distance) then
       best = { X = node.X, Y = node.Y, Distance = node.Distance,
         PixelX = pixel_x, PixelY = pixel_y,
         Direction = direction, DirectionX = direction_x, DirectionY = direction_y }
@@ -392,11 +416,16 @@ function Probe.Run(map)
     boundary_details)
   local original_loc = focused.MapLoc
   local original_dir = focused.CharDir
+  local noctowl_board = map:FindObject('Noctowl_Board')
+  local noctowl_board_enabled = noctowl_board.EntEnabled
+  -- The mission board is hidden until the archive reaches tier 1.  Exercise
+  -- its physical callback independently of a fresh test save's facility tier.
+  noctowl_board.EntEnabled = true
   local station_entries = {}
   running = true
   for _, name in ipairs(ACTIONS) do
     local object = map:FindObject(name)
-    local candidate = interaction_candidate(contract, object)
+    local candidate = interaction_candidate(contract, map, focused, object)
     assert(candidate ~= nil,
       'no reachable 16x16 interaction footprint for ' .. name)
     focused:SetMapLoc(RogueElements.Loc(
@@ -417,6 +446,7 @@ function Probe.Run(map)
   running = false
   focused:SetMapLoc(original_loc)
   focused.CharDir = original_dir
+  noctowl_board.EntEnabled = noctowl_board_enabled
 
   local total = 0
   local callback_entries = {}

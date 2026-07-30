@@ -119,8 +119,9 @@ function Invoke-CampaignClient(
                     $outcome = if ($Mode.EndsWith('abandon', [StringComparison]::Ordinal)) {
                         'abandon'
                     } else { 'death' }
-                    $expectedPrefix = "[EOTA] campaign_runtime_probe mode=$Mode outcome=$outcome money=1234 bank=10200 exp=123 recovered=loot_nugget"
-                    $expectedSuffix = ' recovery_slots=1 victories=0 expansion_tokens=0 successor=false construction=storage1 attempt_settled=true'
+                    $money = if ($outcome -eq 'death') { 1734 } else { 1234 }
+                    $expectedPrefix = "[EOTA] campaign_runtime_probe mode=$Mode outcome=$outcome money=$money bank=10200 exp=123 recovered=berry_oran,loot_nugget"
+                    $expectedSuffix = ' recovery_slots=2 victories=0 expansion_tokens=0 successor=false construction=storage1 attempt_settled=true'
                     if ($Mode -eq 'side_abandon') { $expectedSuffix += ' segment=1' }
                     if ($value.StartsWith($expectedPrefix, [StringComparison]::Ordinal) -and
                         $value.EndsWith($expectedSuffix, [StringComparison]::Ordinal)) {
@@ -222,7 +223,7 @@ if ($baseHashBefore -ne (Get-OptionalHash $baseSave)) {
     AbandonRestartVerification = $abandonRestartResult
     SideSegmentAbandonProgress = $sideAbandonResult
     SideSegmentAbandonRestartVerification = $sideAbandonRestartResult
-    RetainedProgress = 'wallet, bank interest, EXP, one highest-value item slot'
+    RetainedProgress = 'wallet, bank interest, EXP, two highest-value item slots'
     LossUnlocksSuccessor = $false
     LossAwardsExpansionToken = $false
     LossCompletesPaidConstruction = $true

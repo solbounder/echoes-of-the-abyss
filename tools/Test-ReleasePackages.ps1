@@ -11,6 +11,9 @@ Add-Type -AssemblyName System.IO.Compression
 Add-Type -AssemblyName System.IO.Compression.FileSystem
 $repoRoot = Split-Path -Parent $PSScriptRoot
 $newPackages = Join-Path $PSScriptRoot 'New-ReleasePackages.ps1'
+$patchManifest = Get-Content -LiteralPath (
+    Join-Path $repoRoot 'patches\rogueessence\series.json') -Raw |
+    ConvertFrom-Json
 if (-not (Test-Path -LiteralPath $RuntimeExecutable -PathType Leaf)) { throw "Runtime executable does not exist: $RuntimeExecutable" }
 $temp = Join-Path ([IO.Path]::GetTempPath()) ("eota-release-test-" + [guid]::NewGuid())
 try {
@@ -81,7 +84,10 @@ try {
     if ($manifest.format -ne 2 -or $manifest.sourceCommit -cne $SourceCommit -or $manifest.publicTag -cne "v$version") { throw 'Overlay source/tag identity is wrong.' }
     if ($manifest.questTree -cne (& git -C $repoRoot rev-parse "$SourceCommit`:quest/Echoes_of_the_Abyss").Trim()) { throw 'Overlay Quest tree identity is wrong.' }
     if ($manifest.runtimeSha256 -cne (Get-FileHash -LiteralPath $RuntimeExecutable -Algorithm SHA256).Hash) { throw 'Overlay runtime hash does not match manifest.' }
-    if ($manifest.runtimeContract -ne 3 -or $manifest.runtimePatchHead -cne '98ade2173e9a91fa53a74577975911f3ffc8809b') { throw 'Overlay runtime contract or patch identity is wrong.' }
+    if ($manifest.runtimeContract -ne 3 -or
+        $manifest.runtimePatchHead -cne [string]$patchManifest.ExpectedHead) {
+        throw 'Overlay runtime contract or patch identity is wrong.'
+    }
     $attestation = Get-Content -LiteralPath (Join-Path $overlayExtract 'EOTA-Licenses\Runtime\EOTA-runtime-attestation.json') -Raw -Encoding UTF8 | ConvertFrom-Json
     if ($attestation.dependencyArchiveLockSha256 -cne '7BD25D4272EBE7E63AA3A9230C833C7C8C4E5505DD441F4B29BB3F66F717416E') { throw 'NuGet archive graph lock is wrong.' }
     foreach ($package in @($attestation.packages)) {

@@ -145,7 +145,7 @@ try {
         }
         $thorArchive = [IO.Compression.ZipFile]::OpenRead((Join-Path $releaseRoot $thorName))
         try {
-            if ($null -eq $thorArchive.GetEntry('PMDO-Android-Player-v0.1.11.apk') -or
+            if ($null -eq $thorArchive.GetEntry('PMDO-Android-Player-v0.1.12.apk') -or
                 $null -eq $thorArchive.GetEntry('ANDROID-THOR-RELEASE.txt')) {
                 throw 'Android Thor package is missing its final player APK or release instructions.'
             }

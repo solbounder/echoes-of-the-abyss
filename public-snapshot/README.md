@@ -5,8 +5,8 @@ on ARM64 Android 13+.
 
 ## Spielen (Deutsch)
 
-1. Installiere oder aktualisiere den PMDO Android Player auf `v0.1.11`.
-2. Lade im [GitHub Release v0.8.7](https://github.com/solbounder/pmd-echoes-of-the-abyss/releases/tag/v0.8.7)
+1. Installiere oder aktualisiere den PMDO Android Player auf `v0.1.12`.
+2. Lade im [GitHub Release v0.8.7](https://github.com/solbounder/echoes-of-the-abyss/releases/tag/v0.8.7)
    `Echoes-of-the-Abyss-Android-Quest-Update-v0.8.7.zip` herunter.
 3. Importiere das ZIP im Android Player als Mod-ZIP und aktiviere die Quest.
 4. Auf einem AYN Thor kann alternativ das kombinierte
@@ -18,9 +18,9 @@ Mods, Einstellungen und Spielstaende erhalten bleiben.
 
 ## Play (English)
 
-1. Install or update PMDO Android Player to `v0.1.11`.
+1. Install or update PMDO Android Player to `v0.1.12`.
 2. Download `Echoes-of-the-Abyss-Android-Quest-Update-v0.8.7.zip` from the
-   [v0.8.7 GitHub release](https://github.com/solbounder/pmd-echoes-of-the-abyss/releases/tag/v0.8.7).
+   [v0.8.7 GitHub release](https://github.com/solbounder/echoes-of-the-abyss/releases/tag/v0.8.7).
 3. Import the ZIP as a mod ZIP in Android Player and activate the Quest.
 4. AYN Thor users may instead use the combined
    `Echoes-of-the-Abyss-Android-Thor-Update-v0.8.7.zip`.
