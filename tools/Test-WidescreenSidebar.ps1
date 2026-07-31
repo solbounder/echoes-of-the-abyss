@@ -10,12 +10,10 @@ $patchRoot = Join-Path $repoRoot 'patches\rogueessence'
 $manifest = Get-Content -LiteralPath (Join-Path $patchRoot 'series.json') -Raw |
     ConvertFrom-Json
 $patches = @($manifest.Patches)
-if ($manifest.SchemaVersion -ne 1 -or $patches.Count -ne 14 -or
+if ($manifest.SchemaVersion -ne 1 -or $patches.Count -ne 13 -or
     [string]$patches[12].File -cne
-        '0013-feat-add-Xatu-gacha-presentation-capability.patch' -or
-    [string]$patches[13].File -cne
-        '0014-fix-harden-Xatu-gacha-presentation.patch') {
-    throw 'EOTA sidebar, Special Skills, and hardened Xatu presentation are not integrated into the locked fourteen-patch series.'
+        '0013-feat-add-Xatu-Resonance-Archive-capability.patch') {
+    throw 'EOTA sidebar, Special Skills, and Resonance Archive are not integrated into the locked thirteen-patch series.'
 }
 
 $featureEntry = $patches[8]

@@ -58,11 +58,11 @@
   <data name="Recruitment_Menu_Draw" xml:space="preserve"><value>Make a Resonance Call</value></data>
   <data name="Recruitment_Menu_Draw_Five" xml:space="preserve"><value>Make five Resonance Calls (Xatu level 3)</value></data>
   <data name="Recruitment_Menu_Odds" xml:space="preserve"><value>View odds and affinity bonuses</value></data>
-  <data name="Recruitment_Menu_Preview" xml:space="preserve"><value>Preview all rarity animations (free)</value></data>
-  <data name="Recruitment_Preview_Title" xml:space="preserve"><value>Xatu's free animation preview</value></data>
-  <data name="Recruitment_Preview_Unavailable" xml:space="preserve"><value>The native animation preview is unavailable in this runtime.</value></data>
+  <data name="Recruitment_Menu_Preview" xml:space="preserve"><value>Rehearse all six Chamber tiers (free)</value></data>
+  <data name="Recruitment_Preview_Title" xml:space="preserve"><value>Xatu's free Chamber rehearsal</value></data>
+  <data name="Recruitment_Preview_Unavailable" xml:space="preserve"><value>The Chamber rehearsal needs at least one roster member.</value></data>
   <data name="Recruitment_Amber_Tear_Hint" xml:space="preserve"><value>An Amber Tear is used inside a dungeon. It raises the chance that defeated Pokémon join you for the current floor; it does not affect Xatu's Resonance Call.</value></data>
-  <data name="Recruitment_Status" xml:space="preserve"><value>Price: {0} Poké · Wallet: {1}[br]Pity: {2}[br]Recruitable species: {3} · Still locked: {4}[br]Rarity odds: Common {5} · Uncommon {6} · Rare {7} · Epic {8} · Mythic {9}[br]Strongest affinity: {10}</value></data>
+  <data name="Recruitment_Status" xml:space="preserve"><value>Price: {0} Poké · Wallet: {1}[br]Pity: {2}[br]Recruitable species: {3} · Still locked: {4}[br]Rarity odds: Common {5} · Uncommon {6} · Rare {7} · Epic {8} · Mythic {9} · Urecho {10}[br]Strongest affinity: {11}</value></data>
   <data name="Recruitment_Pity_Ready" xml:space="preserve"><value>The next draw guarantees a species that is still locked.</value></data>
   <data name="Recruitment_Pity_Progress" xml:space="preserve"><value>{0}/3 consecutive duplicates toward the guarantee</value></data>
   <data name="Recruitment_Pity_Deferred" xml:space="preserve"><value>The new species guarantee is armed and waits for a rarity compatible with the stronger active guarantee.</value></data>
@@ -83,7 +83,7 @@
   <data name="Recruitment_ReducedFlash_Disable" xml:space="preserve"><value>Reduced effects are currently ON. Return to full effects?</value></data>
   <data name="Recruitment_ReducedFlash_Enabled" xml:space="preserve"><value>Reduced effects are now ON. Future calls suppress flashes and escalating pulses.</value></data>
   <data name="Recruitment_ReducedFlash_Disabled" xml:space="preserve"><value>Reduced effects are now OFF. Future calls use the full presentation.</value></data>
-  <data name="Recruitment_Guarantee_Rules" xml:space="preserve"><value>Guarantees: the fifth result is Rare or higher if the first four are not · Epic or higher after 24 eligible misses · Mythic after 99 eligible misses. The strongest guarantee wins, compatible guarantees share one result, and unavailable target tiers pause their counters.</value></data>
+  <data name="Recruitment_Guarantee_Rules" xml:space="preserve"><value>Guarantees: the fifth result is Rare or higher if the first four are not · Epic or higher after 24 eligible misses · Mythic or higher after 99 eligible misses. The strongest guarantee wins, compatible guarantees share one result, and unavailable target tiers pause their counters.</value></data>
   <data name="Recruitment_Recent_Title" xml:space="preserve"><value>Latest five calls:</value></data>
   <data name="Recruitment_Recent_None" xml:space="preserve"><value>No Resonance Call has been recorded yet.</value></data>
   <data name="Recruitment_Recent_Entry" xml:space="preserve"><value>#{0} · {1} · {2} · {3}</value></data>
@@ -94,6 +94,7 @@
   <data name="Recruitment_Rarity_Rare" xml:space="preserve"><value>Rare</value></data>
   <data name="Recruitment_Rarity_Epic" xml:space="preserve"><value>Epic</value></data>
   <data name="Recruitment_Rarity_Mythic" xml:space="preserve"><value>Mythic</value></data>
+  <data name="Recruitment_Rarity_Urecho" xml:space="preserve"><value>Urecho</value></data>
   <data name="Kecleon_Welcome" xml:space="preserve"><value>Welcome to Echohaven's supply counter! Buy, sell, or ask me to bring out a fresh selection.</value></data>
   <data name="Shop_MenuTitle" xml:space="preserve"><value>Kecleon's Shop</value></data>
   <data name="Shop_Buy" xml:space="preserve"><value>Buy items</value></data>

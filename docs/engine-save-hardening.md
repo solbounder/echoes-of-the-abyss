@@ -1,6 +1,6 @@
 # RogueEssence save-hardening patch
 
-The persistent campaign and release contract require fourteen narrow RogueEssence patches on top of the
+The persistent campaign and release contract require thirteen narrow RogueEssence patches on top of the
 locked `v0.8.12` baseline.
 
 ## Locked patch
@@ -21,12 +21,11 @@ locked `v0.8.12` baseline.
 | Sidebar contract patch | `c2035bec7cb9a69796588d17daa45ba072e9b3da` |
 | Sidebar polish patch | `2fe7b5b23f34e3f735047ec64f34bb03f59a5144` |
 | Special Skill runtime patch | `98ade2173e9a91fa53a74577975911f3ffc8809b` |
-| Xatu presentation patch | `cf65b37136640f9aaa62c029d2c43a778c94eb89` |
-| Xatu presentation hardening patch | `0fdeb1dc312d206bc3562cf8688c664abd37fb93` |
-| Locked runtime head | `0fdeb1dc312d206bc3562cf8688c664abd37fb93` |
-| Resulting tree | `d86f8529e46bf151b371438fd6e5193c7f33b4f2` |
+| Xatu Resonance Archive patch | `5c145de63e6cec2d63794a234cbbd4899bc7bd9a` |
+| Locked runtime head | `5c145de63e6cec2d63794a234cbbd4899bc7bd9a` |
+| Resulting tree | `6d527a2f039b9cf0afa1516f71a0c0c3c2bf402f` |
 | Portable series | `patches/rogueessence/series.json` |
-| Scope | save transaction, Storage limits, Quest New Game, editor, runtime contract, menu shoulders, audio bounds, Assembly, sidebar, Special Skills, Xatu presentation |
+| Scope | save transaction, Storage limits, Quest New Game, editor, runtime contract, menu shoulders, audio bounds, Assembly, sidebar, Special Skills, Xatu Resonance Archive |
 
 No PMDC gameplay type, Quest serializer contract, map, or combat rule is
 changed. RogueEssence adds only backward-compatible
@@ -53,11 +52,10 @@ while on a ground map.
 Patches nine through eleven add the optional widescreen sidebar and its exact
 runtime contract. Patch twelve provides EOTA's Special Skill room and action
 markers. Patch thirteen adds the presentation-only
-`xatu_gacha_ui_v1` menu capability. It accepts copied scalar strings and rarity
-IDs, returns only presentation intent, and owns no RNG, wallet, roster or save
-state. Contract 3 remains unchanged so older supported runtimes use the Lua
-fallback. Patch fourteen removes the constructor-time font dependency that
-caused a live null reference and adds the longer rarity-scaled reveal effects.
+`xatu_resonance_archive_v1` menu capability. It accepts copied scalar strings,
+provides bounded text wrapping and paging, and owns no RNG, wallet, roster or
+save state. Contract 3 remains unchanged. The ritual presentation itself stays
+in Lua and therefore has no engine-side card-reveal implementation.
 
 ## Failure model and protocol
 
@@ -128,7 +126,7 @@ New Game menu and that opening its first confirmation does not mutate the
 existing save.
 
 `tools/Test-RogueEssencePatchSeries.ps1` creates an isolated local clone at the
-official baseline, applies all fourteen patches, checks the exact head and tree,
+official baseline, applies all thirteen patches, checks the exact head and tree,
 repeats the application idempotently, and proves a dirty worktree is rejected.
 
 The patch series is therefore required for every EOTA test or release runtime. A

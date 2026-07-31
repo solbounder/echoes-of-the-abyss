@@ -72,7 +72,8 @@ require 'echoes_of_the_abyss.mission_events'
 
 if _DIAG.DevMode == true then
   EOTA.GroundGenerator = require 'echoes_of_the_abyss.ground_generator'
-  EOTA.ResonanceGenerator = require 'echoes_of_the_abyss.resonance_generator'
+  EOTA.ResonanceGenerator =
+    require 'echoes_of_the_abyss.resonance_generator'
   EOTA.Debug = require 'echoes_of_the_abyss.debug'
   EOTA.DevTeamProbe = require 'echoes_of_the_abyss.dev_team_probe'
   require 'echoes_of_the_abyss.services.dev_automation'

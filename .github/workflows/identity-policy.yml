@@ -14,10 +14,6 @@ jobs:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
         with:
           fetch-depth: 0
-          # pull_request normally checks out a synthetic GitHub-authored merge
-          # commit, which intentionally cannot satisfy the release identity
-          # policy. Inspect the actual PR head instead.
-          ref: ${{ github.event.pull_request.head.sha || github.sha }}
       - name: Verify public identity policy
         shell: pwsh
         run: ./tools/Test-PublicIdentity.ps1 -SkipLocalConfiguration

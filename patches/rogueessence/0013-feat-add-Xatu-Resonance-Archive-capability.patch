@@ -1,0 +1,213 @@
+From 5c145de63e6cec2d63794a234cbbd4899bc7bd9a Mon Sep 17 00:00:00 2001
+From: solbounder <305808360+solbounder@users.noreply.github.com>
+Date: Sat, 25 Jul 2026 14:21:03 +0200
+Subject: [PATCH] feat: add Xatu Resonance Archive capability
+
+---
+ RogueEssence/Lua/ScriptGame.cs                |   7 +
+ RogueEssence/Lua/ScriptUI.cs                  |  35 +++++
+ RogueEssence/Menu/XatuResonanceArchiveMenu.cs | 121 ++++++++++++++++++
+ 3 files changed, 163 insertions(+)
+ create mode 100644 RogueEssence/Menu/XatuResonanceArchiveMenu.cs
+
+diff --git a/RogueEssence/Lua/ScriptGame.cs b/RogueEssence/Lua/ScriptGame.cs
+index 30bb4f7da70513f2284ced344468c4f4d56d8965..6f037cc363a70ead78b737e42137e091d512a261 100644
+--- a/RogueEssence/Lua/ScriptGame.cs
++++ b/RogueEssence/Lua/ScriptGame.cs
+@@ -45,6 +45,13 @@ namespace RogueEssence.Script
+             return 3;
+         }
+ 
++        /// <summary>Returns whether an optional presentation-only EOTA capability is available.</summary>
++        public bool HasEotaPresentationCapability(string capability)
++        {
++            return String.Equals(capability, "xatu_resonance_archive_v1",
++                StringComparison.Ordinal);
++        }
++
+         /// <summary>
+         /// Saves the game while in ground mode.
+         /// </summary>
+diff --git a/RogueEssence/Lua/ScriptUI.cs b/RogueEssence/Lua/ScriptUI.cs
+index 07e73d2d4e8fb89981e1bee1442d2b8e2bdfba03..f9d709bfec469342c5abf9eeef931e1a05e7162b 100644
+--- a/RogueEssence/Lua/ScriptUI.cs
++++ b/RogueEssence/Lua/ScriptUI.cs
+@@ -638,6 +638,36 @@ namespace RogueEssence.Script
+             return new Coroutine(m_curdialogue);
+         }
+ 
++        /// <summary>
++        /// Opens copied status and Archive text in the presentation-only Xatu
++        /// Resonance Archive. False is fail-closed so Lua can use dialogue.
++        /// </summary>
++        public bool OpenXatuResonanceArchive(string title, string odds,
++            string archive)
++        {
++            try
++            {
++                if (DataManager.Instance.CurrentReplay != null)
++                    return false;
++                m_xatuResonanceArchiveMenu =
++                    new XatuResonanceArchiveMenu(title, odds, archive);
++                m_curdialogue = MenuManager.Instance.ProcessMenuCoroutine(
++                    m_xatuResonanceArchiveMenu);
++                return true;
++            }
++            catch (Exception e)
++            {
++                m_xatuResonanceArchiveMenu = null;
++                DiagManager.Instance.LogError(new Exception(
++                    "ScriptUI.OpenXatuResonanceArchive unavailable.", e),
++                    DiagManager.Instance.DevMode);
++                return false;
++            }
++        }
++
++        public LuaFunction WaitXatuResonanceArchive;
++        private XatuResonanceArchiveMenu m_xatuResonanceArchiveMenu;
++
+         /// <summary>
+         /// Instantly break. Used as default/invalid value when returning a yieldable value.
+         /// </summary>
+@@ -1730,6 +1760,11 @@ namespace RogueEssence.Script
+                 return coroutine.yield(UI:_WaitDialog())
+             end", "WaitDialog").First() as LuaFunction;
+ 
++            WaitXatuResonanceArchive = state.RunString(@"
++            return function(_)
++                return coroutine.yield(UI:_WaitDialog())
++            end", "WaitXatuResonanceArchive").First() as LuaFunction;
++
+             WaitForChoice = state.RunString(@"
+             return function(_)
+                 return coroutine.yield(UI:_WaitForChoice())
+diff --git a/RogueEssence/Menu/XatuResonanceArchiveMenu.cs b/RogueEssence/Menu/XatuResonanceArchiveMenu.cs
+new file mode 100644
+index 0000000000000000000000000000000000000000..f21d02ab49a7008fcb6f9c5e07af89bf68e7a589
+--- /dev/null
++++ b/RogueEssence/Menu/XatuResonanceArchiveMenu.cs
+@@ -0,0 +1,121 @@
++using System;
++using System.Collections.Generic;
++using Microsoft.Xna.Framework;
++using RogueElements;
++using RogueEssence.Content;
++
++namespace RogueEssence.Menu
++{
++    /// <summary>
++    /// Presentation-only status and Archive reader. It owns copied strings
++    /// only and cannot roll, reveal, award, save, or retain Lua data.
++    /// </summary>
++    public sealed class XatuResonanceArchiveMenu : InteractableMenu
++    {
++        private const int LINES_PER_PAGE = 8;
++        private readonly List<string> lines;
++        private int page;
++
++        public XatuResonanceArchiveMenu(string title, string odds,
++            string archive)
++        {
++            Bounds = new Rect(new Loc(16, 16), new Loc(
++                Math.Max(160, GraphicsManager.ScreenWidth - 32),
++                Math.Max(132, GraphicsManager.ScreenHeight - 32)));
++            lines = WrapText(odds, Bounds.Width - 24);
++            if (lines.Count > 0 && !String.IsNullOrWhiteSpace(archive))
++                lines.Add("");
++            lines.AddRange(WrapText(archive, Bounds.Width - 24));
++            if (lines.Count == 0)
++                lines.Add("");
++
++            Elements.Add(new MenuText(Safe(title),
++                new Loc(Bounds.Width / 2, GraphicsManager.MenuBG.TileHeight),
++                DirH.None));
++            Elements.Add(new MenuDivider(
++                new Loc(GraphicsManager.MenuBG.TileWidth, 20),
++                Bounds.Width - GraphicsManager.MenuBG.TileWidth * 2));
++            for (int ii = 0; ii < LINES_PER_PAGE; ii++)
++                Elements.Add(new MenuText("", new Loc(12, 30 + ii * LINE_HEIGHT),
++                    Color.White));
++            Elements.Add(new MenuText("",
++                new Loc(Bounds.Width - 12, Bounds.Height - 18), DirH.Right));
++            Refresh();
++        }
++
++        public override void Update(InputManager input)
++        {
++            Visible = true;
++            if (InteractableMenu.IsInputting(input, Dir8.Left) && page > 0)
++            {
++                page--;
++                Refresh();
++            }
++            else if (InteractableMenu.IsInputting(input, Dir8.Right) &&
++                page + 1 < PageCount())
++            {
++                page++;
++                Refresh();
++            }
++            else if (input.JustPressed(FrameInput.InputType.Cancel))
++            {
++                GameManager.Instance.SE("Menu/Cancel");
++                MenuManager.Instance.RemoveMenu();
++            }
++            else if (input.JustPressed(FrameInput.InputType.Confirm))
++            {
++                GameManager.Instance.SE("Menu/Confirm");
++                MenuManager.Instance.RemoveMenu();
++            }
++        }
++
++        private void Refresh()
++        {
++            for (int ii = 0; ii < LINES_PER_PAGE; ii++)
++            {
++                int index = page * LINES_PER_PAGE + ii;
++                ((MenuText)Elements[2 + ii]).SetText(
++                    index < lines.Count ? lines[index] : "");
++            }
++            ((MenuText)Elements[2 + LINES_PER_PAGE]).SetText(
++                "< " + (page + 1) + "/" + PageCount() + " >");
++        }
++
++        private int PageCount()
++        {
++            return Math.Max(1,
++                (lines.Count + LINES_PER_PAGE - 1) / LINES_PER_PAGE);
++        }
++
++        private static List<string> WrapText(string value, int width)
++        {
++            List<string> result = new List<string>();
++            int maxChars = Math.Max(12, width / 7);
++            foreach (string source in Safe(value).Replace("[br]", "\n")
++                .Split('\n'))
++            {
++                string paragraph = source.Trim();
++                if (paragraph.Length == 0)
++                {
++                    result.Add("");
++                    continue;
++                }
++                while (paragraph.Length > maxChars)
++                {
++                    int split = paragraph.LastIndexOf(' ', maxChars);
++                    if (split < 1)
++                        split = maxChars;
++                    result.Add(paragraph.Substring(0, split).TrimEnd());
++                    paragraph = paragraph.Substring(split).TrimStart();
++                }
++                result.Add(paragraph);
++            }
++            return result;
++        }
++
++        private static string Safe(string value)
++        {
++            return value ?? "";
++        }
++    }
++}
+-- 
+2.51.1.windows.1
+

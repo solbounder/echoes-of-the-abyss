@@ -91,23 +91,18 @@ already-paid construction job.
 
 ## Recruitment and town
 
-Xatu performs the saved Resonance Call using `_DATA.Save.Rand` and a stable,
-sorted 906-species catalog. It selects rarity first at 60/25/10/4/1 base
-weights, renormalized over available tiers, then applies defeat affinity only
-inside that tier. Three duplicate results arm a compatible new-species
+Xatu performs the saved Resonance Call using `_DATA.Save.Rand` and a curated,
+sorted 906-species catalog with 465 drawable entries. It selects rarity first
+at 50/25/15/6/3/1 direct Common-through-Urecho rates, renormalized over
+available tiers, then applies defeat affinity only inside that tier. Three
+duplicate results arm a compatible new-species
 guarantee; every enabled five-call contains Rare-or-higher; eligible 25- and
-100-result streaks force Epic-or-higher and Mythic. Xatu's facility level
+100-result streaks force Epic-or-higher and Mythic-or-higher; Urecho satisfies
+both. Xatu's facility level
 limits the pool and level 3 enables the five-call once Rare-or-higher exists.
 A batch applies live roster ownership, pity, prices and refunds sequentially,
 then persists all results, bounded history and `NextRevealIndex`. A restart
-therefore resumes the committed reveal instead of rerolling it. The reveal
-itself is staged in the quest-owned `eota_resonance_outer` and
-`eota_resonance_deep` chambers, where a ring of five pillars ignites one step
-per rarity tier and the recruited species appears as a real ground character;
-Epic and Mythic break through into the deeper chamber. That staging is
-presentation only. It never rolls, never saves, never consumes `Save.Rand`,
-and falls back to the plain dialogue reveal if any staging call fails, so an
-interrupted ritual cannot cost the player a committed call. New recruits start at
+therefore resumes the committed reveal instead of rerolling it. New recruits start at
 `clamp(5, 50, next recommended level - 10)` and receive no forced nickname.
 
 Town development is non-linear. `FacilityLevels` is the authority; there is no
@@ -213,7 +208,7 @@ receipts.
 ## Runtime patches
 
 The supported EOTA runtime is RogueEssence commit
-`98ade2173e9a91fa53a74577975911f3ffc8809b`. It contains the atomic save-handoff
+`5c145de63e6cec2d63794a234cbbd4899bc7bd9a`. It contains the atomic save-handoff
 commit `3a65f99f265e17b81c1ea55dc59ae33fbfdcd447`, backward-compatible optional
 Storage limits, and a confirmed Quest New Game path that archives only the
 active Quest namespace. Stock callers keep unlimited Storage through the
@@ -222,6 +217,7 @@ exposes runtime contract `3`, accepts all four shoulder buttons for item
 multi-select, provides sell-all shoulder chords, and bounds fanfare/audio
 volume values. It also provides localized Assembly search and favorites,
 protected release rewards, immediate ground-leader switching, Special Skill
-room/action states and Lua persistence for rogue-mode character transfers. The Quest
+room/action states, Lua persistence for rogue-mode character transfers, and
+the presentation-only Resonance Archive capability. The Quest
 validates the runtime contract at startup. See
 [`engine-save-hardening.md`](engine-save-hardening.md).

@@ -1,0 +1,19 @@
+{
+    "format":  2,
+    "publicTag":  "v0.8.8",
+    "privateSourceCommit":  "9a5997c377eab25024a1ccd3828f824173c4e7c3",
+    "sourceState":  "commit",
+    "questTree":  "e309052ea1a8db0b11fd80bd4b227a372b627a2a",
+    "runtimePatchHead":  "5c145de63e6cec2d63794a234cbbd4899bc7bd9a",
+    "runtimePatchTree":  "6d527a2f039b9cf0afa1516f71a0c0c3c2bf402f",
+    "packages":  [
+                     {
+                         "name":  "Echoes-of-the-Abyss-Android-Quest-Update-v0.8.8.zip",
+                         "sha256":  "FF71562ABCEFE2A1524BA5391AE2D8C27CA9A32D086DC4A1055181E2C4D13EE5"
+                     },
+                     {
+                         "name":  "Echoes-of-the-Abyss-Android-Thor-Update-v0.8.8.zip",
+                         "sha256":  "9E5576A630F7768AC2393BCACE3C2FCBF4A029C31BEF7FB8A724416A5DE9F3FC"
+                     }
+                 ]
+}

@@ -50,6 +50,15 @@ ResonanceGenerator.CHAMBERS = {
       '02A62DDF662DF4FAFA72FB7E7D365B7BFAADD9165A4E909531A549F2E297910C',
     Name = 'Deep Resonance',
     NameDE = 'Tiefe Resonanz'
+  },
+  urecho = {
+    AssetName = 'eota_resonance_urecho',
+    SourceAsset = 'dragon_cave',
+    SourceFile = 'dragon_cave.rsground',
+    SourceSHA256 =
+      'FC445ED55DCEBEB7AC4C943BFA2586455727521B37AD0F7AEC6F1D80D1C1F9C4',
+    Name = 'Prismatic Resonance',
+    NameDE = 'Prismatische Resonanz'
   }
 }
 

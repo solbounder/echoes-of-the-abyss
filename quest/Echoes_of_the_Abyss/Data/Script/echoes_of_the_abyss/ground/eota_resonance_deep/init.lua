@@ -41,9 +41,10 @@ function eota_resonance_deep.Update(map, time)
 end
 
 function eota_resonance_deep.GameLoad(map)
-  Ritual.ReconcileStranded()
-  GAME:CutsceneMode(false)
-  GAME:EnterGroundMap('eota_echohaven', 'entrance', true)
+  if not Ritual.ReconcileStranded() then
+    GAME:CutsceneMode(false)
+    GAME:EnterGroundMap('eota_echohaven', 'entrance', true)
+  end
 end
 
 return eota_resonance_deep

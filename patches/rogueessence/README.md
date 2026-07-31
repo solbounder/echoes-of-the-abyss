@@ -32,18 +32,11 @@ Special-Skill room, Steamroll, and save-transfer contracts. The Quest checks
 that exact version before loading so stock or mismatched PMDO runtimes fail
 early with an actionable installation message.
 
-Patch 0013 adds the optional, presentation-only `xatu_gacha_ui_v1`
-capability without changing that contract. Lua probes it with
-`GAME:HasEotaPresentationCapability("xatu_gacha_ui_v1")`, then may call
-`UI:OpenXatuGacha(mode, title, odds, archive, card1, rarity1, ... card5,
-rarity5, reducedFlash)`. All arguments are copied primitive values;
-`UI:WaitXatuGacha()` returns only after the menu closes and
-`UI:GetXatuGachaIntent()` reports `ack`, `skip`, or `cancel`. A false open
-means the worker must use its Lua fallback.
-
-Patch 0014 removes the presentation constructor's dependency on the global
-font wrapper, which could still be null when Lua opened the menu, and replaces
-it with deterministic bounded wrapping. It also lengthens the reveal cadence
-and adds rarity-scaled resonance, burst, title-pulse, and card effects. A
-Dev-only five-card runtime preview now proves that the real menu opens and
-closes without falling back or mutating the save.
+Patch 0013 adds the optional, presentation-only
+`xatu_resonance_archive_v1` capability without changing that contract. Lua
+probes it with
+`GAME:HasEotaPresentationCapability("xatu_resonance_archive_v1")`, then may
+call `UI:OpenXatuResonanceArchive(title, odds, archive)` and
+`UI:WaitXatuResonanceArchive()`. The pageable reader owns copied strings only
+and cannot reveal cards, roll, award, save, or retain Lua data. A false open
+means the Quest uses its complete Lua dialogue fallback.

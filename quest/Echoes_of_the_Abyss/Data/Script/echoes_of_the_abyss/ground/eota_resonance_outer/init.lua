@@ -46,9 +46,10 @@ end
 -- committed envelope silently and put the player back in Echohaven rather than
 -- stranding them inside a cutscene map.
 function eota_resonance_outer.GameLoad(map)
-  Ritual.ReconcileStranded()
-  GAME:CutsceneMode(false)
-  GAME:EnterGroundMap('eota_echohaven', 'entrance', true)
+  if not Ritual.ReconcileStranded() then
+    GAME:CutsceneMode(false)
+    GAME:EnterGroundMap('eota_echohaven', 'entrance', true)
+  end
 end
 
 return eota_resonance_outer

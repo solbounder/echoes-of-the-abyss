@@ -2,8 +2,8 @@
   "SchemaVersion": 1,
   "Repository": "https://github.com/RogueCollab/RogueEssence.git",
   "BaselineCommit": "4961b2271bb0cace74f40f6a85e799e8e4848ace",
-  "ExpectedHead": "0fdeb1dc312d206bc3562cf8688c664abd37fb93",
-  "ExpectedTree": "d86f8529e46bf151b371438fd6e5193c7f33b4f2",
+  "ExpectedHead": "5c145de63e6cec2d63794a234cbbd4899bc7bd9a",
+  "ExpectedTree": "6d527a2f039b9cf0afa1516f71a0c0c3c2bf402f",
   "CommitterName": "solbounder",
   "CommitterEmail": "305808360+solbounder@users.noreply.github.com",
   "Patches": [
@@ -68,14 +68,9 @@
       "SHA256": "0F59CC25A7DC7298DC0353A918839B0A26E61ABB01478233411C61819D23FC33"
     },
     {
-      "File": "0013-feat-add-Xatu-gacha-presentation-capability.patch",
-      "Commit": "cf65b37136640f9aaa62c029d2c43a778c94eb89",
-      "SHA256": "174E801865B690285B62DEB7A2395F8DDB97C158DF09A9E7839EB1BE69A9D970"
-    },
-    {
-      "File": "0014-fix-harden-Xatu-gacha-presentation.patch",
-      "Commit": "0fdeb1dc312d206bc3562cf8688c664abd37fb93",
-      "SHA256": "EE6C97E103FC702C413C86B1144BFB969AA54B98BA145B10B92AA4B7CF733E9A"
+      "File": "0013-feat-add-Xatu-Resonance-Archive-capability.patch",
+      "Commit": "5c145de63e6cec2d63794a234cbbd4899bc7bd9a",
+      "SHA256": "CC9112FED8C5906F9C418012ABDF6D4A3E1DE0ACC3067977F1AA4DECA2E0DA79"
     }
   ]
 }

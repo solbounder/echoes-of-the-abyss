@@ -2,6 +2,7 @@ local State = require 'echoes_of_the_abyss.state'
 local Recruitment = require 'echoes_of_the_abyss.recruitment'
 local Catalog = require 'echoes_of_the_abyss.recruitment_catalog'
 local Dialogue = require 'echoes_of_the_abyss.dialogue'
+local Ritual = require 'echoes_of_the_abyss.ritual'
 
 local RecruitmentMenu = {}
 
@@ -24,17 +25,21 @@ RecruitmentMenu.RESOURCE_KEYS = {
   'Recruitment_Recent_New', 'Recruitment_Recent_Duplicate',
   'Recruitment_Rarity_Common', 'Recruitment_Rarity_Uncommon',
   'Recruitment_Rarity_Rare', 'Recruitment_Rarity_Epic',
-  'Recruitment_Rarity_Mythic', 'Recruitment_Menu_Preview',
+  'Recruitment_Rarity_Mythic', 'Recruitment_Rarity_Urecho',
+  'Recruitment_Menu_Preview',
   'Recruitment_Preview_Title', 'Recruitment_Preview_Unavailable'
 }
 
-local RARITY_ORDER = { 'common', 'uncommon', 'rare', 'epic', 'mythic' }
+local RARITY_ORDER = {
+  'common', 'uncommon', 'rare', 'epic', 'mythic', 'urecho'
+}
 local RARITY_KEYS = {
   common = 'Recruitment_Rarity_Common',
   uncommon = 'Recruitment_Rarity_Uncommon',
   rare = 'Recruitment_Rarity_Rare',
   epic = 'Recruitment_Rarity_Epic',
-  mythic = 'Recruitment_Rarity_Mythic'
+  mythic = 'Recruitment_Rarity_Mythic',
+  urecho = 'Recruitment_Rarity_Urecho'
 }
 
 local function text(key, ...)
@@ -122,7 +127,7 @@ function RecruitmentMenu.BuildStatus()
     pity_text(status),
     tostring(#status.Odds.Entries),
     tostring(status.Odds.LockedCount),
-    rarity[1], rarity[2], rarity[3], rarity[4], rarity[5],
+    rarity[1], rarity[2], rarity[3], rarity[4], rarity[5], rarity[6],
     affinity_text(status))
   status.ArchiveText = text('Recruitment_Archive',
     tostring(SV.EOTA.Meta.Recruitment.TotalPulls), tostring(status.ConsecutiveDuplicates),
@@ -160,9 +165,9 @@ end
 
 function RecruitmentMenu.ShowOdds()
   local status = RecruitmentMenu.BuildStatus()
-  local intent = Recruitment.OpenPresentation('archive', 'Xatu', status.Text,
-    status.ArchiveText, nil, SV.EOTA.Meta.Recruitment.ReducedFlash)
-  if intent == nil then
+  local opened = Recruitment.OpenArchive('Xatu', status.Text,
+    status.ArchiveText)
+  if opened ~= true then
     Dialogue.SetSpeaker('xatu', 'neutral')
     UI:WaitShowDialogue(status.Text)
     UI:WaitShowDialogue(status.ArchiveText)
@@ -178,36 +183,16 @@ function RecruitmentMenu.ShowOdds()
   return status
 end
 
-function RecruitmentMenu.BuildPreviewCards()
-  local rarities = { 'common', 'uncommon', 'rare', 'epic', 'mythic' }
-  local species = { 'pikachu', 'eevee', 'lucario', 'absol', 'mew' }
-  local cards = {}
-  for index = 1, #species do
-    local monster = _DATA:GetMonster(species[index])
-    assert(monster ~= nil, 'Xatu preview species is missing')
-    cards[index] = {
-      Text = monster.Name:ToLocal() .. ' - ' ..
-        text(RARITY_KEYS[rarities[index]]),
-      Rarity = rarities[index]
-    }
-  end
-  return cards
-end
-
 function RecruitmentMenu.ShowPreview()
-  local status = RecruitmentMenu.BuildStatus()
-  local intent = Recruitment.OpenPresentation(
-    'reveal', text('Recruitment_Preview_Title'), status.Text,
-    status.ArchiveText, RecruitmentMenu.BuildPreviewCards(),
-    SV.EOTA.Meta.Recruitment.ReducedFlash)
-  if intent == nil then
+  local Team = require 'echoes_of_the_abyss.team'
+  local roster = Team.GetRosterSpecies()
+  if #roster == 0 then
     Dialogue.SetSpeaker('xatu', 'concerned')
     UI:WaitShowDialogue(text('Recruitment_Preview_Unavailable'))
     return nil
   end
-  PrintInfo('[EOTA] xatu_gacha_preview intent=' .. tostring(intent) ..
-    ' cards=5 runtime_ui=true save_mutated=false')
-  return intent
+  PrintInfo('[EOTA] resonance_preview tiers=6 chamber=true save_mutated=false')
+  return Ritual.BeginPreview(roster[1])
 end
 
 function RecruitmentMenu.Pull(count)
@@ -247,27 +232,10 @@ function RecruitmentMenu.Pull(count)
   assert(committed == true and type(pending) == 'table' and
     committed_price == price and #pending.Results == count,
     'confirmed recruitment pull did not commit')
-
-  -- Everything above this line is the transaction; everything below is only
-  -- presentation. The batch is already committed and saved, so a staged
-  -- reveal can be interrupted without costing the player anything.
-  if RecruitmentMenu.USE_RITUAL and not automated_reveal() then
-    Ritual.Begin(count)
-    return true, pending
-  end
-
-  local revealed, used_batch_ui = Recruitment.ReconcilePendingReveal(false)
-  assert(revealed ~= nil and
-    revealed.PullNumber == pending.FirstPullNumber + count - 1,
-    'recruitment reveal did not complete after the committed pull')
-  if count == 5 and not used_batch_ui then
-    local names = {}
-    for _, result in ipairs(pending.Results) do
-      names[#names + 1] = _DATA:GetMonster(result.Species).Name:ToLocal()
-    end
-    UI:WaitShowDialogue(text('Recruitment_Five_Summary', table.concat(names, ', ')))
-  end
-  return true, revealed
+  -- The transaction is already committed and saved. The chamber only consumes
+  -- that envelope and acknowledges each visible result exactly once.
+  Ritual.Begin(count)
+  return true, pending
 end
 
 return RecruitmentMenu

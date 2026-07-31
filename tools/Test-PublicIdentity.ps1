@@ -7,10 +7,10 @@ param(
 $ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent $PSScriptRoot
 $forbiddenTokens = @(
-    ('private-identifi' + 'der'),
-    ('private' + ' identity'),
-    ('private-identity' + '@' + 'gmail.com'),
-    ('private-identity-2' + '@' + 'gmail.com')
+    ('Voun' + 'der'),
+    ('Finn' + ' Jauns'),
+    ('f.jauns' + '@' + 'gmail' + '.com'),
+    ('timaehrendorf' + '@' + 'gmail' + '.com')
 )
 $forbidden = '(?i)' + (($forbiddenTokens |
     ForEach-Object { [regex]::Escape($_) }) -join '|')
@@ -36,6 +36,10 @@ $publicPaths = @(& git -c core.quotepath=false -C $root ls-files `
 if ($LASTEXITCODE -ne 0) { throw 'Unable to enumerate public repository files.' }
 foreach ($relative in $publicPaths) {
     $path = Join-Path $root $relative
+    # A working-tree verification may intentionally replace tracked files
+    # before the port itself is committed. Deleted index entries have no
+    # public bytes to inspect.
+    if (-not (Test-Path -LiteralPath $path)) { continue }
     $file = Get-Item -LiteralPath $path -Force -ErrorAction Stop
     if ($file.Length -gt 5MB) { continue }
     try {

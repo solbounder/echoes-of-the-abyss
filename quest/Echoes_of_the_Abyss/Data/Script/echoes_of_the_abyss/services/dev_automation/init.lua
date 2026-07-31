@@ -140,13 +140,21 @@ function DevAutomationService:OnUpdate()
       RogueEssence.Data.GameProgress.ResultType.Failed
     PrintInfo('[EOTA] campaign_runtime_probe forcing_outcome=' .. pending_mode)
     if pending_mode == 'death' then
-      -- Failed normally opens a message-log modal. The headless probe enters
-      -- the same native zone-exit coroutine directly so it can verify
-      -- settlement and restart state without synthesizing UI input.
-      _GAME.SceneOutcome = _ZONE.CurrentZone:OnExitSegment(result, false)
-    else
-      _GAME.SceneOutcome = _GAME:EndSegment(result)
+      -- Failed normally opens the native message-log result menu.  Close that
+      -- one dev-only modal so the hidden runtime probe can reach the hub.
+      EOTA.CampaignRuntimeLossMenuCloser = TASK:BranchCoroutine(function()
+        local frames = 0
+        while _MENU.MenuCount == 0 and frames < 120 do
+          GAME:WaitFrames(1)
+          frames = frames + 1
+        end
+        assert(_MENU.MenuCount > 0,
+          'death progress probe did not open the native loss menu')
+        _MENU:RemoveMenu()
+        PrintInfo('[EOTA] campaign_runtime_probe loss_menu_closed=true')
+      end)
     end
+    _GAME.SceneOutcome = _GAME:EndSegment(result)
     return
   end
 
@@ -208,33 +216,12 @@ function DevAutomationService:OnUpdate()
     end
     local team = _DATA.Save.ActiveTeam
     local leader = team.Players[0]
-    local recovered_ids = {}
-    for index = 0, team:GetInvCount() - 1 do
-      recovered_ids[#recovered_ids + 1] = tostring(team:GetInv(index).ID)
-    end
-    table.sort(recovered_ids)
-    local recovered_items = table.concat(recovered_ids, ',')
-    local outcome = string.find(tostring(mode), 'abandon', 1, true) ~= nil and
-      'abandon' or 'death'
-    local expected_money = outcome == 'death' and 1734 or 1234
+    local recovered_item = team:GetInvCount() == 1 and
+      tostring(team:GetInv(0).ID) or 'invalid'
     local next_state = _DATA.Save:GetDungeonUnlock('eota_faultline_ridge')
-    PrintInfo('[EOTA] campaign_runtime_probe loss_observed mode=' ..
-      tostring(mode) .. ' money=' .. tostring(team.Money) ..
-      ' bank=' .. tostring(team.Bank) .. ' exp=' .. tostring(leader.EXP) ..
-      ' inventory=' .. tostring(team:GetInvCount()) ..
-      ' recovered=' .. recovered_items .. ' victories=' ..
-      tostring(meta.TotalVictories) .. ' tokens=' ..
-      tostring(meta.ExpansionTokens) .. ' settled=' ..
-      tostring(meta.LastSettledAttemptSequence) .. ' storage=' ..
-      tostring(meta.FacilityLevels.Storage) .. ' development=' ..
-      tostring(meta.TownDevelopmentPoints) .. ' queue=' ..
-      tostring(#meta.Construction.Queue) .. ' pending=' ..
-      tostring(meta.Construction.PendingReveal ~= nil) .. ' attempt=' ..
-      tostring(SV.EOTA.Attempt ~= nil) .. ' successor=' ..
-      tostring(next_state))
-    assert(team.Money == expected_money and tonumber(team.Bank) == 10200 and
-      leader.EXP == 123 and team:GetInvCount() == 2 and
-      recovered_items == 'berry_oran,loot_nugget' and
+    assert(team.Money == 1234 and tonumber(team.Bank) == 10200 and
+      leader.EXP == 123 and team:GetInvCount() == 1 and
+      recovered_item == 'loot_nugget' and
       meta.TotalVictories == 0 and
       meta.ExpansionTokens == 0 and meta.LastSettledAttemptSequence == 1 and
       meta.FacilityLevels.Storage == 1 and
@@ -244,12 +231,13 @@ function DevAutomationService:OnUpdate()
       SV.EOTA.Attempt == nil and
       next_state == RogueEssence.Data.GameProgress.UnlockState.None,
       'native Progress did not retain loss rewards or settle interest once')
+    local outcome = string.find(tostring(mode), 'abandon', 1, true) ~= nil and
+      'abandon' or 'death'
     local side_segment = mode == 'side_abandon' and ' segment=1' or ''
     local marker = '[EOTA] campaign_runtime_probe mode=' .. tostring(mode) ..
       ' outcome=' .. outcome ..
-      ' money=' .. tostring(expected_money) ..
-      ' bank=10200 exp=123 recovered=' .. recovered_items ..
-      ' recovery_slots=2 victories=0' ..
+      ' money=1234 bank=10200 exp=123 recovered=' .. recovered_item ..
+      ' recovery_slots=1 victories=0' ..
       ' expansion_tokens=0 successor=false construction=storage1' ..
       ' attempt_settled=true' .. side_segment
     PrintInfo(marker)

@@ -7,57 +7,59 @@ Recruitment.REVEAL_KEYS = {
 }
 
 Recruitment.RARITIES = {
-  common = { BaseWeight = 60, DuplicateRefundPercent = 25, Rank = 1 },
+  common = { BaseWeight = 50, DuplicateRefundPercent = 25, Rank = 1 },
   uncommon = { BaseWeight = 25, DuplicateRefundPercent = 35, Rank = 2 },
-  rare = { BaseWeight = 10, DuplicateRefundPercent = 50, Rank = 3 },
-  epic = { BaseWeight = 4, DuplicateRefundPercent = 75, Rank = 4 },
-  mythic = { BaseWeight = 1, DuplicateRefundPercent = 100, Rank = 5 }
+  rare = { BaseWeight = 15, DuplicateRefundPercent = 50, Rank = 3 },
+  epic = { BaseWeight = 6, DuplicateRefundPercent = 75, Rank = 4 },
+  mythic = { BaseWeight = 3, DuplicateRefundPercent = 100, Rank = 5 },
+  urecho = { BaseWeight = 1, DuplicateRefundPercent = 100, Rank = 6 }
 }
 
-Recruitment.RARITY_ORDER = { 'common', 'uncommon', 'rare', 'epic', 'mythic' }
+Recruitment.RARITY_ORDER = {
+  'common', 'uncommon', 'rare', 'epic', 'mythic', 'urecho'
+}
 Recruitment.RARITY_TOKENS = {
   common = { Shape = 'circle', Color = 'gray', Pips = 1 },
   uncommon = { Shape = 'diamond', Color = 'green', Pips = 2 },
   rare = { Shape = 'triangle', Color = 'blue', Pips = 3 },
   epic = { Shape = 'star', Color = 'violet', Pips = 4 },
-  mythic = { Shape = 'crown', Color = 'gold', Pips = 5 }
+  mythic = { Shape = 'crown', Color = 'gold', Pips = 5 },
+  urecho = { Shape = 'hexagon', Color = 'prism', Pips = 6 }
 }
 
-local function xatu_ui(mode, title, odds, archive, cards, reduced_flash)
+local function xatu_archive(title, odds, archive)
   local ok, capable = pcall(function()
-    return GAME:HasEotaPresentationCapability('xatu_gacha_ui_v1')
+    return GAME:HasEotaPresentationCapability('xatu_resonance_archive_v1')
   end)
   if not ok or capable ~= true then return nil end
-  local args = { mode, title, odds or '', archive or '' }
-  for index = 1, 5 do
-    local card = cards and cards[index]
-    args[#args + 1] = card and card.Text or ''
-    args[#args + 1] = card and card.Rarity or ''
-  end
-  args[#args + 1] = reduced_flash == true
-  local opened, shown = pcall(function() return UI:OpenXatuGacha(table.unpack(args)) end)
+  local opened, shown = pcall(function()
+    return UI:OpenXatuResonanceArchive(
+      title or '', odds or '', archive or '')
+  end)
   if not opened or shown ~= true then return nil end
-  local waited = pcall(function() UI:WaitXatuGacha() end)
+  local waited = pcall(function() UI:WaitXatuResonanceArchive() end)
   if not waited then return nil end
-  local intent_ok, intent = pcall(function() return UI:GetXatuGachaIntent() end)
-  return intent_ok and intent or 'ack'
+  return true
 end
 
-function Recruitment.OpenPresentation(mode, title, odds, archive, cards, reduced_flash)
-  return xatu_ui(mode, title, odds, archive, cards, reduced_flash)
+function Recruitment.OpenArchive(title, odds, archive)
+  return xatu_archive(title, odds, archive)
 end
 
 Recruitment.CATALOG_CONTRACT = {
-  SchemaVersion = 3,
+  SchemaVersion = 4,
   SourceGameVersion = '0.8.12.0',
   SourceDumpAssetCommit = '9d864d1425f002b051e7a54fffc639988d8ef9c9',
-  CanonicalSHA256 = '98622FDEBB4B4BBE79AC3425125FA390E2748CCC66AE671580A1C0D43D89D06B',
+  CuratedPoolSHA256 = 'F2C029D723A7300C0DE5DC069687FEA648E822BF84585A052DEC0694B4BE75E7',
+  CanonicalSHA256 = 'F1BBC48033CF2CFDAA047F159297AAFBAF6E88A8D55CB9971E48DD519FC7A8F8',
   Count = 906,
   RecruitableCount = 905,
+  DrawableCount = 465,
   RarityCounts = {
-    common = 221, uncommon = 129, rare = 24, epic = 384, mythic = 148
+    common = 121, uncommon = 123, rare = 94, epic = 44, mythic = 58,
+    urecho = 25
   },
-  AvailabilityCounts = { [0] = 223, [1] = 374, [2] = 905 }
+  AvailabilityCounts = { [0] = 274, [1] = 338, [2] = 465 }
 }
 
 local function is_integer(value)
@@ -91,32 +93,17 @@ local function catalog_entries(catalog)
   return catalog
 end
 
-local function expected_rarity(join_rate)
-  if join_rate >= 50 then return 'common' end
-  if join_rate >= 20 then return 'uncommon' end
-  if join_rate >= 1 then return 'rare' end
-  if join_rate >= -39 then return 'epic' end
-  return 'mythic'
-end
-
-local function expected_availability_tier(species, rarity)
-  if species == 'phantump' or species == 'numel' or species == 'wimpod' then
-    return 0
-  end
-  if rarity == 'common' then return 0 end
-  if rarity == 'uncommon' or rarity == 'rare' then return 1 end
-  return 2
-end
-
 function Recruitment.ValidateCatalog(catalog)
   local contract = Recruitment.CATALOG_CONTRACT
   assert(type(catalog) == 'table' and
     catalog.SchemaVersion == contract.SchemaVersion and
     catalog.SourceGameVersion == contract.SourceGameVersion and
     catalog.SourceDumpAssetCommit == contract.SourceDumpAssetCommit and
+    catalog.CuratedPoolSHA256 == contract.CuratedPoolSHA256 and
     catalog.CanonicalSHA256 == contract.CanonicalSHA256 and
     catalog.Count == contract.Count and
-    catalog.RecruitableCount == contract.RecruitableCount,
+    catalog.RecruitableCount == contract.RecruitableCount and
+    catalog.DrawableCount == contract.DrawableCount,
     'recruitment catalog metadata does not match the pinned contract')
 
   local entries = catalog_entries(catalog)
@@ -125,36 +112,44 @@ function Recruitment.ValidateCatalog(catalog)
   local rarity_counts = {}
   local availability_counts = { [0] = 0, [1] = 0, [2] = 0 }
   local recruitable_count = 0
+  local drawable_count = 0
   local previous = nil
   for index = 1, #entries do
     local entry = entries[index]
     assert(type(entry) == 'table' and valid_species(entry.Id) and
       is_integer(entry.IndexNum) and entry.IndexNum > 0 and
-      is_integer(entry.JoinRate) and Recruitment.RARITIES[entry.Rarity] ~= nil and
-      is_integer(entry.AvailabilityTier) and entry.AvailabilityTier >= 0 and
-      entry.AvailabilityTier <= 2 and
+      is_integer(entry.JoinRate) and
       type(entry.Recruitable) == 'boolean' and
+      type(entry.Drawable) == 'boolean' and
       entry.Form == 0 and entry.Skin == 'normal' and entry.Gender == 'unknown',
       'invalid recruitment catalog entry at index ' .. tostring(index))
     assert(previous == nil or previous < entry.Id,
       'recruitment catalog must be unique and lexically sorted')
-    assert(entry.Rarity == expected_rarity(entry.JoinRate),
-      'recruitment rarity does not match JoinRate for ' .. entry.Id)
-    assert(entry.AvailabilityTier == expected_availability_tier(entry.Id, entry.Rarity),
-      'recruitment availability tier does not match rarity for ' .. entry.Id)
     assert(entry.Recruitable == (entry.Id ~= 'celebi'),
       'Celebi must be the only non-recruitable catalog species')
-    previous = entry.Id
-    rarity_counts[entry.Rarity] = (rarity_counts[entry.Rarity] or 0) + 1
-    if entry.Recruitable then
-      recruitable_count = recruitable_count + 1
+    if entry.Drawable then
+      assert(entry.Recruitable and Recruitment.RARITIES[entry.Rarity] ~= nil and
+        is_integer(entry.AvailabilityTier) and entry.AvailabilityTier >= 0 and
+        entry.AvailabilityTier <= 2,
+        'invalid drawable recruitment catalog entry for ' .. entry.Id)
+      drawable_count = drawable_count + 1
+      rarity_counts[entry.Rarity] = (rarity_counts[entry.Rarity] or 0) + 1
       for tier = entry.AvailabilityTier, 2 do
         availability_counts[tier] = availability_counts[tier] + 1
       end
+    else
+      assert(entry.Rarity == nil and entry.AvailabilityTier == nil,
+        'nondrawable recruitment entry kept rarity/tier for ' .. entry.Id)
+    end
+    previous = entry.Id
+    if entry.Recruitable then
+      recruitable_count = recruitable_count + 1
     end
   end
   assert(recruitable_count == contract.RecruitableCount,
     'recruitment catalog recruitable count changed')
+  assert(drawable_count == contract.DrawableCount,
+    'recruitment catalog drawable count changed')
   for rarity, count in pairs(contract.RarityCounts) do
     assert(rarity_counts[rarity] == count,
       'recruitment rarity count changed for ' .. rarity)
@@ -174,14 +169,22 @@ local function eligible(catalog, availability_tier)
   local seen = {}
   for index = 1, #entries do
     local entry = entries[index]
-    local rarity = type(entry) == 'table' and Recruitment.RARITIES[entry.Rarity] or nil
     assert(type(entry) == 'table' and valid_species(entry.Id) and
-      is_integer(entry.AvailabilityTier) and entry.AvailabilityTier >= 0 and
-      entry.AvailabilityTier <= 2 and
-      rarity ~= nil, 'invalid recruitment catalog entry')
+      type(entry.Drawable) == 'boolean',
+      'invalid recruitment catalog entry')
     assert(seen[entry.Id] == nil, 'duplicate recruitment catalog species')
     seen[entry.Id] = true
-    if entry.Recruitable ~= false and entry.AvailabilityTier <= availability_tier then
+    if entry.Drawable then
+      assert(Recruitment.RARITIES[entry.Rarity] ~= nil and
+        is_integer(entry.AvailabilityTier) and entry.AvailabilityTier >= 0 and
+        entry.AvailabilityTier <= 2 and entry.Recruitable ~= false,
+        'invalid drawable recruitment catalog entry')
+    else
+      assert(entry.Rarity == nil and entry.AvailabilityTier == nil,
+        'nondrawable recruitment entry kept rarity/tier')
+    end
+    if entry.Drawable and entry.Recruitable ~= false and
+        entry.AvailabilityTier <= availability_tier then
       result[#result + 1] = {
         Id = entry.Id,
         AvailabilityTier = entry.AvailabilityTier,
@@ -265,6 +268,14 @@ end
 
 local function rank(rarity) return Recruitment.RARITIES[rarity].Rank end
 
+local function has_tier_at_least(odds, rarity)
+  local floor_rank = rank(rarity)
+  for tier in pairs(odds.Tiers) do
+    if rank(tier) >= floor_rank then return true end
+  end
+  return false
+end
+
 -- The returned object is deliberately the sole odds source for both UI and RNG.
 function Recruitment.GetProductionOdds(catalog, availability_tier, defeat_affinity,
     unlocked, rarity_floor, unowned_only)
@@ -336,8 +347,8 @@ function Recruitment.GetStatus(meta, catalog, affinity_limit, availability_tier,
   local duplicates = meta.Recruitment.ConsecutiveDuplicates
   assert(is_integer(duplicates) and duplicates >= 0,
     'invalid duplicate counter')
-  local epic_available = base_odds.Tiers.epic ~= nil or base_odds.Tiers.mythic ~= nil
-  local mythic_available = base_odds.Tiers.mythic ~= nil
+  local epic_available = has_tier_at_least(base_odds, 'epic')
+  local mythic_available = has_tier_at_least(base_odds, 'mythic')
   local epic_due = (meta.Recruitment.SubEpicMisses or 0) >= 24 and epic_available
   local mythic_due = (meta.Recruitment.NonMythicMisses or 0) >= 99 and mythic_available
   local floor = mythic_due and 'mythic' or (epic_due and 'epic' or 'common')
@@ -459,8 +470,8 @@ function Recruitment.PlanBatch(meta, catalog, count, next_int, availability_tier
   for index = 1, count do
     local base_odds = Recruitment.GetProductionOdds(catalog, availability_tier,
       meta.DefeatAffinity, shadow_unlocked)
-    local epic_available = base_odds.Tiers.epic ~= nil or base_odds.Tiers.mythic ~= nil
-    local mythic_available = base_odds.Tiers.mythic ~= nil
+    local epic_available = has_tier_at_least(base_odds, 'epic')
+    local mythic_available = has_tier_at_least(base_odds, 'mythic')
     local epic_pity = sub_epic >= 24 and epic_available
     local mythic_pity = non_mythic >= 99 and mythic_available
     local floor = mythic_pity and 'mythic' or (epic_pity and 'epic' or 'common')
@@ -503,10 +514,12 @@ function Recruitment.PlanBatch(meta, catalog, count, next_int, availability_tier
       table.sort(shadow_unlocked)
     end
     if epic_available then
-      sub_epic = (selection.Rarity == 'epic' or selection.Rarity == 'mythic') and 0 or math.min(24, sub_epic + 1)
+      sub_epic = rank(selection.Rarity) >= rank('epic') and 0 or
+        math.min(24, sub_epic + 1)
     end
     if mythic_available then
-      non_mythic = selection.Rarity == 'mythic' and 0 or math.min(99, non_mythic + 1)
+      non_mythic = rank(selection.Rarity) >= rank('mythic') and 0 or
+        math.min(99, non_mythic + 1)
     end
   end
   return {
@@ -544,10 +557,14 @@ local function apply_result(meta, transaction, owned, historical)
       math.min(3, meta.Recruitment.ConsecutiveDuplicates + 1)
   end
   if transaction.EpicTierAvailable then
-    meta.Recruitment.SubEpicMisses = (transaction.Rarity == 'epic' or transaction.Rarity == 'mythic') and 0 or math.min(24, (meta.Recruitment.SubEpicMisses or 0) + 1)
+    meta.Recruitment.SubEpicMisses =
+      rank(transaction.Rarity) >= rank('epic') and 0 or
+      math.min(24, (meta.Recruitment.SubEpicMisses or 0) + 1)
   end
   if transaction.MythicTierAvailable then
-    meta.Recruitment.NonMythicMisses = transaction.Rarity == 'mythic' and 0 or math.min(99, (meta.Recruitment.NonMythicMisses or 0) + 1)
+    meta.Recruitment.NonMythicMisses =
+      rank(transaction.Rarity) >= rank('mythic') and 0 or
+      math.min(99, (meta.Recruitment.NonMythicMisses or 0) + 1)
   end
   meta.Recruitment.TotalPulls = transaction.PullNumber
   local history = meta.Recruitment.RecentResults
@@ -690,20 +707,16 @@ function Recruitment.PresentPendingReveal(pending, automated, auto_dismiss)
   Recruitment.ValidateRevealResources()
 
   local species_name, message = reveal_message(pending)
-  -- This state is usable by custom-menu capable builds; dialogue remains the
-  -- complete fallback for older engine contracts.
-  local presentation = { State = 'reveal', Token = Recruitment.RARITY_TOKENS[pending.Rarity],
-    ReducedFlash = SV and SV.EOTA and SV.EOTA.Meta and SV.EOTA.Meta.Recruitment and
-      SV.EOTA.Meta.Recruitment.ReducedFlash == true }
+  -- Emergency dialogue fallback only. Production presentation is owned by the
+  -- Ground-map Resonance Chamber and the engine patch exposes Archive/status
+  -- text only.
+  local reduced_flash = SV and SV.EOTA and SV.EOTA.Meta and
+    SV.EOTA.Meta.Recruitment and
+    SV.EOTA.Meta.Recruitment.ReducedFlash == true
   if not automated then
-    local intent = xatu_ui('reveal', species_name, '', message,
-      { { Text = message, Rarity = pending.Rarity } }, presentation.ReducedFlash)
-    if intent == 'skip' or intent == 'ack' or intent == 'cancel' then
-      return message, intent
-    end
     local xatu = CH('Xatu')
     if xatu ~= nil then GROUND:CharSetEmote(xatu, 'glowing', 3) end
-    if not presentation.ReducedFlash then SOUND:PlayFanfare('Fanfare/Treasure') end
+    if not reduced_flash then SOUND:PlayFanfare('Fanfare/Treasure') end
     GAME:WaitFrames(24)
     UI:SetSpeaker(species_name, true, pending.Species, 0, 'normal', Gender.Unknown)
     UI:SetSpeakerEmotion(pending.Duplicate and 'Worried' or 'Happy', false)
@@ -726,32 +739,6 @@ function Recruitment.PresentPendingReveal(pending, automated, auto_dismiss)
     ' automated=' .. tostring(automated) ..
     ' auto_dismiss=' .. tostring(auto_dismiss))
   return message
-end
-
-function Recruitment.PresentPendingBatch(envelope)
-  if type(envelope) ~= 'table' or type(envelope.Results) ~= 'table' or
-      #envelope.Results ~= 5 or envelope.NextRevealIndex ~= 1 then
-    return nil
-  end
-  Recruitment.ValidateRevealResources()
-  local cards, names = {}, {}
-  for index = 1, #envelope.Results do
-    local result = envelope.Results[index]
-    local species_name, message = reveal_message(result)
-    cards[index] = { Text = message, Rarity = result.Rarity }
-    names[index] = species_name
-  end
-  local title = STRINGS.MapStrings['Recruitment_Menu_Draw_Five'] or 'Xatu'
-  local prompt = STRINGS.MapStrings['Recruitment_Amber_Tear_Hint'] or ''
-  local summary_format = STRINGS.MapStrings['Recruitment_Five_Summary'] or '{0}'
-  local summary = STRINGS:Format(summary_format, table.concat(names, ', '))
-  local reduced = SV.EOTA.Meta.Recruitment.ReducedFlash == true
-  local intent = xatu_ui(
-    'reveal', title, prompt, summary, cards, reduced)
-  if intent == 'ack' or intent == 'skip' or intent == 'cancel' then
-    return intent
-  end
-  return nil
 end
 
 function Recruitment.SetReducedFlash(meta, enabled)
@@ -835,7 +822,7 @@ function Recruitment.CompletePendingReveal()
 end
 
 -- A presentation acknowledgement is intentionally idempotent: stale callbacks
--- cannot consume a later card in the committed envelope.
+-- cannot consume a later result in the committed envelope.
 function Recruitment.AcknowledgeReveal(meta, transaction_id, pull_number)
   assert(type(meta) == 'table' and type(meta.Recruitment) == 'table', 'recruitment meta is missing')
   local envelope = meta.Recruitment.PendingReveal
@@ -853,30 +840,12 @@ function Recruitment.ReconcilePendingReveal(automated, auto_dismiss)
   local ok, err = State.Ensure()
   assert(ok, err)
   local last = nil
-  local envelope = SV.EOTA.Meta.Recruitment.PendingReveal
-  local batch_intent = nil
-  if not automated and not auto_dismiss and envelope ~= nil then
-    batch_intent = Recruitment.PresentPendingBatch(envelope)
-  end
-  if batch_intent ~= nil then
-    while SV.EOTA.Meta.Recruitment.PendingReveal ~= nil do
-      last = Recruitment.CompletePendingReveal()
-    end
-    return last, true
-  end
   while SV.EOTA.Meta.Recruitment.PendingReveal ~= nil do
     local pending = Recruitment.CurrentPendingResult(SV.EOTA.Meta)
-    local _, intent = Recruitment.PresentPendingReveal(
-      pending, automated, auto_dismiss)
+    Recruitment.PresentPendingReveal(pending, automated, auto_dismiss)
     last = Recruitment.CompletePendingReveal()
-    if intent == 'cancel' or intent == 'skip' then
-      while SV.EOTA.Meta.Recruitment.PendingReveal ~= nil do
-        last = Recruitment.CompletePendingReveal()
-      end
-      return last, true
-    end
   end
-  return last, false
+  return last
 end
 
 return Recruitment

@@ -26,13 +26,19 @@ function RitualAssets.PixelSize(map)
   return map.Width * scale, map.Height * scale
 end
 
+-- The imported sheets stop at mythic. Urecho is deliberately rendered as a
+-- synchronized cycle through these five existing colours, so adding the sixth
+-- gameplay tier does not create or regenerate any sprite sheet.
 RitualAssets.TIERS = { 'common', 'uncommon', 'rare', 'epic', 'mythic' }
+RitualAssets.RESULT_TIERS = {
+  'common', 'uncommon', 'rare', 'epic', 'mythic', 'urecho'
+}
 RitualAssets.ALL_TIERS = {
   'dormant', 'common', 'uncommon', 'rare', 'epic', 'mythic'
 }
 
 RitualAssets.TIER_INDEX = {
-  common = 1, uncommon = 2, rare = 3, epic = 4, mythic = 5
+  common = 1, uncommon = 2, rare = 3, epic = 4, mythic = 5, urecho = 6
 }
 
 -- Tiers at or above this index break through into the deep chamber.
@@ -42,22 +48,26 @@ RitualAssets.PILLAR_COUNT = 5
 
 -- Ring placement per chamber, in map pixels.
 --
--- These are not guesses.  Each source map's obstacle grid was measured
--- offline: the centre is the point furthest from any blocked cell, and the
--- radius leaves the pillar sprites clear of the walls.  The sources are
--- SHA-256 pinned by resonance_generator.lua, so their floor plans cannot
--- change without the generator refusing to run.
+-- These are runtime-verified visual centres of the authored rooms, not merely
+-- half the canvas dimensions.  Echo Cave's composition is deliberately
+-- weighted toward its lower clearing; Dragon Cave needs a small downward
+-- correction for its asymmetrical border.  The radius was measured against
+-- each source map's obstacle grid so all five pillar sprites remain clear of
+-- the walls.  The sources are SHA-256 pinned by resonance_generator.lua.
 --
---   echo_cave     504x312 px, largest free radius 96 px at (244, 260)
---   frigid_cavern 480x360 px, largest free radius 112 px at (212, 236)
+--   echo_cave     504x360 px, visual centre (244, 244)
+--   frigid_cavern 480x360 px, visual centre (240, 180)
+--   dragon_cave   456x312 px, visual centre (224, 212)
 --
 -- The player stands due south on the ring line, in the gap between pillars 3
 -- and 4, so the formation opens toward them.
 RitualAssets.CHAMBERS = {
   outer = { CenterX = 244, CenterY = 244, Radius = 88,
             WidthPX = 504, HeightPX = 360 },
-  deep  = { CenterX = 212, CenterY = 236, Radius = 96,
-            WidthPX = 480, HeightPX = 360 }
+  deep  = { CenterX = 240, CenterY = 180, Radius = 96,
+            WidthPX = 480, HeightPX = 360 },
+  urecho = { CenterX = 224, CenterY = 212, Radius = 72,
+             WidthPX = 456, HeightPX = 312 }
 }
 
 -- Nominal drawn size per role, taken from the source sheets.  Object colliders
@@ -95,7 +105,8 @@ RitualAssets.SOUNDS = {
     uncommon = 'Fanfare/Promotion',
     rare = 'Fanfare/Promotion',
     epic = 'Fanfare/Treasure',
-    mythic = 'Fanfare/Treasure'
+    mythic = 'Fanfare/Treasure',
+    urecho = 'Fanfare/Treasure'
   }
 }
 

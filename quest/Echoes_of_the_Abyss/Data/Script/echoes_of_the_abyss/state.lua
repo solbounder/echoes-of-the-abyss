@@ -47,7 +47,8 @@ local RECRUITMENT_REFUND_PERCENT = {
   uncommon = 35,
   rare = 50,
   epic = 75,
-  mythic = 100
+  mythic = 100,
+  urecho = 100
 }
 
 local LEGACY_RELICS = {

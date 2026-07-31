@@ -58,11 +58,11 @@
   <data name="Recruitment_Menu_Draw" xml:space="preserve"><value>Einen Resonanzruf durchführen</value></data>
   <data name="Recruitment_Menu_Draw_Five" xml:space="preserve"><value>Fünf Resonanzrufe durchführen (Xatu Stufe 3)</value></data>
   <data name="Recruitment_Menu_Odds" xml:space="preserve"><value>Chancen und Affinitätsboni ansehen</value></data>
-  <data name="Recruitment_Menu_Preview" xml:space="preserve"><value>Alle Seltenheitsanimationen ansehen (kostenlos)</value></data>
-  <data name="Recruitment_Preview_Title" xml:space="preserve"><value>Xatus kostenlose Animationsvorschau</value></data>
-  <data name="Recruitment_Preview_Unavailable" xml:space="preserve"><value>Die native Animationsvorschau ist in dieser Laufzeit nicht verfügbar.</value></data>
+  <data name="Recruitment_Menu_Preview" xml:space="preserve"><value>Alle sechs Kammerstufen proben (kostenlos)</value></data>
+  <data name="Recruitment_Preview_Title" xml:space="preserve"><value>Xatus kostenlose Kammerprobe</value></data>
+  <data name="Recruitment_Preview_Unavailable" xml:space="preserve"><value>Für die Kammerprobe wird mindestens ein Teammitglied benötigt.</value></data>
   <data name="Recruitment_Amber_Tear_Hint" xml:space="preserve"><value>Eine Amberträne wird im Dungeon benutzt. Sie erhöht auf der aktuellen Ebene die Chance, dass besiegte Pokémon sich anschließen; Xatus Resonanzruf beeinflusst sie nicht.</value></data>
-  <data name="Recruitment_Status" xml:space="preserve"><value>Preis: {0} Poké · Geldbeutel: {1}[br]Garantie: {2}[br]Rekrutierbare Arten: {3} · Noch gesperrt: {4}[br]Seltenheitschancen: Häufig {5} · Ungewöhnlich {6} · Selten {7} · Episch {8} · Mythisch {9}[br]Stärkste Affinität: {10}</value></data>
+  <data name="Recruitment_Status" xml:space="preserve"><value>Preis: {0} Poké · Geldbeutel: {1}[br]Garantie: {2}[br]Rekrutierbare Arten: {3} · Noch gesperrt: {4}[br]Seltenheitschancen: Häufig {5} · Ungewöhnlich {6} · Selten {7} · Episch {8} · Mythisch {9} · Urecho {10}[br]Stärkste Affinität: {11}</value></data>
   <data name="Recruitment_Pity_Ready" xml:space="preserve"><value>Die nächste Ziehung garantiert eine noch gesperrte Art.</value></data>
   <data name="Recruitment_Pity_Progress" xml:space="preserve"><value>{0}/3 Duplikate in Folge bis zur Garantie</value></data>
   <data name="Recruitment_Pity_Deferred" xml:space="preserve"><value>Die Garantie für eine neue Art ist aktiv und wartet auf eine Seltenheit, die zur stärkeren aktiven Garantie passt.</value></data>
@@ -83,17 +83,18 @@
   <data name="Recruitment_ReducedFlash_Disable" xml:space="preserve"><value>Reduzierte Effekte sind gerade AN. Zu den vollen Effekten zurückkehren?</value></data>
   <data name="Recruitment_ReducedFlash_Enabled" xml:space="preserve"><value>Reduzierte Effekte sind jetzt AN. Künftige Rufe unterdrücken Blitze und stärker werdende Pulse.</value></data>
   <data name="Recruitment_ReducedFlash_Disabled" xml:space="preserve"><value>Reduzierte Effekte sind jetzt AUS. Künftige Rufe nutzen die volle Darstellung.</value></data>
-  <data name="Recruitment_Guarantee_Rules" xml:space="preserve"><value>Garantien: Das fünfte Ergebnis ist selten oder höher, falls die ersten vier es nicht waren · episch oder höher nach 24 geeigneten Fehlschlägen · mythisch nach 99 geeigneten Fehlschlägen. Die stärkste Garantie gewinnt, passende Garantien teilen ein Ergebnis und nicht verfügbare Zielstufen pausieren ihre Zähler.</value></data>
+  <data name="Recruitment_Guarantee_Rules" xml:space="preserve"><value>Garantien: Das fünfte Ergebnis ist selten oder höher, falls die ersten vier es nicht waren · episch oder höher nach 24 geeigneten Fehlschlägen · mythisch oder höher nach 99 geeigneten Fehlschlägen. Die stärkste Garantie gewinnt, passende Garantien teilen ein Ergebnis und nicht verfügbare Zielstufen pausieren ihre Zähler.</value></data>
   <data name="Recruitment_Recent_Title" xml:space="preserve"><value>Letzte fünf Rufe:</value></data>
   <data name="Recruitment_Recent_None" xml:space="preserve"><value>Noch kein Resonanzruf wurde aufgezeichnet.</value></data>
   <data name="Recruitment_Recent_Entry" xml:space="preserve"><value>#{0} · {1} · {2} · {3}</value></data>
   <data name="Recruitment_Recent_New" xml:space="preserve"><value>neue Art</value></data>
   <data name="Recruitment_Recent_Duplicate" xml:space="preserve"><value>Duplikat</value></data>
-  <data name="Recruitment_Rarity_Common" xml:space="preserve"><value>häufig</value></data>
-  <data name="Recruitment_Rarity_Uncommon" xml:space="preserve"><value>ungewöhnlich</value></data>
-  <data name="Recruitment_Rarity_Rare" xml:space="preserve"><value>selten</value></data>
-  <data name="Recruitment_Rarity_Epic" xml:space="preserve"><value>episch</value></data>
-  <data name="Recruitment_Rarity_Mythic" xml:space="preserve"><value>mythisch</value></data>
+  <data name="Recruitment_Rarity_Common" xml:space="preserve"><value>Häufig</value></data>
+  <data name="Recruitment_Rarity_Uncommon" xml:space="preserve"><value>Ungewöhnlich</value></data>
+  <data name="Recruitment_Rarity_Rare" xml:space="preserve"><value>Selten</value></data>
+  <data name="Recruitment_Rarity_Epic" xml:space="preserve"><value>Episch</value></data>
+  <data name="Recruitment_Rarity_Mythic" xml:space="preserve"><value>Mythisch</value></data>
+  <data name="Recruitment_Rarity_Urecho" xml:space="preserve"><value>Urecho</value></data>
   <data name="Kecleon_Welcome" xml:space="preserve"><value>Willkommen am Versorgungsstand von Echohafen! Kaufe, verkaufe oder lass dir ein frisches Sortiment zeigen.</value></data>
   <data name="Shop_MenuTitle" xml:space="preserve"><value>Kecleons Laden</value></data>
   <data name="Shop_Buy" xml:space="preserve"><value>Items kaufen</value></data>

@@ -1,41 +1,69 @@
 # Changelog
 
-## 0.8.7 - 2026-07-30
+## 0.8.8 - Urecho Resonance Call update
 
-- Xatu's Resonance Call is now presented as a staged in-engine ritual instead
-  of a single dialogue line. The player is drawn into a chamber where a ring of
-  five crystal pillars ignites one step per rarity tier, and the recruited
-  species appears as a real character sprite rather than a drawn card.
-- Epic and Mythic calls break through into a second, deeper chamber with arcs
-  between the pillars and a camera shake. `Ritual.CONFIG.TwoStage = false`
-  keeps the whole ritual in the outer chamber.
-- Occasionally the ladder stalls one step short before breaking through. The
-  variant is derived from the committed result, never from `Save.Rand`, so an
-  interrupted reveal replays identically and future pulls are unaffected.
-- Duplicates stage as a cold blue echo with no fanfare and no chamber
-  transition, so they can never be mistaken for a new species.
-- The reveal is skippable, and holding the hurry input speeds it up; both use
-  the same inputs as the Abyss route travel skip.
-- Recruitment selection, pricing, pity, refunds and the `PendingReveal`
-  envelope are unchanged. The ritual is presentation only: it never rolls,
-  never saves, and falls back to the previous dialogue reveal if any staging
-  call fails.
-- New sprites are deterministic recolors of already-vendored decoration sheets
-  (`tools/New-RitualRecolors.py`); no new artwork was authored.
-- Added `tools/test/ritual_spec.lua`, an offline harness that drives the
-  director against engine stubs and proves the staging only touches objects the
-  map generator actually places.
+- Added Urecho as a sixth visible tier with a 1% base rate, its own guarantee
+  behavior, full duplicate refund, six-pip prism marker, and third chamber.
+- Rebalanced the complete visible rarity ladder to 50/25/15/6/3/1 while
+  retaining compatible five-call, Epic, and Mythic guarantees.
+- Centered the ritual staging, made the recruited Pokemon sprite visible,
+  restored the standard lower result dialogue, and clear each reveal before
+  a consecutive call begins.
+- Added a non-persisting six-tier chamber preview and kept reduced flash
+  focused on full-screen flashes without hiding ritual information.
+- Hardened crash/resume so an interrupted reveal neither rerolls nor grants
+  twice.
 
-- Reworked Xatu's Resonance Call into a rarity-first system with visible
-  Common, Uncommon, Rare, Epic and Mythic tiers at 60/25/10/4/1 base rates.
-- Added a guaranteed Rare-or-higher result to five-calls, persistent
-  Epic-or-higher and Mythic hard pity, and compatible guarantee stacking.
-- Added the Resonance Archive with effective live rates, pity progress,
-  availability and recent results.
-- Added an accessible crystal reveal with five distinct shape/pip markers,
-  a visible persistent reduced-effects option, skip support, and a safe Lua
-  fallback.
-- Added crash-safe schema-11 migration and idempotent reveal
-  acknowledgement.
-- Added the optional desktop/Android RogueEssence presentation capability
-  `xatu_gacha_ui_v1` without changing EOTA runtime contract 3.
+## 0.8.7 - Xatu Resonance gacha update
+
+- Reworked Xatu's Resonance Call into visible Common, Uncommon, Rare, Epic,
+  and Mythic tiers at fixed 60/25/10/4/1 base rates.
+- Added Rare-or-higher five-call protection, Epic/Mythic hard pity, compatible
+  guarantee stacking, and a three-duplicate new-species latch.
+- Added an archive with effective odds, pity progress, recent results, and a
+  persistent reduced-effects option.
+- Added rarity-scaled crystal reveals through an optional desktop/Android
+  presentation capability with a complete Lua fallback.
+- Migrated recruitment state crash-safely to schema 11.
+
+## 0.8.6 - DX playtest and Android contract update
+
+- Added DX/Rainbow Gummis and one equipable Special Skill per Pokemon.
+- Completed the Dungeon/Cafe flow and clarified Noctowl mission settings,
+  outcomes, thank-you dialogue, and reward presentation.
+- Incorporated relevant playtest fixes for combat, IQ, evolution, EXP, and
+  mission guards.
+- Ships with the audited Android Player 0.1.11 / versionCode 12 contract-3
+  update; install it over the existing app without uninstalling.
+
+## 0.8.2 - Approved Abyss artwork integration
+
+- Integrated the accepted vertical Abyss concept as the actual engine-native
+  GroundMap tileset instead of merely recording its source hash.
+- Realigned dungeon targets and the scripted descent with the visible route.
+- Added regression checks that require all 3,024 base tiles to reference the
+  approved `EOTA_Abyss_Concept` sheet.
+
+## 0.8.1 - Abyss map load hotfix
+
+- Fixed the Abyss selection map immediately fading to black because its
+  generated `ActiveChar` value could not be deserialized by RogueEssence.
+- Added a real-engine regression probe that enters the 42x72 map and verifies
+  both required entry markers after deserialization.
+
+## 0.8.0 - Abyss campaign update
+
+- Vertical, one-sided Abyss dungeon-selection map with camera-guided selection.
+- Thirteen main dungeons plus six unlockable secret dungeons and challenge rules.
+- Friend Area map flow, recruitment progression, and expanded campaign balancing.
+- Secret-room generation and escape handling hardened against inaccessible layouts.
+- Shoulder-button marking and select-all support for controller and Android play.
+- Eight-patch attested runtime plus deterministic Windows, Quest-source, and Android update packages.
+
+## 0.7.0 - Public playtest
+
+- Persistent thirteen-dungeon campaign and Echohaven hub.
+- Quest-native progression, recruitment, facilities, storage, and save migration.
+- Directed story scenes and localized English/German dialogue.
+- Attested Windows x64 sidecar runtime for PMDO 0.8.12.
+- Deterministic player and quest-source packages with per-file verification.
