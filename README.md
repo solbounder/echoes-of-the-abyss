@@ -1,32 +1,26 @@
 # Echoes of the Abyss
 
-Public release `v0.8.10` for Pokemon Mystery Dungeon: Origins (PMDO) `0.8.12`
-on ARM64 Android 13+.
+Public release `v0.8.11` for Pokemon Mystery Dungeon: Origins (PMDO) `0.8.12`.
 
 ## Spielen (Deutsch)
 
-1. Installiere oder aktualisiere den PMDO Android Player auf `v0.1.14`.
-2. Lade im [GitHub Release v0.8.10](https://github.com/solbounder/echoes-of-the-abyss/releases/tag/v0.8.10)
-   `Echoes-of-the-Abyss-Android-Quest-Update-v0.8.10.zip` herunter.
-3. Importiere das ZIP im Android Player als Mod-ZIP und aktiviere die Quest.
-4. Auf einem AYN Thor kann alternativ das kombinierte
-   `Echoes-of-the-Abyss-Android-Thor-Update-v0.8.10.zip` verwendet werden.
+1. Lade im [GitHub Release v0.8.11](https://github.com/solbounder/echoes-of-the-abyss/releases/tag/v0.8.11)
+   `Echoes-of-the-Abyss-Quest-Update-v0.8.11.zip` herunter.
+2. Ersetze damit die bestehende Quest oder importiere das ZIP als Mod-ZIP.
+3. Aktiviere die aktualisierte Quest und setze deinen Spielstand fort.
 
-Spielstaende werden durch das Update nicht ersetzt. Bei einem App-Update darf
-der Android Player nicht deinstalliert werden, damit importierte Laufzeit,
-Mods, Einstellungen und Spielstaende erhalten bleiben.
+Spielstaende werden durch das Update nicht ersetzt. Dieser EOTA-Hotfix
+veroeffentlicht kein Android-Player-APK und kein kombiniertes Thor-Paket.
 
 ## Play (English)
 
-1. Install or update PMDO Android Player to `v0.1.14`.
-2. Download `Echoes-of-the-Abyss-Android-Quest-Update-v0.8.10.zip` from the
-   [v0.8.10 GitHub release](https://github.com/solbounder/echoes-of-the-abyss/releases/tag/v0.8.10).
-3. Import the ZIP as a mod ZIP in Android Player and activate the Quest.
-4. AYN Thor users may instead use the combined
-   `Echoes-of-the-Abyss-Android-Thor-Update-v0.8.10.zip`.
+1. Download `Echoes-of-the-Abyss-Quest-Update-v0.8.11.zip` from the
+   [v0.8.11 GitHub release](https://github.com/solbounder/echoes-of-the-abyss/releases/tag/v0.8.11).
+2. Replace the existing Quest or import the ZIP as a mod ZIP.
+3. Activate the updated Quest and continue your save.
 
-The update does not replace save data. Do not uninstall Android Player during
-an app update, so the imported runtime, mods, settings, and saves remain intact.
+The update does not replace save data. This EOTA hotfix does not publish an
+Android Player APK or a combined Thor package.
 
 ## Source and feedback
 

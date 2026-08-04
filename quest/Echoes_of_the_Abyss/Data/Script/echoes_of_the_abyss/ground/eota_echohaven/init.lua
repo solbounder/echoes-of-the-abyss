@@ -1233,6 +1233,7 @@ function eota_echohaven.Enter(map)
   State.AssertHubClean()
   local intro_result = Intro.EnterHub('Enter')
   if intro_result.Transitioned then return end
+  Ritual.ConsumeHubReturn()
   local abyss_return_source = nil
   if EOTA.AbyssReturnPending ~= nil then
     abyss_return_source = EOTA.AbyssReturnPending

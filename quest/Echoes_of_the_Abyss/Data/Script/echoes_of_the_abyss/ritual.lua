@@ -28,6 +28,7 @@ Ritual.URECHO_MAP = 'eota_resonance_urecho'
 Ritual.CHAMBER_MARKER = 'entrance'
 Ritual.HUB_MAP = 'eota_echohaven'
 Ritual.HUB_MARKER = 'entrance'
+Ritual.HUB_MUSIC = 'Base Town.ogg'
 Ritual.SPAWNER = 'ASSEMBLY_1'
 
 -- The player is returned beside Xatu rather than at the town entrance, so the
@@ -849,15 +850,18 @@ function Ritual.ConsumeHubReturn()
   if EOTA.RitualReturnPending ~= true then return false end
   EOTA.RitualReturnPending = nil
   local player = CH('PLAYER')
+  local teleported = false
   if player ~= nil then
-    pcall(function()
+    teleported = pcall(function()
       GROUND:TeleportTo(player, Ritual.HUB_RETURN_X, Ritual.HUB_RETURN_Y,
         Direction.Up)
     end)
   end
   GAME:MoveCamera(0, 0, 1, true)
+  SOUND:PlayBGM(Ritual.HUB_MUSIC, true)
   GAME:CutsceneMode(false)
-  PrintInfo('[EOTA] ritual_hub_return')
+  PrintInfo('[EOTA] ritual_hub_return teleported=' .. tostring(teleported) ..
+    ' music=' .. Ritual.HUB_MUSIC .. ' input=true')
   return true
 end
 

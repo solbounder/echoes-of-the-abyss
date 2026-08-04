@@ -9,6 +9,8 @@ $recruitment = [IO.File]::ReadAllText((Join-Path $scriptRoot 'recruitment.lua'))
 $menu = [IO.File]::ReadAllText((Join-Path $scriptRoot 'recruitment_menu.lua'))
 $ritual = [IO.File]::ReadAllText((Join-Path $scriptRoot 'ritual.lua'))
 $townHub = [IO.File]::ReadAllText((Join-Path $scriptRoot 'town_hub.lua'))
+$hubInit = [IO.File]::ReadAllText((Join-Path $scriptRoot `
+    'ground\eota_echohaven\init.lua'))
 
 foreach ($needle in @(
     'DrawableCount = 465',
@@ -64,12 +66,26 @@ foreach ($needle in @(
 }
 foreach ($needle in @(
     "URECHO_MAP = 'eota_resonance_urecho'",
+    "HUB_MUSIC = 'Base Town.ogg'",
     "state.Beat = 'urecho_reignition'",
     'function Ritual.BeginPreview(',
+    'SOUND:PlayBGM(Ritual.HUB_MUSIC, true)',
+    'GAME:CutsceneMode(false)',
     "result.Rarity == 'urecho'")) {
     if (-not $ritual.Contains($needle)) {
         throw "Resonance ritual is missing '$needle'."
     }
+}
+$hubEnter = $hubInit.IndexOf('function eota_echohaven.Enter(map)',
+    [StringComparison]::Ordinal)
+$hubReturn = $hubInit.IndexOf('Ritual.ConsumeHubReturn()', $hubEnter,
+    [StringComparison]::Ordinal)
+$hubFade = $hubInit.IndexOf(
+    'if intro_result.HandledFade ~= true then GAME:FadeIn(20) end', $hubEnter,
+    [StringComparison]::Ordinal)
+if ($hubEnter -lt 0 -or $hubReturn -lt $hubEnter -or $hubFade -lt 0 -or
+    $hubReturn -gt $hubFade) {
+    throw 'Echohaven does not restore the ritual position, music, and input before fading in.'
 }
 foreach ($forbidden in @(
     'BuildPreviewCards', 'OpenXatuGacha', 'WaitXatuGacha',

@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.8.11 - Resonance return hotfix
+
+- Fixed the return from Xatu's Resonance Chamber after a five-call batch.
+- Restored the position beside Xatu, town music, camera, movement, and menus.
+- Published only the EOTA Quest update; no Android Player or APK is included.
+
 ## 0.8.10 - Controller shortcut hotfix
 
 - Moved the skill preview to ZL+R while the skills overlay is active.
