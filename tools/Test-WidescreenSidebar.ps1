@@ -10,12 +10,12 @@ $patchRoot = Join-Path $repoRoot 'patches\rogueessence'
 $manifest = Get-Content -LiteralPath (Join-Path $patchRoot 'series.json') -Raw |
     ConvertFrom-Json
 $patches = @($manifest.Patches)
-if ($manifest.SchemaVersion -ne 1 -or $patches.Count -ne 15 -or
+if ($manifest.SchemaVersion -ne 1 -or $patches.Count -ne 16 -or
     [string]$patches[12].File -cne
         '0013-feat-add-Xatu-Resonance-Archive-capability.patch' -or
-    [string]$patches[14].File -cne
-        '0015-feat-add-registered-throwable-shortcut.patch') {
-    throw 'EOTA sidebar, Special Skills, Resonance Archive, and gameplay input fixes are not integrated into the locked fifteen-patch series.'
+    [string]$patches[15].File -cne
+        '0016-fix-move-skill-preview-to-ZL-plus-R.patch') {
+    throw 'EOTA sidebar, Special Skills, Resonance Archive, and gameplay input fixes are not integrated into the locked sixteen-patch series.'
 }
 
 $featureEntry = $patches[8]

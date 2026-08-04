@@ -2,8 +2,8 @@
   "SchemaVersion": 1,
   "Repository": "https://github.com/RogueCollab/RogueEssence.git",
   "BaselineCommit": "4961b2271bb0cace74f40f6a85e799e8e4848ace",
-  "ExpectedHead": "31698d2bcce91a88062dfc29694a0a486475e36a",
-  "ExpectedTree": "596fcb91882ddc975df34ab7d2b211a4bff4659a",
+  "ExpectedHead": "b7119150a5157d28a98b70f0e6e6b751b7067b9b",
+  "ExpectedTree": "45e217fa6692a58a86bc31c8f219e31102a12463",
   "CommitterName": "solbounder",
   "CommitterEmail": "305808360+solbounder@users.noreply.github.com",
   "Patches": [
@@ -81,6 +81,11 @@
       "File": "0015-feat-add-registered-throwable-shortcut.patch",
       "Commit": "31698d2bcce91a88062dfc29694a0a486475e36a",
       "SHA256": "B78B2DD4C92E85D75A65992EE027158E0016BDB5B5BFD8242F49C3F4E930DDEF"
+    },
+    {
+      "File": "0016-fix-move-skill-preview-to-ZL-plus-R.patch",
+      "Commit": "b7119150a5157d28a98b70f0e6e6b751b7067b9b",
+      "SHA256": "C8BCE613D7A657858B54E94A0205F5B2AD74F0CC12C765CE2095CA61860C217B"
     }
   ]
 }

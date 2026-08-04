@@ -43,5 +43,6 @@ means the Quest uses its complete Lua dialogue fallback.
 
 Patch 0014 turns the first directional press of an immobilized character into
 a wait action. A held direction does not repeatedly advance turns. Patch 0015
-lets players favorite one throwable from the bag and use it with ZL+ZR. The
-existing ZR skill preview remains unchanged when no throwable is registered.
+lets players favorite one throwable from the bag and use it with ZL+ZR. Patch
+0016 moves the skill preview to ZL+R so quick throw and preview remain available
+at the same time; R alone still cycles the active team leader.

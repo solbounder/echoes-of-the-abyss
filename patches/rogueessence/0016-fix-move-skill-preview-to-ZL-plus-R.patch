@@ -1,0 +1,51 @@
+From b7119150a5157d28a98b70f0e6e6b751b7067b9b Mon Sep 17 00:00:00 2001
+From: solbounder <305808360+solbounder@users.noreply.github.com>
+Date: Tue, 4 Aug 2026 07:53:53 +0200
+Subject: [PATCH] fix: move skill preview to ZL plus R
+
+---
+ RogueEssence/Dungeon/DungeonScene.cs    | 2 +-
+ RogueEssence/Menu/Notices/HotkeyMenu.cs | 9 +++++----
+ 2 files changed, 6 insertions(+), 5 deletions(-)
+
+diff --git a/RogueEssence/Dungeon/DungeonScene.cs b/RogueEssence/Dungeon/DungeonScene.cs
+index 57634b2e..f676d6bd 100644
+--- a/RogueEssence/Dungeon/DungeonScene.cs
++++ b/RogueEssence/Dungeon/DungeonScene.cs
+@@ -494,7 +494,7 @@ namespace RogueEssence.Dungeon
+                             else
+                                 GameManager.Instance.SE("Menu/Cancel");
+                         }
+-                        else if (String.IsNullOrEmpty(ActiveTeam.RegisteredItem) && input[FrameInput.InputType.SkillPreview])
++                        else if (input[FrameInput.InputType.LeaderSwapForth])
+                         {
+                             previewing = true;
+                             int skillIndex = ProcessSkillInput(input, true);
+diff --git a/RogueEssence/Menu/Notices/HotkeyMenu.cs b/RogueEssence/Menu/Notices/HotkeyMenu.cs
+index c853b2ee..1a3753bf 100644
+--- a/RogueEssence/Menu/Notices/HotkeyMenu.cs
++++ b/RogueEssence/Menu/Notices/HotkeyMenu.cs
+@@ -107,15 +107,16 @@ namespace RogueEssence.Menu
+         public void UpdateControls()
+         {
+             ExplorerTeam team = DataManager.Instance.Save.ActiveTeam;
+-            string control = DiagManager.Instance.GetControlString(FrameInput.InputType.SkillPreview);
++            string previewControl = DiagManager.Instance.GetControlString(FrameInput.InputType.LeaderSwapForth);
++            string controlText = previewControl + " [color=#FFFF00]" + Text.FormatKey("MENU_SKILL_PREVIEW") + "[color]";
+             if (!String.IsNullOrEmpty(team.RegisteredItem))
+             {
+                 int itemSlot = team.GetRegisteredItemSlot();
+                 InvItem item = itemSlot > -1 ? team.GetInv(itemSlot) : new InvItem(team.RegisteredItem, false, 0);
+-                menuText.SetText(control + ": " + item.GetDisplayName());
++                string itemControl = DiagManager.Instance.GetControlString(FrameInput.InputType.SkillPreview);
++                controlText += " | " + itemControl + ": " + item.GetDisplayName();
+             }
+-            else
+-                menuText.SetText(control + " [color=#FFFF00]" + Text.FormatKey("MENU_SKILL_PREVIEW") + "[color]");
++            menuText.SetText(controlText);
+             int textLength = MathUtils.DivUp(menuText.GetTextLength(), 4) * 4;
+             Bounds = Rect.FromPoints(new Loc(GraphicsManager.ScreenWidth - textLength - 16 - GraphicsManager.MenuBG.TileWidth, 24), new Loc(GraphicsManager.ScreenWidth + GraphicsManager.MenuBG.TileWidth, 24 + LINE_HEIGHT + GraphicsManager.MenuBG.TileHeight * 2));
+             menuText.Loc = new Loc(Bounds.Width - GraphicsManager.MenuBG.TileWidth * 2, GraphicsManager.MenuBG.TileHeight);
+-- 
+2.51.1.windows.1
+

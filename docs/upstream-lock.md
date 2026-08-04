@@ -15,7 +15,7 @@ for the supported vertical-slice baseline.
 | RogueEssence | https://github.com/RogueCollab/RogueEssence.git | `4961b2271bb0cace74f40f6a85e799e8e4848ace` |
 | RogueElements | https://github.com/audinowho/RogueElements.git | `a3869ec8f451ada25efdb453b85281fd098c1671` |
 
-EOTA's release tooling adds exactly fifteen narrow product patches to the locked
+EOTA's release tooling adds exactly sixteen narrow product patches to the locked
 RogueEssence baseline:
 
 | Patch | Commit |
@@ -35,6 +35,7 @@ RogueEssence baseline:
 | Xatu Resonance Archive reader | `5c145de63e6cec2d63794a234cbbd4899bc7bd9a` |
 | Immobilized directional-tap wait | `43aaee1f6aff816cc62374c2fa0b187aabcf94da` |
 | Registered throwable ZL+ZR shortcut | `31698d2bcce91a88062dfc29694a0a486475e36a` |
+| Skill preview moved to ZL+R | `b7119150a5157d28a98b70f0e6e6b751b7067b9b` |
 
 The exact mail-formatted patches, their SHA-256 hashes, order, resulting head,
 and resulting tree are locked in `patches/rogueessence/series.json`.

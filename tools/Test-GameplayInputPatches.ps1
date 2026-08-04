@@ -18,7 +18,7 @@ try {
     $manifest = [IO.File]::ReadAllText((Join-Path $PatchRoot 'series.json')) |
         ConvertFrom-Json
     $patches = @($manifest.Patches)
-    if ($patches.Count -ne 15 -or
+    if ($patches.Count -ne 16 -or
         [string]$patches[13].File -cne
             '0014-fix-consume-immobilized-movement-taps.patch' -or
         [string]$patches[13].Commit -cne
@@ -26,8 +26,12 @@ try {
         [string]$patches[14].File -cne
             '0015-feat-add-registered-throwable-shortcut.patch' -or
         [string]$patches[14].Commit -cne
-            '31698d2bcce91a88062dfc29694a0a486475e36a') {
-        throw 'The two gameplay input patches are not locked at positions 14 and 15.'
+            '31698d2bcce91a88062dfc29694a0a486475e36a' -or
+        [string]$patches[15].File -cne
+            '0016-fix-move-skill-preview-to-ZL-plus-R.patch' -or
+        [string]$patches[15].Commit -cne
+            'b7119150a5157d28a98b70f0e6e6b751b7067b9b') {
+        throw 'The gameplay input patches are not locked at positions 14 through 16.'
     }
 
     $fakePmdc = Join-Path $testRoot 'PMDC'
@@ -50,6 +54,7 @@ try {
         'FocusedCharacter.CantWalk && input.Direction != Dir8.None && input.Direction != input.PrevDirection',
         'new GameAction(GameAction.ActionType.Wait, Dir8.None)',
         'input.JustPressed(FrameInput.InputType.SkillPreview)',
+        'input[FrameInput.InputType.LeaderSwapForth]',
         'ActiveTeam.GetRegisteredItemSlot()',
         'new GameAction(GameAction.ActionType.Throw, Dir8.None, itemSlot)')) {
         if ($dungeon.IndexOf($needle, [StringComparison]::Ordinal) -lt 0) {
@@ -79,7 +84,9 @@ try {
 
     foreach ($needle in @(
         'team.GetRegisteredItemSlot()',
-        'menuText.SetText(control + ": " + item.GetDisplayName())',
+        'GetControlString(FrameInput.InputType.LeaderSwapForth)',
+        'GetControlString(FrameInput.InputType.SkillPreview)',
+        'controlText += " | " + itemControl + ": " + item.GetDisplayName()',
         'Text.FormatKey("MENU_SKILL_PREVIEW")')) {
         if ($hotkey.IndexOf($needle, [StringComparison]::Ordinal) -lt 0) {
             throw "Registered throwable hotkey notice is missing '$needle'."
@@ -91,7 +98,8 @@ try {
         HeldDirectionRepeats = $false
         RegisteredThrowable = 'bag favorite by item ID'
         QuickThrow = 'ZL plus newly pressed ZR'
-        SkillPreviewFallback = $true
+        SkillPreview = 'ZL plus R with or without a registered item'
+        LeaderSwap = 'R alone remains unchanged'
         Passed = $true
     }
 } finally {

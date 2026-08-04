@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.8.10 - Controller shortcut hotfix
+
+- Moved the skill preview to ZL+R while the skills overlay is active.
+- Kept ZL+ZR as the registered throwable shortcut and R alone as leader swap.
+- Updated the bundled Android Player to v0.1.14 / versionCode 19.
+
 ## 0.8.9 - Gameplay shortcut update
 
 - Made an attempted movement while immobilized consume one turn on the initial
