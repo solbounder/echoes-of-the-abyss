@@ -1,0 +1,24 @@
+From 43aaee1f6aff816cc62374c2fa0b187aabcf94da Mon Sep 17 00:00:00 2001
+From: solbounder <305808360+solbounder@users.noreply.github.com>
+Date: Tue, 4 Aug 2026 12:00:00 +0200
+Subject: [PATCH 14/15] fix: consume immobilized movement taps
+
+---
+ RogueEssence/Dungeon/DungeonScene.cs | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/RogueEssence/Dungeon/DungeonScene.cs b/RogueEssence/Dungeon/DungeonScene.cs
+index b817bf404244fbc1836d57224ba0e78f4950bfbf..31f80f28f778a89c877a881cfd08dee51f0ecfd2 100644
+--- a/RogueEssence/Dungeon/DungeonScene.cs
++++ b/RogueEssence/Dungeon/DungeonScene.cs
+@@ -553,6 +553,10 @@ namespace RogueEssence.Dungeon
+                             if (losTarget != Dir8.None && losTarget != FocusedCharacter.CharDir)
+                                 action = new GameAction(GameAction.ActionType.Dir, losTarget);
+                         }
++                        //An immobilized character treats the initial movement press as a wait.
++                        //Holding the direction does not keep advancing turns.
++                        else if (FocusedCharacter.CantWalk && input.Direction != Dir8.None && input.Direction != input.PrevDirection)
++                            action = new GameAction(GameAction.ActionType.Wait, Dir8.None);
+                         else if (input.Direction != Dir8.None)
+                         {
+                             //only move on an empty stomach when the key is pressed, not held

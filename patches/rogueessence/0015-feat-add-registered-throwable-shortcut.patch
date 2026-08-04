@@ -1,0 +1,145 @@
+From 31698d2bcce91a88062dfc29694a0a486475e36a Mon Sep 17 00:00:00 2001
+From: solbounder <305808360+solbounder@users.noreply.github.com>
+Date: Tue, 4 Aug 2026 12:01:00 +0200
+Subject: [PATCH 15/15] feat: add registered throwable shortcut
+
+---
+ RogueEssence/Dungeon/DungeonScene.cs      | 10 +++++++++-
+ RogueEssence/Dungeon/Team.cs              | 19 +++++++++++++++++++
+ RogueEssence/Menu/Items/ItemChosenMenu.cs | 13 +++++++++++++
+ RogueEssence/Menu/Notices/HotkeyMenu.cs   | 12 +++++++++++-
+ 4 files changed, 52 insertions(+), 2 deletions(-)
+
+diff --git a/RogueEssence/Dungeon/DungeonScene.cs b/RogueEssence/Dungeon/DungeonScene.cs
+index 31f80f28f778a89c877a881cfd08dee51f0ecfd2..57634b2eba1ef625567e39159d03c3d94f9bb1c0 100644
+--- a/RogueEssence/Dungeon/DungeonScene.cs
++++ b/RogueEssence/Dungeon/DungeonScene.cs
+@@ -486,7 +486,15 @@ namespace RogueEssence.Dungeon
+                         ProcessMinimapInput(input);
+                     else if (input[FrameInput.InputType.Skills])
+                     {
+-                        if (input[FrameInput.InputType.SkillPreview])
++                        if (!String.IsNullOrEmpty(ActiveTeam.RegisteredItem) && input.JustPressed(FrameInput.InputType.SkillPreview))
++                        {
++                            int itemSlot = ActiveTeam.GetRegisteredItemSlot();
++                            if (itemSlot > -1)
++                                action = new GameAction(GameAction.ActionType.Throw, Dir8.None, itemSlot);
++                            else
++                                GameManager.Instance.SE("Menu/Cancel");
++                        }
++                        else if (String.IsNullOrEmpty(ActiveTeam.RegisteredItem) && input[FrameInput.InputType.SkillPreview])
+                         {
+                             previewing = true;
+                             int skillIndex = ProcessSkillInput(input, true);
+diff --git a/RogueEssence/Dungeon/Team.cs b/RogueEssence/Dungeon/Team.cs
+index 1d734775181390e9834ef6222fadd4143ab8d9a4..f5cbdd757babc7c7d405c927e4a0aeda8b884585 100644
+--- a/RogueEssence/Dungeon/Team.cs
++++ b/RogueEssence/Dungeon/Team.cs
+@@ -400,6 +400,10 @@ namespace RogueEssence.Dungeon
+ 
+         public int MaxInv;
+ 
++        [JsonConverter(typeof(ItemConverter))]
++        [DataType(0, DataManager.DataType.Item, false)]
++        public string RegisteredItem;
++
+         public EventedList<Character> Assembly;
+ 
+         [JsonConverter(typeof(ItemStorageConverter))]
+@@ -425,6 +429,7 @@ namespace RogueEssence.Dungeon
+         [JsonConstructor]
+         public ExplorerTeam(bool initEvents) : base()
+         {
++            RegisteredItem = "";
+             Assembly = new EventedList<Character>();
+             BoxStorage = new List<InvItem>();
+             Storage = new Dictionary<string, int>();
+@@ -437,6 +442,7 @@ namespace RogueEssence.Dungeon
+         protected ExplorerTeam(ExplorerTeam other) : base(other)
+         {
+             MaxInv = other.MaxInv;
++            RegisteredItem = other.RegisteredItem;
+ 
+             Assembly = new EventedList<Character>();
+             foreach (Character chara in other.Assembly)
+@@ -461,6 +467,19 @@ namespace RogueEssence.Dungeon
+ 
+         public override Team Clone() { return new ExplorerTeam(this); }
+ 
++        public int GetRegisteredItemSlot()
++        {
++            if (String.IsNullOrEmpty(RegisteredItem))
++                return -1;
++
++            for (int ii = 0; ii < GetInvCount(); ii++)
++            {
++                if (GetInv(ii).ID == RegisteredItem)
++                    return ii;
++            }
++            return -1;
++        }
++
+         public void SetRank(string rank)
+         {
+             Rank = rank;
+diff --git a/RogueEssence/Menu/Items/ItemChosenMenu.cs b/RogueEssence/Menu/Items/ItemChosenMenu.cs
+index abcfc8658f553cbc818ff606758a39e6a3a59ff4..f8b753f370b8179eb00303b42975e76d1993e38f 100644
+--- a/RogueEssence/Menu/Items/ItemChosenMenu.cs
++++ b/RogueEssence/Menu/Items/ItemChosenMenu.cs
+@@ -191,6 +191,11 @@ namespace RogueEssence.Menu
+                         choices.Add(new MenuTextChoice(Text.FormatKey("MENU_ITEM_THROW"), ThrowAction));
+                 }
+             }
++            if (!held && entry.UsageType == ItemData.UseType.Throw)
++            {
++                bool registered = DataManager.Instance.Save.ActiveTeam.RegisteredItem == invItem.ID;
++                choices.Add(new MenuTextChoice(Text.FormatKey(registered ? "MENU_FAVORITE_OFF" : "MENU_FAVORITE"), RegisterAction));
++            }
+             if (entry.UsageType == ItemData.UseType.Learn)
+                 choices.Add(new MenuTextChoice(Text.FormatKey("MENU_INFO"), InfoAction));
+             if (GameManager.Instance.CurrentScene != DungeonScene.Instance)
+@@ -272,6 +277,14 @@ namespace RogueEssence.Menu
+             MenuManager.Instance.EndAction = DungeonScene.Instance.ProcessPlayerInput(new GameAction(GameAction.ActionType.Throw, Dir8.None, getItemUseSlot()));
+         }
+ 
++        private void RegisterAction()
++        {
++            ExplorerTeam team = DataManager.Instance.Save.ActiveTeam;
++            InvItem item = team.GetInv(slot);
++            team.RegisteredItem = team.RegisteredItem == item.ID ? "" : item.ID;
++            MenuManager.Instance.RemoveMenu();
++        }
++
+         private void InfoAction()
+         {
+             if (held)
+diff --git a/RogueEssence/Menu/Notices/HotkeyMenu.cs b/RogueEssence/Menu/Notices/HotkeyMenu.cs
+index ab89f0958626bcccac4acef65afb51e1c513770a..c853b2eefcdf6cdd62cd6b4d1541e78056febc94 100644
+--- a/RogueEssence/Menu/Notices/HotkeyMenu.cs
++++ b/RogueEssence/Menu/Notices/HotkeyMenu.cs
+@@ -4,6 +4,7 @@ using RogueElements;
+ using Microsoft.Xna.Framework;
+ using RogueEssence.Content;
+ using RogueEssence.Data;
++using RogueEssence.Dungeon;
+ 
+ namespace RogueEssence.Menu
+ {
+@@ -105,7 +106,16 @@ namespace RogueEssence.Menu
+ 
+         public void UpdateControls()
+         {
+-            menuText.SetText(DiagManager.Instance.GetControlString(FrameInput.InputType.SkillPreview) + " [color=#FFFF00]" + Text.FormatKey("MENU_SKILL_PREVIEW") + "[color]");
++            ExplorerTeam team = DataManager.Instance.Save.ActiveTeam;
++            string control = DiagManager.Instance.GetControlString(FrameInput.InputType.SkillPreview);
++            if (!String.IsNullOrEmpty(team.RegisteredItem))
++            {
++                int itemSlot = team.GetRegisteredItemSlot();
++                InvItem item = itemSlot > -1 ? team.GetInv(itemSlot) : new InvItem(team.RegisteredItem, false, 0);
++                menuText.SetText(control + ": " + item.GetDisplayName());
++            }
++            else
++                menuText.SetText(control + " [color=#FFFF00]" + Text.FormatKey("MENU_SKILL_PREVIEW") + "[color]");
+             int textLength = MathUtils.DivUp(menuText.GetTextLength(), 4) * 4;
+             Bounds = Rect.FromPoints(new Loc(GraphicsManager.ScreenWidth - textLength - 16 - GraphicsManager.MenuBG.TileWidth, 24), new Loc(GraphicsManager.ScreenWidth + GraphicsManager.MenuBG.TileWidth, 24 + LINE_HEIGHT + GraphicsManager.MenuBG.TileHeight * 2));
+             menuText.Loc = new Loc(Bounds.Width - GraphicsManager.MenuBG.TileWidth * 2, GraphicsManager.MenuBG.TileHeight);

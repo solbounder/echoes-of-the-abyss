@@ -208,7 +208,7 @@ receipts.
 ## Runtime patches
 
 The supported EOTA runtime is RogueEssence commit
-`5c145de63e6cec2d63794a234cbbd4899bc7bd9a`. It contains the atomic save-handoff
+`31698d2bcce91a88062dfc29694a0a486475e36a`. It contains the atomic save-handoff
 commit `3a65f99f265e17b81c1ea55dc59ae33fbfdcd447`, backward-compatible optional
 Storage limits, and a confirmed Quest New Game path that archives only the
 active Quest namespace. Stock callers keep unlimited Storage through the
@@ -218,6 +218,8 @@ multi-select, provides sell-all shoulder chords, and bounds fanfare/audio
 volume values. It also provides localized Assembly search and favorites,
 protected release rewards, immediate ground-leader switching, Special Skill
 room/action states, Lua persistence for rogue-mode character transfers, and
-the presentation-only Resonance Archive capability. The Quest
+the presentation-only Resonance Archive capability. It also consumes a fresh
+directional tap while immobilized and supports a registered throwable on
+ZL+ZR. The Quest
 validates the runtime contract at startup. See
 [`engine-save-hardening.md`](engine-save-hardening.md).

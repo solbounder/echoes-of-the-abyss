@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.8.9 - Gameplay shortcut update
+
+- Made an attempted movement while immobilized consume one turn on the initial
+  directional press without repeating while the direction remains held.
+- Added favoriteable throwable items and a ZL+ZR shortcut that throws the
+  registered item from the skills overlay.
+
 ## 0.8.8 - Urecho Resonance Call update
 
 - Added Urecho as a sixth visible tier with a 1% base rate, its own guarantee

@@ -40,3 +40,8 @@ call `UI:OpenXatuResonanceArchive(title, odds, archive)` and
 `UI:WaitXatuResonanceArchive()`. The pageable reader owns copied strings only
 and cannot reveal cards, roll, award, save, or retain Lua data. A false open
 means the Quest uses its complete Lua dialogue fallback.
+
+Patch 0014 turns the first directional press of an immobilized character into
+a wait action. A held direction does not repeatedly advance turns. Patch 0015
+lets players favorite one throwable from the bag and use it with ZL+ZR. The
+existing ZR skill preview remains unchanged when no throwable is registered.

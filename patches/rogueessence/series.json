@@ -2,8 +2,8 @@
   "SchemaVersion": 1,
   "Repository": "https://github.com/RogueCollab/RogueEssence.git",
   "BaselineCommit": "4961b2271bb0cace74f40f6a85e799e8e4848ace",
-  "ExpectedHead": "5c145de63e6cec2d63794a234cbbd4899bc7bd9a",
-  "ExpectedTree": "6d527a2f039b9cf0afa1516f71a0c0c3c2bf402f",
+  "ExpectedHead": "31698d2bcce91a88062dfc29694a0a486475e36a",
+  "ExpectedTree": "596fcb91882ddc975df34ab7d2b211a4bff4659a",
   "CommitterName": "solbounder",
   "CommitterEmail": "305808360+solbounder@users.noreply.github.com",
   "Patches": [
@@ -71,6 +71,16 @@
       "File": "0013-feat-add-Xatu-Resonance-Archive-capability.patch",
       "Commit": "5c145de63e6cec2d63794a234cbbd4899bc7bd9a",
       "SHA256": "CC9112FED8C5906F9C418012ABDF6D4A3E1DE0ACC3067977F1AA4DECA2E0DA79"
+    },
+    {
+      "File": "0014-fix-consume-immobilized-movement-taps.patch",
+      "Commit": "43aaee1f6aff816cc62374c2fa0b187aabcf94da",
+      "SHA256": "A0744E65CDC31652598CAFEDCA2A2CAC9B16E0945D86DA24BB2782F10E37BDBB"
+    },
+    {
+      "File": "0015-feat-add-registered-throwable-shortcut.patch",
+      "Commit": "31698d2bcce91a88062dfc29694a0a486475e36a",
+      "SHA256": "B78B2DD4C92E85D75A65992EE027158E0016BDB5B5BFD8242F49C3F4E930DDEF"
     }
   ]
 }

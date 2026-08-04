@@ -1,6 +1,6 @@
 # RogueEssence save-hardening patch
 
-The persistent campaign and release contract require thirteen narrow RogueEssence patches on top of the
+The persistent campaign and release contract require fifteen narrow RogueEssence patches on top of the
 locked `v0.8.12` baseline.
 
 ## Locked patch
@@ -22,13 +22,15 @@ locked `v0.8.12` baseline.
 | Sidebar polish patch | `2fe7b5b23f34e3f735047ec64f34bb03f59a5144` |
 | Special Skill runtime patch | `98ade2173e9a91fa53a74577975911f3ffc8809b` |
 | Xatu Resonance Archive patch | `5c145de63e6cec2d63794a234cbbd4899bc7bd9a` |
-| Locked runtime head | `5c145de63e6cec2d63794a234cbbd4899bc7bd9a` |
-| Resulting tree | `6d527a2f039b9cf0afa1516f71a0c0c3c2bf402f` |
+| Immobilized movement-tap patch | `43aaee1f6aff816cc62374c2fa0b187aabcf94da` |
+| Registered throwable shortcut patch | `31698d2bcce91a88062dfc29694a0a486475e36a` |
+| Locked runtime head | `31698d2bcce91a88062dfc29694a0a486475e36a` |
+| Resulting tree | `596fcb91882ddc975df34ab7d2b211a4bff4659a` |
 | Portable series | `patches/rogueessence/series.json` |
-| Scope | save transaction, Storage limits, Quest New Game, editor, runtime contract, menu shoulders, audio bounds, Assembly, sidebar, Special Skills, Xatu Resonance Archive |
+| Scope | save transaction, Storage limits, Quest New Game, editor, runtime contract, menu shoulders, audio bounds, Assembly, sidebar, Special Skills, Xatu Resonance Archive, immobilized movement taps, registered throwable shortcut |
 
-No PMDC gameplay type, Quest serializer contract, map, or combat rule is
-changed. RogueEssence adds only backward-compatible
+No Quest serializer contract, map, or combat rule is changed. RogueEssence
+adds only backward-compatible
 `UI:StorageMenu(maxUnits = -1)` and `GAME:DepositAll(maxUnits = -1)` overloads;
 `-1` preserves every other mod's unlimited behavior.
 
@@ -56,6 +58,12 @@ markers. Patch thirteen adds the presentation-only
 provides bounded text wrapping and paging, and owns no RNG, wallet, roster or
 save state. Contract 3 remains unchanged. The ritual presentation itself stays
 in Lua and therefore has no engine-side card-reveal implementation.
+
+Patch fourteen treats a new directional press while immobilized as one wait
+action without repeating on a held direction. Patch fifteen stores one
+favorite throwable by item ID, exposes Favorite/Unfavorite in the bag menu,
+and throws the available registered item when ZR is newly pressed while ZL is
+held. Without a registration, the existing ZR skill preview is preserved.
 
 ## Failure model and protocol
 
@@ -126,7 +134,7 @@ New Game menu and that opening its first confirmation does not mutate the
 existing save.
 
 `tools/Test-RogueEssencePatchSeries.ps1` creates an isolated local clone at the
-official baseline, applies all thirteen patches, checks the exact head and tree,
+official baseline, applies all fifteen patches, checks the exact head and tree,
 repeats the application idempotently, and proves a dirty worktree is rejected.
 
 The patch series is therefore required for every EOTA test or release runtime. A
