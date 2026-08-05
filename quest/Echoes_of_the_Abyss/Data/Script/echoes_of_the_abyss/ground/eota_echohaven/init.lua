@@ -1215,6 +1215,7 @@ function eota_echohaven.GameLoad(map)
   end
   local intro_result = Intro.EnterHub('GameLoad')
   if intro_result.Transitioned then return end
+  Ritual.RecoverHubLoad('GameLoad')
   finish_game_load_entry(intro_result)
 end
 
@@ -1372,6 +1373,7 @@ function eota_echohaven.Update(map, time)
   if Intro.ConsumeHubGameLoadDeferral() then
     local intro_result = Intro.EnterHub('GameLoadDeferred')
     if intro_result.Transitioned then return end
+    Ritual.RecoverHubLoad('GameLoadDeferred')
     finish_game_load_entry(intro_result)
     return
   end

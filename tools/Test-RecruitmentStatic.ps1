@@ -69,6 +69,7 @@ foreach ($needle in @(
     "HUB_MUSIC = 'Base Town.ogg'",
     "state.Beat = 'urecho_reignition'",
     'function Ritual.BeginPreview(',
+    'function Ritual.RecoverHubLoad(source)',
     'SOUND:PlayBGM(Ritual.HUB_MUSIC, true)',
     'GAME:CutsceneMode(false)',
     "result.Rarity == 'urecho'")) {
@@ -86,6 +87,22 @@ $hubFade = $hubInit.IndexOf(
 if ($hubEnter -lt 0 -or $hubReturn -lt $hubEnter -or $hubFade -lt 0 -or
     $hubReturn -gt $hubFade) {
     throw 'Echohaven does not restore the ritual position, music, and input before fading in.'
+}
+$hubGameLoad = $hubInit.IndexOf('function eota_echohaven.GameLoad(map)',
+    [StringComparison]::Ordinal)
+$hubEnter = $hubInit.IndexOf('function eota_echohaven.Enter(map)',
+    [StringComparison]::Ordinal)
+$loadRecovery = $hubInit.IndexOf("Ritual.RecoverHubLoad('GameLoad')",
+    $hubGameLoad, [StringComparison]::Ordinal)
+if ($hubGameLoad -lt 0 -or $loadRecovery -lt $hubGameLoad -or
+    $loadRecovery -gt $hubEnter) {
+    throw 'Echohaven GameLoad does not recover controls for an existing locked save.'
+}
+$deferredRecovery = $hubInit.IndexOf(
+    "Ritual.RecoverHubLoad('GameLoadDeferred')", $hubEnter,
+    [StringComparison]::Ordinal)
+if ($deferredRecovery -lt $hubEnter) {
+    throw 'Echohaven deferred GameLoad does not recover controls after the intro.'
 }
 foreach ($forbidden in @(
     'BuildPreviewCards', 'OpenXatuGacha', 'WaitXatuGacha',

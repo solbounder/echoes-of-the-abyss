@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.8.12 - Existing-save control recovery
+
+- Unlocks movement and menus when a Thor pause-save resumes Echohaven with
+  PMDO's serialized cutscene flag still enabled.
+- Restores the normal hub camera and music without relocating ordinary saves.
+- Releases input before optional post-ritual presentation calls can fail.
+- Published only the EOTA Quest update; no Android Player or APK is included.
+
 ## 0.8.11 - Resonance return hotfix
 
 - Fixed the return from Xatu's Resonance Chamber after a five-call batch.

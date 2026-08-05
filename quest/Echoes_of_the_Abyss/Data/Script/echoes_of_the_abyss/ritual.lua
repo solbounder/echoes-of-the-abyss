@@ -844,24 +844,51 @@ function Ritual.Finish()
   return true
 end
 
--- Called from Echohaven's Enter callback after a ritual round trip.  Mirrors
--- the EOTA.AbyssReturnPending idiom already used by the Abyss route.
-function Ritual.ConsumeHubReturn()
-  if EOTA.RitualReturnPending ~= true then return false end
-  EOTA.RitualReturnPending = nil
+local function restore_hub_runtime(teleport)
+  -- Input is the only critical part of this recovery.  Restore it before the
+  -- cosmetic camera/BGM work so an unavailable presentation call can never
+  -- leave an existing save permanently locked in CutsceneMode.
+  GAME:CutsceneMode(false)
   local player = CH('PLAYER')
   local teleported = false
-  if player ~= nil then
+  if teleport == true and player ~= nil then
     teleported = pcall(function()
       GROUND:TeleportTo(player, Ritual.HUB_RETURN_X, Ritual.HUB_RETURN_Y,
         Direction.Up)
     end)
   end
-  GAME:MoveCamera(0, 0, 1, true)
-  SOUND:PlayBGM(Ritual.HUB_MUSIC, true)
-  GAME:CutsceneMode(false)
+  local camera = pcall(function() GAME:MoveCamera(0, 0, 1, true) end)
+  local music = pcall(function() SOUND:PlayBGM(Ritual.HUB_MUSIC, true) end)
+  return teleported, camera, music
+end
+
+-- Called from Echohaven's Enter callback after a ritual round trip.  Mirrors
+-- the EOTA.AbyssReturnPending idiom already used by the Abyss route.
+function Ritual.ConsumeHubReturn()
+  if EOTA.RitualReturnPending ~= true then return false end
+  local teleported, camera, music = restore_hub_runtime(true)
+  -- Clear the handoff only after input has been released.  If CutsceneMode
+  -- itself ever fails, the next hub callback can retry instead of losing the
+  -- sole recovery marker.
+  EOTA.RitualReturnPending = nil
   PrintInfo('[EOTA] ritual_hub_return teleported=' .. tostring(teleported) ..
-    ' music=' .. Ritual.HUB_MUSIC .. ' input=true')
+    ' camera=' .. tostring(camera) .. ' music=' .. tostring(music) ..
+    ' input=true')
+  return true
+end
+
+-- Old or Android pause-saves can resume Echohaven with the serialized PMDO
+-- CutsceneMode bit still set even though the process-local ritual handoff no
+-- longer exists.  A completed-intro hub GameLoad owns no cutscene, so it is
+-- safe to normalize input, camera and BGM without moving a normal save.
+function Ritual.RecoverHubLoad(source)
+  assert(type(source) == 'string' and source ~= '',
+    'ritual hub-load recovery source is required')
+  if Ritual.ConsumeHubReturn() then return true end
+  local _, camera, music = restore_hub_runtime(false)
+  PrintInfo('[EOTA] ritual_hub_load_recovery source=' .. source ..
+    ' teleported=false camera=' .. tostring(camera) ..
+    ' music=' .. tostring(music) .. ' input=true')
   return true
 end
 
