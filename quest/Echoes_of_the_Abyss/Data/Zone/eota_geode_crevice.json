@@ -25374,6 +25374,11 @@
                                                               "$type":  "RogueEssence.LevelGen.ScriptZoneStep, RogueEssence",
                                                               "Script":  "EotaTagSpecialSkillRooms",
                                                               "ArgTable":  "{}"
+                                                          },
+                                                          {
+                                                              "$type":  "RogueEssence.LevelGen.ScriptZoneStep, RogueEssence",
+                                                              "Script":  "EotaSpawnDungeonShop",
+                                                              "ArgTable":  "{ RegularFloors = 13, ProgressionOrder = 11, RouteId = \"eota_geode_crevice\" }"
                                                           }
                                                       ],
                                         "IsRelevant":  true,

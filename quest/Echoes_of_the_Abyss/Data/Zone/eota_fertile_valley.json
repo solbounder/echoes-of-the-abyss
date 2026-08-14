@@ -8553,6 +8553,11 @@
                                                               "$type":  "RogueEssence.LevelGen.ScriptZoneStep, RogueEssence",
                                                               "Script":  "EotaTagSpecialSkillRooms",
                                                               "ArgTable":  "{}"
+                                                          },
+                                                          {
+                                                              "$type":  "RogueEssence.LevelGen.ScriptZoneStep, RogueEssence",
+                                                              "Script":  "EotaSpawnDungeonShop",
+                                                              "ArgTable":  "{ RegularFloors = 8, ProgressionOrder = 5, RouteId = \"eota_fertile_valley\" }"
                                                           }
                                                       ],
                                         "IsRelevant":  true,

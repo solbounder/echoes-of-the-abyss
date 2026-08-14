@@ -431,8 +431,8 @@
   <data name="Facility_Info_Page_Hint" xml:space="preserve"><value>{0}: {1}</value></data>
   <data name="Facility_Info_Page_Info" xml:space="preserve"><value>Info</value></data>
   <data name="Facility_Info_Page_Stages" xml:space="preserve"><value>Stages</value></data>
-  <data name="Facility_Info_Description_Kecleon" xml:space="preserve"><value>A larger shop offers more items after every expedition.</value></data>
-  <data name="Facility_Info_Stages_Kecleon" xml:space="preserve"><value>Lv.1: 4 offers&#10;Lv.2: 6 offers, wider stock&#10;Lv.3: 8 offers, widest stock</value></data>
+  <data name="Facility_Info_Description_Kecleon" xml:space="preserve"><value>Expands the stock and brings Kecleon shops into dungeons.</value></data>
+  <data name="Facility_Info_Stages_Kecleon" xml:space="preserve"><value>Lv.1: 4 offers&#10;Lv.2: 6 offers, dungeon shops&#10;Lv.3: 8 offers, widest stock</value></data>
   <data name="Facility_Info_Description_Xatu" xml:space="preserve"><value>Improves recruitment variety and eventually enables five pulls at once.</value></data>
   <data name="Facility_Info_Stages_Xatu" xml:space="preserve"><value>Lv.1: basic recruitment&#10;Lv.2: wider candidate pool&#10;Lv.3: widest pool and five pulls</value></data>
   <data name="Facility_Info_Description_Storage" xml:space="preserve"><value>Increases how many items Kangaskhan can protect between expeditions.</value></data>

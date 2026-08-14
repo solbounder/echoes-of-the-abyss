@@ -4,7 +4,7 @@
 local zone_script = {}
 local ZONE_ID = 'eota_snowbound_path'
 local BOSS_MAP = 'boss_eeveelution_2'
-local SIDE_RETURN_FALLBACKS = { [1] = { Segment = 0, Map = 43, Entry = 0 } }
+local SIDE_RETURN_FALLBACKS = { [1] = { Segment = 0, Map = 24, Entry = 0 } }
 
 function zone_script.Init(zone)
   EOTA.Run.ApplyReserveExp(zone)
