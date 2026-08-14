@@ -1009,7 +1009,7 @@ local function start_campaign_runtime_probe()
   if mode ~= 'floor' and mode ~= 'boss' and mode ~= 'victory' and
       mode ~= 'death' and mode ~= 'abandon' and mode ~= 'side_abandon' and
       mode ~= 'story_boss' and mode ~= 'experience' and
-      mode ~= 'awakening' then
+      mode ~= 'awakening' and mode ~= 'shop' then
     return false
   end
   EOTA.CampaignRuntimeProbeStarted = true
@@ -1073,6 +1073,10 @@ local function start_campaign_runtime_probe()
       'awakening probe could not move Charizard out of assembly')
     roster.Players:Add(recruit)
     EOTA.Debug.StartDungeon('eota_treacherous_mountain')
+  elseif mode == 'shop' then
+    SV.EOTA.Meta.FacilityLevels.Kecleon = 2
+    -- Shops begin on human-readable floor 3; load that exact generated floor.
+    EOTA.Debug.StartDungeonFloor('eota_bramble_woods', 2)
   elseif mode == 'floor' then
     EOTA.Debug.StartDungeon('eota_bramble_woods')
   else

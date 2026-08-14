@@ -1,15 +1,10 @@
 {
-    "format":  2,
-    "publicTag":  "v0.8.12",
-    "privateSourceCommit":  "afdd2384667e3cf09a559edd1c0c9e61594837ea",
-    "sourceState":  "commit",
-    "questTree":  "d8f0e1771ebc5e60ce9250d197422cd6b659e57e",
-    "runtimePatchHead":  "b7119150a5157d28a98b70f0e6e6b751b7067b9b",
-    "runtimePatchTree":  "45e217fa6692a58a86bc31c8f219e31102a12463",
-    "packages":  [
-                     {
-                         "name":  "Echoes-of-the-Abyss-Quest-Update-v0.8.12.zip",
-                         "sha256":  "BFE0388C4DAE9EF02D359F168E7824EA87B93C16A823DA086ABAE9B9407E85AD"
-                     }
-                 ]
+  "format": 2,
+  "publicTag": "v0.8.12",
+  "privateSourceCommit": "afdd2384667e3cf09a559edd1c0c9e61594837ea",
+  "sourceState": "uncommitted-worktree",
+  "questTree": "worktree-sha256:236c11278d1250c95749448e0070e75e6ecc573453f58b2caae772c511f8bfca",
+  "runtimePatchHead": "b7119150a5157d28a98b70f0e6e6b751b7067b9b",
+  "runtimePatchTree": "45e217fa6692a58a86bc31c8f219e31102a12463",
+  "packages": []
 }

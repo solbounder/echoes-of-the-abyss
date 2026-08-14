@@ -4,7 +4,7 @@
 local zone_script = {}
 local ZONE_ID = 'eota_copper_quarry'
 local BOSS_MAP = 'boss_fossil_sinnoh'
-local SIDE_RETURN_FALLBACKS = { [1] = { Segment = 0, Map = 22, Entry = 0 }, [2] = { Segment = 0, Map = 4, Entry = 0 } }
+local SIDE_RETURN_FALLBACKS = { [1] = { Segment = 0, Map = 14, Entry = 0 }, [2] = { Segment = 0, Map = 3, Entry = 0 } }
 
 function zone_script.Init(zone)
   EOTA.Run.ApplyReserveExp(zone)
