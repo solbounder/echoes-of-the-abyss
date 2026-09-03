@@ -270,7 +270,6 @@ function TownHub.PresentConstructionReveal(synchronous_load)
     SOUND:PlaySE('Battle/Hit')
     GAME:WaitFrames(20)
   end
-  SOUND:PlayFanfare('Fanfare/NewArea')
   local smoke_token = _DIAG.DevMode == true and
     System.Environment.GetEnvironmentVariable('EOTA_SMOKE_TOKEN') or nil
   local automated = smoke_token ~= nil and smoke_token ~= ''
@@ -280,6 +279,7 @@ function TownHub.PresentConstructionReveal(synchronous_load)
       ' level=' .. tostring(reveal.ToLevel) ..
       ' visible=false automated=true')
   else
+    SOUND:PlayFanfare('Fanfare/NewArea')
     Dialogue.SetSpeaker('timburr', 'proud')
     UI:WaitShowDialogue(text('Construction_Complete',
       facility_display_name(reveal.FacilityId),

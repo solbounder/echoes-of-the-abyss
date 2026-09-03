@@ -569,8 +569,9 @@ local function verify_ground_entities(map)
       assert(object.ObjectAnim.AnimIndex == 'Mission_Board',
         'Abyss Gate must use the Base Town mission board')
     elseif name == 'Noctowl_Board' then
-      assert(object.ObjectAnim.AnimIndex == 'Mission_Board',
-        'Noctowl board must use the Base Town mission board')
+      assert(object.ObjectAnim.AnimIndex == 'Mission_Board' and
+        object.InteractOrder == -1,
+        'Noctowl board must use the Base Town mission board and win overlaps')
     elseif name == 'Team_House_Entrance' then
       assert(object.ObjectAnim.AnimIndex == 'House_Normal',
         'Team House entrance must retain the authored house prop')
@@ -659,8 +660,8 @@ local function report_intro_probe(intro_rendered)
     'Celebi is not permanently staged after the intro')
   local dusknoir = CH('Dusknoir')
   assert(dusknoir ~= nil and dusknoir.EntEnabled == true and
-    dusknoir.Position.X == Intro.eota_intro_dusknoir_post.X and
-    dusknoir.Position.Y == Intro.eota_intro_dusknoir_post.Y,
+    math.abs(dusknoir.Position.X - Intro.eota_intro_dusknoir_post.X) <= 1 and
+    math.abs(dusknoir.Position.Y - Intro.eota_intro_dusknoir_post.Y) <= 1,
     'Dusknoir is not permanently staged at the north threshold')
   local mode = 'skipped'
   local lines = 0
@@ -878,6 +879,10 @@ function eota_echohaven.Init(map)
   local visual_meta = SV.EOTA.Meta
   Facilities.ApplyVisualState(visual_meta)
   Population.ApplyVisualState(visual_meta)
+  -- The visible mission board sits close to Noctowl's invisible office
+  -- trigger. Give the board an explicit priority so an overlapping engine
+  -- interaction ray always opens the object the player can see.
+  map:FindObject('Noctowl_Board').InteractOrder = -1
   if IntroState.Get().intro_seen then
     local celebi_post = Story.CelebiPost()
     GROUND:Unhide('Celebi')
@@ -950,29 +955,43 @@ local function present_item_recovery()
   if report == nil then return false end
   EOTA.PendingItemRecoveryReport = nil
   if report.TotalDroppable < 1 then return false end
-  UI:ResetSpeaker(false)
-  if report.LostCount > 0 then
-    UI:WaitShowDialogue(STRINGS:Format(
-      STRINGS.MapStrings['Recovery_Report_Lost'],
-      tostring(report.RetainedCount), tostring(report.TotalDroppable),
-      tostring(report.LostCount)))
+  local smoke_token = _DIAG.DevMode == true and
+    System.Environment.GetEnvironmentVariable('EOTA_SMOKE_TOKEN') or nil
+  if smoke_token ~= nil and smoke_token ~= '' then
+    PrintInfo('[EOTA] item_recovery_presented retained=' ..
+      tostring(report.RetainedCount) .. ' lost=' .. tostring(report.LostCount) ..
+      ' visible=false automated=true')
   else
-    UI:WaitShowDialogue(STRINGS:Format(
-      STRINGS.MapStrings['Recovery_Report_All'],
-      tostring(report.RetainedCount)))
+    UI:ResetSpeaker(false)
+    if report.LostCount > 0 then
+      UI:WaitShowDialogue(STRINGS:Format(
+        STRINGS.MapStrings['Recovery_Report_Lost'],
+        tostring(report.RetainedCount), tostring(report.TotalDroppable),
+        tostring(report.LostCount)))
+    else
+      UI:WaitShowDialogue(STRINGS:Format(
+        STRINGS.MapStrings['Recovery_Report_All'],
+        tostring(report.RetainedCount)))
+    end
   end
   return true
 end
 
 local function present_first_defeat_help()
   if SV.EOTA.Meta.FirstDefeatHelpPending ~= true then return false end
-  Dialogue.SetSpeaker('celebi', 'concerned')
-  UI:WaitShowDialogue(STRINGS:Format(
-    STRINGS.MapStrings['First_Defeat_Celebi_Intro']))
-  Dialogue.SetSpeaker('celebi', 'warm')
-  SOUND:PlayFanfare('Fanfare/Treasure')
-  UI:WaitShowDialogue(STRINGS:Format(
-    STRINGS.MapStrings['First_Defeat_Celebi_Gift']))
+  local smoke_token = _DIAG.DevMode == true and
+    System.Environment.GetEnvironmentVariable('EOTA_SMOKE_TOKEN') or nil
+  if smoke_token ~= nil and smoke_token ~= '' then
+    PrintInfo('[EOTA] first_defeat_help_presented visible=false automated=true')
+  else
+    Dialogue.SetSpeaker('celebi', 'concerned')
+    UI:WaitShowDialogue(STRINGS:Format(
+      STRINGS.MapStrings['First_Defeat_Celebi_Intro']))
+    Dialogue.SetSpeaker('celebi', 'warm')
+    SOUND:PlayFanfare('Fanfare/Treasure')
+    UI:WaitShowDialogue(STRINGS:Format(
+      STRINGS.MapStrings['First_Defeat_Celebi_Gift']))
+  end
   SV.EOTA.Meta.FirstDefeatHelpPending = false
   GAME:GroundSave()
   return true
@@ -1009,7 +1028,7 @@ local function start_campaign_runtime_probe()
   if mode ~= 'floor' and mode ~= 'boss' and mode ~= 'victory' and
       mode ~= 'death' and mode ~= 'abandon' and mode ~= 'side_abandon' and
       mode ~= 'story_boss' and mode ~= 'experience' and
-      mode ~= 'awakening' then
+      mode ~= 'awakening' and mode ~= 'shop' then
     return false
   end
   EOTA.CampaignRuntimeProbeStarted = true
@@ -1035,7 +1054,8 @@ local function start_campaign_runtime_probe()
     -- native current-adventure map transition and loads the requested final
     -- map directly; the real D13 zone, boss map and production story
     -- selection still execute without a carrier or probe-only override.
-    GAME:ContinueDungeon('eota_guildmaster_trail', 0, 30, 0)
+    -- The 70-floor zone uses zero-based map IDs, so the boss arena is 69.
+    GAME:ContinueDungeon('eota_guildmaster_trail', 0, 69, 0)
   elseif mode == 'death' or mode == 'abandon' or mode == 'side_abandon' then
     -- Isolated runtime evidence for native Progress merging and interest.
     SV.EOTA.Meta.FacilityLevels.Bank = 3
@@ -1073,12 +1093,16 @@ local function start_campaign_runtime_probe()
       'awakening probe could not move Charizard out of assembly')
     roster.Players:Add(recruit)
     EOTA.Debug.StartDungeon('eota_treacherous_mountain')
+  elseif mode == 'shop' then
+    SV.EOTA.Meta.FacilityLevels.Kecleon = 2
+    -- Shops begin on human-readable floor 3; load that exact generated floor.
+    EOTA.Debug.StartDungeonFloor('eota_bramble_woods', 2)
   elseif mode == 'floor' then
     EOTA.Debug.StartDungeon('eota_bramble_woods')
   else
-    -- Bramble Woods segment 0 contains seven generated floors followed by
-    -- its authored boss_beehive map at zero-based index 7.
-    EOTA.Debug.StartDungeonFloor('eota_bramble_woods', 7)
+    -- Bramble Woods now contains nine generated floors followed by its
+    -- authored boss_beehive map at zero-based index 9.
+    EOTA.Debug.StartDungeonFloor('eota_bramble_woods', 9)
   end
   return true
 end

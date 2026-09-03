@@ -5894,6 +5894,11 @@
                                                               "$type":  "RogueEssence.LevelGen.ScriptZoneStep, RogueEssence",
                                                               "Script":  "EotaTagSpecialSkillRooms",
                                                               "ArgTable":  "{}"
+                                                          },
+                                                          {
+                                                              "$type":  "RogueEssence.LevelGen.ScriptZoneStep, RogueEssence",
+                                                              "Script":  "EotaSpawnDungeonShop",
+                                                              "ArgTable":  "{ RegularFloors = 9, ProgressionOrder = 1, RouteId = \"eota_bramble_woods\" }"
                                                           }
                                                       ],
                                         "IsRelevant":  true,

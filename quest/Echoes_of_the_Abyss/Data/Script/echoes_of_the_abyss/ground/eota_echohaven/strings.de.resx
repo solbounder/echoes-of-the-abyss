@@ -431,8 +431,8 @@
   <data name="Facility_Info_Page_Hint" xml:space="preserve"><value>{0}: {1}</value></data>
   <data name="Facility_Info_Page_Info" xml:space="preserve"><value>Info</value></data>
   <data name="Facility_Info_Page_Stages" xml:space="preserve"><value>Stufen</value></data>
-  <data name="Facility_Info_Description_Kecleon" xml:space="preserve"><value>Ein größerer Laden bietet nach jeder Expedition mehr Gegenstände an.</value></data>
-  <data name="Facility_Info_Stages_Kecleon" xml:space="preserve"><value>St.1: 4 Angebote&#10;St.2: 6 Angebote, größere Auswahl&#10;St.3: 8 Angebote, größte Auswahl</value></data>
+  <data name="Facility_Info_Description_Kecleon" xml:space="preserve"><value>Erweitert das Sortiment und bringt Kecleons Läden in die Dungeons.</value></data>
+  <data name="Facility_Info_Stages_Kecleon" xml:space="preserve"><value>St.1: 4 Angebote&#10;St.2: 6 Angebote, Dungeonläden&#10;St.3: 8 Angebote, größte Auswahl</value></data>
   <data name="Facility_Info_Description_Xatu" xml:space="preserve"><value>Erweitert die Rekrutenauswahl und schaltet später fünf Ziehungen auf einmal frei.</value></data>
   <data name="Facility_Info_Stages_Xatu" xml:space="preserve"><value>St.1: Basisrekrutierung&#10;St.2: größerer Kandidatenpool&#10;St.3: größter Pool und Fünferziehung</value></data>
   <data name="Facility_Info_Description_Storage" xml:space="preserve"><value>Erhöht die Menge an Gegenständen, die Kangama zwischen Expeditionen schützt.</value></data>

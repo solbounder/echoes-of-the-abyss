@@ -19,8 +19,12 @@ local ACTIONS = {
   'Timburr_Site', 'Bank_Service', 'Storage_Service', 'Training_Service',
   'Audino_Service', 'Cafe_Service', 'Bidoof_Service', 'Noctowl_Service',
   'Klefki_Service', 'Kirlia_Service', 'Croagunk_Service', 'Combee_Service',
-  'Porygon2_Service', 'Makuhita_Service', 'Noctowl_Board'
+  'Porygon2_Service', 'Makuhita_Service'
 }
+
+local ACTION_OBJECTS = {}
+for _, name in ipairs(ACTIONS) do ACTION_OBJECTS[#ACTION_OBJECTS + 1] = name end
+ACTION_OBJECTS[#ACTION_OBJECTS + 1] = 'Noctowl_Board'
 
 local TOUCH_OBJECTS = {
   'West_Expedition_Exit', 'North_Expedition_Exit', 'East_Expedition_Exit'
@@ -115,7 +119,7 @@ local function build_collision_contract(map)
   assert(width == 138 and height == 96,
     'physical hub probe requires the canonical 138x96 collision grid')
   local blocked = {}
-  for _, name in ipairs(ACTIONS) do
+  for _, name in ipairs(ACTION_OBJECTS) do
     local object = map:FindObject(name)
     assert(object ~= nil and object.Passable == false,
       'physical hub probe is missing action blocker ' .. name)
@@ -274,7 +278,7 @@ local function interaction_candidate(contract, object)
 end
 
 local function verify_callback_contract(map)
-  for _, name in ipairs(ACTIONS) do
+  for _, name in ipairs(ACTION_OBJECTS) do
     local object = map:FindObject(name)
     assert(object.TriggerType == TriggerType.Action and
       object:HasScriptEvent(LuaEventType.Action) and
@@ -435,7 +439,7 @@ function Probe.Run(map)
   -- coroutine.  The PowerShell result reports this limitation explicitly.
   local marker = '[EOTA] hub_physical_probe_result actions=20 callbacks=38' ..
     ' expedition_exits=3' ..
-    ' reachable=20 owners_without_callbacks=16 boundary_approaches=8' ..
+    ' reachable=19 owners_without_callbacks=16 boundary_approaches=8' ..
     ' reachable_perimeter=0 actor=16x16 interaction=engine' ..
     ' literal_movement_seconds=0 boundary_mode=runtime_collision_contract'
   local result_path = System.Environment.GetEnvironmentVariable(

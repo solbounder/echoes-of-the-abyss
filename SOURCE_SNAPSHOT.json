@@ -1,15 +1,19 @@
 {
-    "format":  2,
-    "publicTag":  "v0.8.12",
-    "privateSourceCommit":  "afdd2384667e3cf09a559edd1c0c9e61594837ea",
-    "sourceState":  "commit",
-    "questTree":  "d8f0e1771ebc5e60ce9250d197422cd6b659e57e",
-    "runtimePatchHead":  "b7119150a5157d28a98b70f0e6e6b751b7067b9b",
-    "runtimePatchTree":  "45e217fa6692a58a86bc31c8f219e31102a12463",
-    "packages":  [
-                     {
-                         "name":  "Echoes-of-the-Abyss-Quest-Update-v0.8.12.zip",
-                         "sha256":  "BFE0388C4DAE9EF02D359F168E7824EA87B93C16A823DA086ABAE9B9407E85AD"
-                     }
-                 ]
+  "format": 2,
+  "publicTag": "v0.8.13",
+  "privateSourceCommit": "b6db75d419d3e13afc7281578feb2e71e87d8677",
+  "sourceState": "commit",
+  "questTree": "19e4788b8207ce0fe718a2a3a84bcf7b315cb0c4",
+  "runtimePatchHead": "b7119150a5157d28a98b70f0e6e6b751b7067b9b",
+  "runtimePatchTree": "45e217fa6692a58a86bc31c8f219e31102a12463",
+  "packages": [
+    {
+      "name": "Echoes-of-the-Abyss-0.8.13-PMDO-0.8.12-windows-x64.zip",
+      "sha256": "23C3CD810BBFBFCB65C591ECEE1DA299F91ACA2351D45C6905D515E4DEEED0AA"
+    },
+    {
+      "name": "Echoes-of-the-Abyss-Quest-Update-v0.8.13.zip",
+      "sha256": "3597B804361A22A2E62837189A1B04BA0424412DC4D7A94874369054224581FA"
+    }
+  ]
 }

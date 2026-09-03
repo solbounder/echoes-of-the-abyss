@@ -29837,6 +29837,11 @@
                                                               "$type":  "RogueEssence.LevelGen.ScriptZoneStep, RogueEssence",
                                                               "Script":  "EotaTagSpecialSkillRooms",
                                                               "ArgTable":  "{}"
+                                                          },
+                                                          {
+                                                              "$type":  "RogueEssence.LevelGen.ScriptZoneStep, RogueEssence",
+                                                              "Script":  "EotaSpawnDungeonShop",
+                                                              "ArgTable":  "{ RegularFloors = 16, ProgressionOrder = 9, RouteId = \"eota_wayward_wetlands\" }"
                                                           }
                                                       ],
                                         "IsRelevant":  true,

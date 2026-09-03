@@ -36611,6 +36611,11 @@
                                                               "$type":  "RogueEssence.LevelGen.ScriptZoneStep, RogueEssence",
                                                               "Script":  "EotaTagSpecialSkillRooms",
                                                               "ArgTable":  "{}"
+                                                          },
+                                                          {
+                                                              "$type":  "RogueEssence.LevelGen.ScriptZoneStep, RogueEssence",
+                                                              "Script":  "EotaSpawnDungeonShop",
+                                                              "ArgTable":  "{ RegularFloors = 18, ProgressionOrder = 12, RouteId = \"eota_sleeping_caldera\" }"
                                                           }
                                                       ],
                                         "IsRelevant":  true,

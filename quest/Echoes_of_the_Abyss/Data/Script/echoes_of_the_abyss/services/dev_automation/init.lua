@@ -216,12 +216,17 @@ function DevAutomationService:OnUpdate()
     end
     local team = _DATA.Save.ActiveTeam
     local leader = team.Players[0]
-    local recovered_item = team:GetInvCount() == 1 and
-      tostring(team:GetInv(0).ID) or 'invalid'
+    local recovered = {}
+    for index = 0, team:GetInvCount() - 1 do
+      recovered[tostring(team:GetInv(index).ID)] = true
+    end
     local next_state = _DATA.Save:GetDungeonUnlock('eota_faultline_ridge')
-    assert(team.Money == 1234 and tonumber(team.Bank) == 10200 and
-      leader.EXP == 123 and team:GetInvCount() == 1 and
-      recovered_item == 'loot_nugget' and
+    local outcome = string.find(tostring(mode), 'abandon', 1, true) ~= nil and
+      'abandon' or 'death'
+    local expected_money = outcome == 'death' and 1734 or 1234
+    assert(team.Money == expected_money and tonumber(team.Bank) == 10200 and
+      leader.EXP == 123 and team:GetInvCount() == 2 and
+      recovered.loot_nugget == true and recovered.berry_oran == true and
       meta.TotalVictories == 0 and
       meta.ExpansionTokens == 0 and meta.LastSettledAttemptSequence == 1 and
       meta.FacilityLevels.Storage == 1 and
@@ -231,13 +236,12 @@ function DevAutomationService:OnUpdate()
       SV.EOTA.Attempt == nil and
       next_state == RogueEssence.Data.GameProgress.UnlockState.None,
       'native Progress did not retain loss rewards or settle interest once')
-    local outcome = string.find(tostring(mode), 'abandon', 1, true) ~= nil and
-      'abandon' or 'death'
     local side_segment = mode == 'side_abandon' and ' segment=1' or ''
     local marker = '[EOTA] campaign_runtime_probe mode=' .. tostring(mode) ..
       ' outcome=' .. outcome ..
-      ' money=1234 bank=10200 exp=123 recovered=' .. recovered_item ..
-      ' recovery_slots=1 victories=0' ..
+      ' money=' .. tostring(expected_money) ..
+      ' bank=10200 exp=123 recovered=berry_oran,loot_nugget' ..
+      ' recovery_slots=2 victories=0' ..
       ' expansion_tokens=0 successor=false construction=storage1' ..
       ' attempt_settled=true' .. side_segment
     PrintInfo(marker)
@@ -281,6 +285,66 @@ end
 
 function DevAutomationService:OnDungeonMapInit(map_name, map)
   local mode = System.Environment.GetEnvironmentVariable('EOTA_CAMPAIGN_RUNTIME_PROBE')
+  if mode == 'shop' and
+      System.Environment.GetEnvironmentVariable(
+        'EOTA_DUNGEON_SHOP_RUNTIME_PROBE') == '1' then
+    local path = System.Environment.GetEnvironmentVariable(
+      'EOTA_DUNGEON_SHOP_RUNTIME_RESULT')
+    assert(path ~= nil and path ~= '',
+      'dungeon shop runtime result path is missing')
+    assert(tostring(_ZONE.CurrentZoneID) == 'eota_bramble_woods' and
+      tonumber(_ZONE.CurrentMapID.ID) == 2,
+      'dungeon shop runtime probe entered the wrong floor')
+    assert(map.Status:ContainsKey('shop_security'),
+      'native ShopStep generated no shop_security status')
+
+    local priced_items = 0
+    for index = 0, map.Items.Count - 1 do
+      if tonumber(map.Items[index].Price) > 0 then
+        priced_items = priced_items + 1
+      end
+    end
+    assert(priced_items == 3,
+      'tier-0 dungeon shop generated the wrong priced stock count: ' ..
+        tostring(priced_items))
+
+    local shop_tiles = 0
+    for x = 0, map.Width - 1 do
+      for y = 0, map.Height - 1 do
+        if tostring(map.Tiles[x][y].Effect.ID) == 'area_shop' then
+          shop_tiles = shop_tiles + 1
+        end
+      end
+    end
+    assert(shop_tiles > 0, 'native ShopStep generated no area_shop tiles')
+
+    local keeper = nil
+    for team_index = 0, map.AllyTeams.Count - 1 do
+      local team = map.AllyTeams[team_index]
+      for player_index = 0, team.Players.Count - 1 do
+        local player = team.Players[player_index]
+        local data = LTBL(player)
+        if tostring(player.BaseForm.Species) == 'kecleon' and
+            data.Role == 'Shopkeeper' then
+          keeper = player
+          break
+        end
+      end
+      if keeper ~= nil then break end
+    end
+    assert(keeper ~= nil and tonumber(keeper.Level) == 100 and
+      tonumber(keeper.Discriminator) == 0 and keeper.ActionEvents.Count > 0,
+      'native ShopStep generated no valid level-100 Kecleon shopkeeper')
+
+    local marker = '[EOTA] dungeon_shop_runtime_probe' ..
+      ' zone=eota_bramble_woods floor=3 status=true' ..
+      ' stock=' .. tostring(priced_items) ..
+      ' shop_tiles=' .. tostring(shop_tiles) ..
+      ' keeper=kecleon level=100 interaction=true'
+    PrintInfo(marker)
+    FileType.WriteAllText(path, marker)
+    return
+  end
   if mode == 'awakening' and
       System.Environment.GetEnvironmentVariable(
         'EOTA_AWAKENING_RUNTIME_PROBE') == '1' then

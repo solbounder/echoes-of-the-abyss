@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.8.13 - Windows release and dungeon shops
+
+- Restored a complete Windows x64 player download with the required
+  runtime-contract-3 launcher.
+- Added native Kecleon shop rooms to all main and secret dungeons after
+  Kecleon's facility reaches level 2.
+- Extended the main campaign to 10, 15, 20, …, 70 floors and increased loose
+  Poké with route order and floor depth.
+- Added a short first-install guide for Windows players.
+
 ## 0.8.12 - Existing-save control recovery
 
 - Unlocks movement and menus when a Thor pause-save resumes Echohaven with

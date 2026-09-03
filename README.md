@@ -1,34 +1,46 @@
 # Echoes of the Abyss
 
-Public release `v0.8.12` for Pokemon Mystery Dungeon: Origins (PMDO) `0.8.12`.
+Public release `v0.8.13` for Pokemon Mystery Dungeon: Origins (PMDO) `0.8.12`.
 
-## Spielen (Deutsch)
+## Auf Windows spielen
 
-1. Lade im [GitHub Release v0.8.12](https://github.com/solbounder/echoes-of-the-abyss/releases/tag/v0.8.12)
-   `Echoes-of-the-Abyss-Quest-Update-v0.8.12.zip` herunter.
-2. Ersetze damit die bestehende Quest oder importiere das ZIP auf dem Thor mit
-   **Import mod ZIP**. Verwende dafuer nicht **Import PMDO 0.8.12 folder**.
-3. Aktiviere die aktualisierte Quest und setze deinen Spielstand fort.
+1. Installiere das offizielle
+   [PMDO 0.8.12 fuer Windows x64](https://github.com/audinowho/PMDODump/releases/tag/v0.8.12).
+2. Lade aus dem
+   [EOTA-Release v0.8.13](https://github.com/solbounder/echoes-of-the-abyss/releases/tag/v0.8.13)
+   `Echoes-of-the-Abyss-0.8.13-PMDO-0.8.12-windows-x64.zip` herunter und
+   entpacke es direkt in den Ordner, in dem `PMDO.exe` liegt.
+3. Starte `Play Echoes of the Abyss.cmd`.
 
-Spielstaende werden durch das Update nicht ersetzt. Dieser EOTA-Hotfix
-veroeffentlicht kein Android-Player-APK und kein kombiniertes Thor-Paket.
+Nicht `PMDO.exe` verwenden: Der EOTA-Starter prueft alle Dateien und startet
+die passende Laufzeit. Er ersetzt weder das offizielle Spiel noch andere Mods
+oder Spielstaende. Die bebilderte Fassung steht in der
+[Windows-Anleitung](docs/INSTALL-WINDOWS.md).
 
-## Play (English)
+## Play on Windows
 
-1. Download `Echoes-of-the-Abyss-Quest-Update-v0.8.12.zip` from the
-   [v0.8.12 GitHub release](https://github.com/solbounder/echoes-of-the-abyss/releases/tag/v0.8.12).
-2. Replace the existing Quest or use **Import mod ZIP** on AYN Thor. Do not
-   pass the Quest ZIP to **Import PMDO 0.8.12 folder**.
-3. Activate the updated Quest and continue your save.
+1. Install the official
+   [PMDO 0.8.12 Windows x64 release](https://github.com/audinowho/PMDODump/releases/tag/v0.8.12).
+2. Download `Echoes-of-the-Abyss-0.8.13-PMDO-0.8.12-windows-x64.zip` from
+   [EOTA v0.8.13](https://github.com/solbounder/echoes-of-the-abyss/releases/tag/v0.8.13)
+   and extract it directly into the folder that contains `PMDO.exe`.
+3. Run `Play Echoes of the Abyss.cmd`.
 
-The update does not replace save data. This EOTA hotfix does not publish an
-Android Player APK or a combined Thor package.
+Do not launch the Quest with `PMDO.exe`: the EOTA launcher verifies the files
+and starts the compatible runtime. It does not replace the official game,
+other mods, or saves. See the [illustrated Windows guide](docs/INSTALL-WINDOWS.md).
+
+## Quest update / Android
+
+`Echoes-of-the-Abyss-Quest-Update-v0.8.13.zip` is for an existing compatible
+installation. On AYN Thor, import it with **Import mod ZIP**, not
+**Import PMDO 0.8.12 folder**. It contains no APK and does not replace saves.
 
 ## Source and feedback
 
 The Quest source is under `quest/Echoes_of_the_Abyss`. The exact sixteen-patch
-runtime delta is under `patches/rogueessence`. Build instructions and
-locked upstream identities are under `docs`. Package hashes are recorded in
+runtime delta is under `patches/rogueessence`. Build instructions and locked
+upstream identities are under `docs`. Package hashes are recorded in
 `SHA256SUMS.txt` and source provenance in `SOURCE_SNAPSHOT.json`.
 
 Please use the issue templates for playtest feedback or reproducible bugs.

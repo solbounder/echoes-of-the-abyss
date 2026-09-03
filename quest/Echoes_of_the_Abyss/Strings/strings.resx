@@ -28,13 +28,13 @@
   <data name="EOTA_STORY_MEMORY_O12" xml:space="preserve"><value>O12 A New Family</value></data>
   <data name="EOTA_STORY_SPEAKER_CELEBI" xml:space="preserve"><value>Celebi</value></data>
   <data name="EOTA_STORY_SPEAKER_GUILDMASTER" xml:space="preserve"><value>Guildmaster</value></data>
-  <data name="EOTA_STORY_S1B_001" xml:space="preserve"><value>Bramble Woods cleared. Eight floors, one Vespiquen, and everyone came back. Good.</value></data>
+  <data name="EOTA_STORY_S1B_001" xml:space="preserve"><value>Bramble Woods cleared. Ten floors, one Vespiquen, and everyone came back. Good.</value></data>
   <data name="EOTA_STORY_S1B_002" xml:space="preserve"><value>Your first victory is now in the threshold book. Twelve empty pages remain.</value></data>
   <data name="EOTA_STORY_S1B_003" xml:space="preserve"><value>The expansion token is yours. Timburr can use it to build new services for Echohaven.</value></data>
   <data name="EOTA_STORY_S1B_004" xml:space="preserve"><value>Vespiquen even hummed after you left. Among guardians, that is practically a cheer.</value></data>
   <data name="EOTA_STORY_S1B_005" xml:space="preserve"><value>Did you hear that? Dusknoir praised you! I am marking this day on the calendar.</value></data>
   <data name="EOTA_DUSKNOIR_AMBIENT_0_1" xml:space="preserve"><value>The book is ready. Now it only needs your first victory.</value></data>
-  <data name="EOTA_DUSKNOIR_AMBIENT_0_2" xml:space="preserve"><value>Bramble Woods has eight floors. Do not lose all your Berries on floor two.</value></data>
+  <data name="EOTA_DUSKNOIR_AMBIENT_0_2" xml:space="preserve"><value>Bramble Woods has ten floors. Do not lose all your Berries on floor two.</value></data>
   <data name="EOTA_DUSKNOIR_AMBIENT_0_3" xml:space="preserve"><value>Vespiquen is strict. Show her that you protect one another.</value></data>
   <data name="EOTA_DUSKNOIR_AMBIENT_0_4" xml:space="preserve"><value>Turning back is allowed. Failing to return is not.</value></data>
   <data name="EOTA_DUSKNOIR_AMBIENT_1_1" xml:space="preserve"><value>Three seals. For beginners, you are surprisingly difficult to get rid of.</value></data>
